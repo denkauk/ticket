@@ -1,0 +1,44 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro
+                   http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="create-second_price_constant-table" author="Edgars">
+        <createTable tableName="second_price_constant">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="second_price_constant_pkey"/>
+            </column>
+            <column name="name" type="varchar"/>
+            <column name="value" type="NUMERIC(10,2)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="insert-second_price_constant-default-value" author="Edgars">
+        <sql>
+            insert into second_price_constant (id, name, value) values
+            (nextval('second_price_constant_id_seq'), 'Otrās biļetes cenas konstante', -1.50);
+        </sql>
+    </changeSet>
+
+    <changeSet id="insert-second_price_constant-menu" author="Edgars">
+        <sql>
+            insert into menus (id, name, url, index, type, parent_id) values
+            (nextval('menus_id_seq'), 'Otrās biļetes cenas konstante', 'second_price_constant', 125, 'SUBMENU', 13);
+
+            INSERT INTO permissions(id, menu_id, role_id, view, edit)
+            SELECT nextval('permissions_id_seq'),
+                   sub.id,
+                   r.id,
+                   true,
+                   true
+            FROM roles r
+                     CROSS JOIN LATERAL (
+                SELECT m.id as id
+                FROM menus m
+                WHERE m."name" = 'Otrās biļetes cenas konstante'
+                    ) AS sub;
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

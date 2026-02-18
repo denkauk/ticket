@@ -1,0 +1,83 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="create-route_availabilities-table" author="Edgars">
+        <createTable tableName="route_availabilities">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_availabilities_pkey"/>
+            </column>
+            <column name="routes" type="varchar"/>
+            <column name="days" type="varchar"/>
+            <column name="type" type="varchar"/>
+            <column name="is_exception_road" type="boolean" defaultValueBoolean="false"/>
+            <column name="created_date_time" type="timestamp without time zone"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="insert-and-update-route_availabilities-menus" author="Edgars">
+        <sql>
+            INSERT INTO menus(id, name, url, index, type, parent_id) VALUES
+            (nextval('menus_id_seq'), 'Reisu pieejamības iestatījumi', 'route_availabilities', 73, 'MENU', null);
+
+            INSERT INTO permissions(id, menu_id, role_id, view, edit)
+            SELECT nextval('permissions_id_seq'),
+            sub.id,
+            r.id,
+            true,
+            true
+            FROM roles r
+            CROSS JOIN LATERAL (
+                SELECT m.id as id
+                FROM menus m
+                WHERE m."name" = 'Reisu pieejamības iestatījumi'
+                ) AS sub;
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-stations-composition-columns" author="Edgars">
+        <addColumn tableName="stations">
+            <column name="platform_types" type="varchar"/>
+            <column name="ac_hoist" type="boolean" defaultValueBoolean="false"/>
+            <column name="ldz_hoist" type="boolean" defaultValueBoolean="false"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="create-route_sanitary_areas-table" author="Edgars">
+        <createTable tableName="route_sanitary_areas">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_sanitary_areas_pkey"/>
+            </column>
+            <column name="routes" type="varchar"/>
+            <column name="station_from_id" type="bigint">
+                <constraints foreignKeyName="fk_route_sanitary_areas_station_from" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="station_to_id" type="bigint">
+                <constraints foreignKeyName="fk_route_sanitary_areas_station_to" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="created_date_time" type="timestamp without time zone"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="insert-and-update-route_sanitary_areas-menus" author="Edgars">
+        <sql>
+            INSERT INTO menus(id, name, url, index, type, parent_id) VALUES
+            (nextval('menus_id_seq'), 'Sanitārā zona', 'route_sanitary_areas', 74, 'MENU', null);
+
+            INSERT INTO permissions(id, menu_id, role_id, view, edit)
+            SELECT nextval('permissions_id_seq'),
+            sub.id,
+            r.id,
+            true,
+            true
+            FROM roles r
+            CROSS JOIN LATERAL (
+                SELECT m.id as id
+                FROM menus m
+                WHERE m."name" = 'Sanitārā zona'
+                ) AS sub;
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

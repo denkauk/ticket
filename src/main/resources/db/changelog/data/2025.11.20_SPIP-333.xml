@@ -1,0 +1,144 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="add-partner_route_plans-and-partner_routes-partner_type-column" author="Edgars">
+        <addColumn tableName="partner_route_plans">
+            <column name="partner_type" type="varchar"/>
+        </addColumn>
+
+        <addColumn tableName="partner_routes">
+            <column name="partner_type" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-distribution_stations-elron_id-column" author="Edgars">
+        <addColumn tableName="distribution_stations">
+            <column name="elron_id" type="varchar"/>
+        </addColumn>
+
+        <sql>
+            update distribution_stations ds
+            set elron_id = 'Cesis'
+            where ds.name_lv = 'Cēsis';
+
+            update distribution_stations ds
+            set elron_id = 'Elva'
+            where ds.name_lv = 'Elva';
+
+            update distribution_stations ds
+            set elron_id = 'Garkalne'
+            where ds.name_lv = 'Garkalne';
+
+            update distribution_stations ds
+            set elron_id = 'Ieriki'
+            where ds.name_lv = 'Ieriķi';
+
+            update distribution_stations ds
+            set elron_id = 'Ülemiste'
+            where ds.name_lv = 'Ilemiste';
+
+            update distribution_stations ds
+            set elron_id = 'Incukalns'
+            where ds.name_lv = 'Inčukalns';
+
+            update distribution_stations ds
+            set elron_id = 'Jõgeva'
+            where ds.name_lv = 'Jegeva';
+
+            update distribution_stations ds
+            set elron_id = 'Jelgava'
+            where ds.name_lv = 'Jelgava';
+
+            update distribution_stations ds
+            set elron_id = 'Jonava'
+            where ds.name_lv = 'Jonava';
+
+            update distribution_stations ds
+            set elron_id = 'Joniskis'
+            where ds.name_lv = 'Jonišķi';
+
+            update distribution_stations ds
+            set elron_id = 'Jugla'
+            where ds.name_lv = 'Jugla';
+
+            update distribution_stations ds
+            set elron_id = 'Kaisiadorys'
+            where ds.name_lv = 'Kaišadore';
+
+            update distribution_stations ds
+            set elron_id = 'Kedainiai'
+            where ds.name_lv = 'Ķēdaiņi';
+
+            update distribution_stations ds
+            set elron_id = 'Kitseküla'
+            where ds.name_lv = 'Kitsekila';
+
+            update distribution_stations ds
+            set elron_id = 'Ligatne'
+            where ds.name_lv = 'Līgatne';
+
+            update distribution_stations ds
+            set elron_id = 'Lode'
+            where ds.name_lv = 'Lode';
+
+            update distribution_stations ds
+            set elron_id = 'Lugazi'
+            where ds.name_lv = 'Lugaži';
+
+            update distribution_stations ds
+            set elron_id = 'Radviliskis'
+            where ds.name_lv = 'Radvilišķi';
+
+            update distribution_stations ds
+            set elron_id = 'Riia'
+            where ds.name_lv = 'Rīga';
+
+            update distribution_stations ds
+            set elron_id = 'Siauliai'
+            where ds.name_lv = 'Šauļi';
+
+            update distribution_stations ds
+            set elron_id = 'Sigulda'
+            where ds.name_lv = 'Sigulda';
+
+            update distribution_stations ds
+            set elron_id = 'Strenci'
+            where ds.name_lv = 'Stenči';
+
+            update distribution_stations ds
+            set elron_id = 'Tallinn'
+            where ds.name_lv = 'Tallina';
+
+            update distribution_stations ds
+            set elron_id = 'Tamsalu'
+            where ds.name_lv = 'Tamsalu';
+
+            update distribution_stations ds
+            set elron_id = 'Tapa'
+            where ds.name_lv = 'Tapa';
+
+            update distribution_stations ds
+            set elron_id = 'Tartu'
+            where ds.name_lv = 'Tartu';
+
+            update distribution_stations ds
+            set elron_id = 'Valga'
+            where ds.name_lv = 'Valga';
+
+            update distribution_stations ds
+            set elron_id = 'Valmiera'
+            where ds.name_lv = 'Valmiera';
+
+            update distribution_stations ds
+            set elron_id = 'Vilnius'
+            where ds.name_lv = 'Viļņa';
+
+            update distribution_stations ds
+            set elron_id = 'Zemitani'
+            where ds.name_lv = 'Zemitāni';
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

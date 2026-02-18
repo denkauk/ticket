@@ -1,0 +1,25 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="add-orders-seller_id-column" author="Edgars">
+        <addColumn tableName="orders">
+            <column name="seller_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="drop-orders-name-column" author="Edgars">
+        <dropColumn tableName="orders" columnName="name"/>
+    </changeSet>
+
+    <changeSet id="update-menus-ticket_report-row" author="Edgars">
+        <sql>
+            update menus m
+            set name = 'Ceļojumu atskaite',
+                url = 'trip_report'
+            where m.url = 'ticket_report';
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

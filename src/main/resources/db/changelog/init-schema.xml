@@ -1,0 +1,655 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:pro="http://www.liquibase.org/xml/ns/pro" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd http://www.liquibase.org/xml/ns/pro
+                   http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="create_user_table" author="alexander">
+        <createTable tableName="users">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="users_pkey"/>
+            </column>
+            <column name="email" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="first_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="is_blocked" type="BOOLEAN" defaultValue="false"/>
+            <column name="last_name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="password" type="VARCHAR(255)"/>
+            <column name="reset_password_token" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_station_table" author="alexander">
+        <createTable tableName="stations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="stations_pkey"/>
+            </column>
+            <column name="name_lv" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name_eng" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="zone" type="VARCHAR(255)"/>
+            <column name="intermediate_zone1" type="VARCHAR(255)"/>
+            <column name="intermediate_zone2" type="VARCHAR(255)"/>
+            <column name="latitude" type="NUMERIC(15, 12)"/>
+            <column name="longitude" type="NUMERIC(15, 12)"/>
+            <column name="address" type="VARCHAR(255)"/>
+            <column name="post" type="VARCHAR(255)"/>
+            <column name="phone" type="VARCHAR(255)"/>
+            <column name="type" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_station_work_schedule" author="alexander" >
+        <createTable tableName="station_work_schedule">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="station_work_schedule_pkey"/>
+            </column>
+
+            <column name="working_hours" type="VARCHAR(255)"/>
+            <column name="day_of_week" type="VARCHAR(255)"/>
+            <column name="station_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_station_work_schedule" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_train_table" author="alexander">
+        <createTable tableName="trains">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="trains_pkey"/>
+            </column>
+            <column name="number" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(255)"/>
+            <column name="is_hoist" type="BOOLEAN" defaultValue="false"/>
+            <column name="is_transportation_of_bicycles" type="BOOLEAN" defaultValue="false"/>
+            <column name="is_for_disabled_people" type="BOOLEAN" defaultValue="false"/>
+            <column name="is_wc" type="BOOLEAN" defaultValue="false"/>
+            <column name="is_comfort" type="BOOLEAN" defaultValue="false"/>
+            <column name="wagons_count" type="INTEGER"/>
+            <column name="seat_places_count" type="INTEGER"/>
+            <column name="standing_places_count" type="INTEGER"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_ticket_table" author="alexander" >
+        <createTable tableName="ticket_types">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ticket_types_pkey"/>
+            </column>
+            <column name="name_lv" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name_eng" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="type" type="VARCHAR(255)"/>
+            <column name="is_back" type="BOOLEAN" defaultValue="false"/>
+            <column name="back_discount" type="NUMERIC(10, 2)"/>
+            <column name="number_of_days" type="INTEGER"/>
+            <column name="number_of_trips" type="INTEGER"/>
+            <column name="discount" type="NUMERIC(10, 2)"/>
+            <column name="family_discount_type" type="VARCHAR(255)"/>
+            <column name="discount_for_above_standard_price" type="NUMERIC(10, 2)"/>
+            <column name="discount_for_below_standard_price" type="NUMERIC(10, 2)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_line_table" author="alexander" >
+        <createTable tableName="lines">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="lines_pkey"/>
+            </column>
+            <column name="name" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="color_hex_code" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_line_stations" author="alexander" >
+        <createTable tableName="line_stations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="line_stations_pkey"/>
+            </column>
+
+            <column name="station_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_station_lines_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+
+            <column name="line_id" type="BIGINT">
+                <constraints nullable="false" foreignKeyName="fk_station_lines_line" referencedTableName="lines" referencedColumnNames="id"/>
+            </column>
+
+            <column name="seq" type="INT" defaultValueNumeric="0"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_discount_table" author="alexander" >
+        <createTable tableName="discounts">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="discounts_pkey"/>
+            </column>
+
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="discount" type="NUMERIC(10, 2)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_public_holidays_table" author="alexander" >
+        <createTable tableName="public_holidays">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="public_holidays_pkey"/>
+            </column>
+
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="date" type="DATE"/>
+            <column name="is_shifted_working_day" type="BOOLEAN" defaultValue="false"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_trip_plans_table" author="alexander" >
+        <createTable tableName="route_plans">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_plans_pkey"/>
+            </column>
+
+            <column name="number" type="VARCHAR(255)"/>
+            <column name="date_from" type="DATE"/>
+            <column name="date_to" type="DATE"/>
+            <column name="station_from_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plans_station_from" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="station_to_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plans_station_to" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="trip_class" type="VARCHAR(255)"/>
+            <column name="platform_number" type="VARCHAR(255)"/>
+            <column name="train_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plans_train" referencedTableName="trains" referencedColumnNames="id"/>
+            </column>
+            <column name="line_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plans_line" referencedTableName="lines" referencedColumnNames="id"/>
+            </column>
+            <column name="is_access_city_center" type="BOOLEAN"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_trip_plan_days_of_week_table" author="alexander" >
+        <createTable tableName="trip_plan_day_of_week">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="trip_plan_day_of_week_pkey"/>
+            </column>
+
+            <column name="day_of_week" type="INTEGER"/>
+            <column name="route_plan_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plan_day_of_week" referencedTableName="route_plans" referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_trip_plan_stations_table" author="alexander" >
+        <createTable tableName="route_plan_stations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_plan_stations_pkey"/>
+            </column>
+
+            <column name="route_plan_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plan_stations_route_plan" referencedTableName="route_plans" referencedColumnNames="id"/>
+            </column>
+            <column name="station_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plan_stations_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+
+            <column name="time_from" type="TIME"/>
+            <column name="time_to" type="TIME"/>
+            <column name="seq" type="INT" defaultValueNumeric="0"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_trip_plan_discount_table" author="alexander">
+        <createTable tableName="route_plan_discounts">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_plan_discounts_pkey"/>
+            </column>
+
+            <column name="route_plan_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plan_discounts_route_plan" referencedTableName="route_plans" referencedColumnNames="id"/>
+            </column>
+            <column name="discount_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plan_discounts_discount" referencedTableName="discounts" referencedColumnNames="id"/>
+            </column>
+
+            <column name="from_date" type="DATE"/>
+            <column name="to_date" type="DATE"/>
+            <column name="percents" type="NUMBER(10,2)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="trip_plans_new_column" author="alexander">
+        <dropTable tableName="trip_plan_day_of_week"/>
+
+        <addColumn tableName="route_plans">
+            <column name="days_of_week" type="VARCHAR(256)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="create_prices_table" author="alexander">
+        <createTable tableName="prices">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="prices_pkey"/>
+            </column>
+
+            <column name="from_station_id" type="BIGINT">
+                <constraints foreignKeyName="fk_prices_stations_from" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+
+            <column name="to_station_id" type="BIGINT">
+                <constraints foreignKeyName="fk_prices_stations_to" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+
+            <column name="price" type="NUMERIC(10,2)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_trip_table" author="alexander">
+        <createTable tableName="routes">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="routes_pkey"/>
+            </column>
+
+            <column name="number" type="VARCHAR(255)"/>
+            <column name="trip_date" type="DATE"/>
+            <column name="trip_time" type="TIME"/>
+            <column name="station_from_id" type="BIGINT">
+                <constraints foreignKeyName="fk_trips_station_from" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="station_to_id" type="BIGINT">
+                <constraints foreignKeyName="fk_trips_station_to" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="planned_train_id" type="BIGINT">
+                <constraints foreignKeyName="fk_trips_planed_train" referencedTableName="trains" referencedColumnNames="id"/>
+            </column>
+            <column name="replacement_train_id" type="BIGINT">
+                <constraints foreignKeyName="fk_trips_replacement_train" referencedTableName="trains" referencedColumnNames="id"/>
+            </column>
+            <column name="line_id" type="BIGINT">
+                <constraints foreignKeyName="fk_trips_line" referencedTableName="lines" referencedColumnNames="id"/>
+            </column>
+            <column name="platform_number" type="VARCHAR(255)"/>
+            <column name="discount" type="NUMERIC(10,2)"/>
+            <column name="trip_status" type="VARCHAR(255)"/>
+            <column name="is_bus" type="BOOLEAN"/>
+            <column name="comment" type="VARCHAR(1000)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_trip_stations_table" author="alexander">
+        <createTable tableName="route_stations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_stations_pkey"/>
+            </column>
+
+            <column name="route_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_stations_route" referencedTableName="routes" referencedColumnNames="id"/>
+            </column>
+            <column name="station_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plan_stations_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+
+            <column name="time_from" type="TIME"/>
+            <column name="time_to" type="TIME"/>
+            <column name="seq" type="INT" defaultValueNumeric="0"/>
+        </createTable>
+    </changeSet>
+    
+    <changeSet id="modify_station_gps_columns" author="alexander">
+        <modifyDataType tableName="stations" columnName="longitude" newDataType="varchar(50)"/>
+        <modifyDataType tableName="stations" columnName="latitude" newDataType="varchar(50)"/>
+    </changeSet>
+
+    <changeSet id="create_rest_user_authorizations_table" author="alexander">
+        <createTable tableName="rest_user_authorizations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="rest_user_authorizations_pkey"/>
+            </column>
+
+            <column name="token" type="varchar(100)"/>
+            <column name="account_id" type="varchar(100)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="trip_class_new_column" author="alexander">
+        <addColumn tableName="routes">
+            <column name="trip_class" type="varchar(100)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="train_new_columns" author="alexander">
+        <addColumn tableName="trains">
+            <column name="luggage_count" type="INTEGER"/>
+            <column name="bicycle_count" type="INTEGER"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="modify_date_trip_stations" author="alexander">
+        <delete tableName="route_stations"/>
+        <delete tableName="routes"/>
+
+        <dropColumn tableName="route_stations" columnName="time_from"/>
+        <dropColumn tableName="route_stations" columnName="time_to"/>
+
+        <addColumn tableName="route_stations">
+            <column name="date_time_from" type="datetime"/>
+            <column name="date_time_to" type="datetime"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="create_order_table" author="alexander">
+        <createTable tableName="orders">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="orders_pkey"/>
+            </column>
+
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="user_id" type="BIGINT">
+                <constraints foreignKeyName="fk_order_user" referencedTableName="users" referencedColumnNames="id"/>
+            </column>
+            <column name="date_time" type="datetime"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_trips_table" author="alexander">
+        <createTable tableName="trips">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="tripps_pkey"/>
+            </column>
+
+            <column name="code" type="VARCHAR(255)"/>
+            <column name="date_time" type="datetime"/>
+            <column name="trip_ref_id" type="BIGINT"/>
+
+            <column name="order_id" type="BIGINT">
+                <constraints foreignKeyName="fk_trip_order" referencedTableName="orders" referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_tickets_table" author="alexander">
+        <createTable tableName="tickets">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="tickets_pkey"/>
+            </column>
+            <column name="start_station_id" type="BIGINT">
+                <constraints foreignKeyName="fk_ticket_start_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="stop_station_id" type="BIGINT">
+                <constraints foreignKeyName="fk_ticket_stop_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="route_id" type="BIGINT">
+                <constraints foreignKeyName="fk_ticket_route" referencedTableName="routes" referencedColumnNames="id"/>
+            </column>
+            <column name="line_id" type="BIGINT">
+                <constraints foreignKeyName="fk_ticket_line" referencedTableName="lines" referencedColumnNames="id"/>
+            </column>
+            <column name="ticket_ref_id" type="BIGINT"/>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="ticket_type_id" type="BIGINT">
+                <constraints foreignKeyName="fk_ticket_type" referencedTableName="ticket_types" referencedColumnNames="id"/>
+            </column>
+            <column name="price" type="NUMERIC(10,2)"/>
+            <column name="is_round_trip" type="BOOLEAN"/>
+            <column name="start_date_time" type="datetime"/>
+            <column name="expiration_date_time" type="datetime"/>
+            <column name="trip_id" type="BIGINT">
+                <constraints foreignKeyName="fk_ticket_trip" referencedTableName="trips" referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="new_columns_ticket_table" author="alexander">
+        <addColumn tableName="tickets">
+            <column name="valid_from_station_id" type="BIGINT">
+                <constraints foreignKeyName="fk_ticket_valid_from_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="valid_to_station_id" type="BIGINT">
+                <constraints foreignKeyName="fk_ticket_valid_to_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="new_column_route_table" author="alexander">
+        <addColumn tableName="routes">
+            <column name="route_plan_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_route_plan" referencedTableName="route_plans" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="create_route_generation_table" author="alexander">
+        <createTable tableName="route_generation_log">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_generation_log_pkey"/>
+            </column>
+
+            <column name="date_time" type="datetime"/>
+            <column name="route_plan_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_generation_log_route_plan" referencedTableName="route_plans" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="generated_route_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_generation_log_route" referencedTableName="routes" referencedColumnNames="id" deleteCascade="true"/>
+            </column>
+            <column name="status" type="varchar(100)"/>
+            <column name="error" type="varchar"/>
+            <column name="type" type="varchar(100)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="change_number_of_trips_column_type" author="alexander">
+        <modifyDataType tableName="ticket_types" columnName="number_of_trips" newDataType="NUMERIC(10,2)"/>
+    </changeSet>
+
+    <changeSet id="new_column_disable_web_discount" author="alexander">
+        <addColumn tableName="routes">
+            <column name="disable_web_discount" type="boolean" defaultValueBoolean="false"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="create_surcharges_table" author="alexander" >
+        <createTable tableName="surcharges">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="surcharges_pkey"/>
+            </column>
+
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="value" type="NUMERIC(10, 2)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_route_plan_surcharges_table" author="alexander">
+        <createTable tableName="route_plan_surcharges">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_plan_surcharges_pkey"/>
+            </column>
+
+            <column name="route_plan_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plan_surcharges_route_plan" referencedTableName="route_plans" referencedColumnNames="id"/>
+            </column>
+            <column name="surcharge_id" type="BIGINT">
+                <constraints foreignKeyName="fk_route_plan_surcharges_surcharge" referencedTableName="surcharges" referencedColumnNames="id"/>
+            </column>
+
+            <column name="from_date" type="DATE"/>
+            <column name="to_date" type="DATE"/>
+            <column name="value" type="NUMBER(10,2)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="new_column_surcharge_route" author="alexander">
+        <addColumn tableName="routes">
+            <column name="surcharge" type="NUMBER(10,2)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="create_cards_table" author="Edgars">
+        <createTable tableName="cards">
+            <column name="card_number" type="varchar"/>
+            <column name="pers_code_hash" type="varchar"/>
+            <column name="location" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_special_tickets_table" author="Edgars">
+        <createTable tableName="special_tickets">
+            <column name="card_number" type="varchar"/>
+            <column name="date" type="date"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_ticket_validation_events_table" author="Edgars">
+        <createTable tableName="ticket_validation_events">
+            <column name="ticket_code" type="varchar"/>
+            <column name="is_validated" type="boolean"/>
+            <column name="validation_date_time" type="timestamp without time zone"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_role_table" author="Edgars">
+        <createTable tableName="roles">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="roles_pkey"/>
+            </column>
+            <column name="name" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_menu_table" author="Edgars">
+        <createTable tableName="menus">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="menus_pkey"/>
+            </column>
+            <column name="name_lv" type="varchar"/>
+            <column name="name_eng" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_permission_table" author="Edgars">
+        <createTable tableName="permissions">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="permissions_pkey"/>
+            </column>
+            <column name="menu_id" type="BIGINT">
+                <constraints foreignKeyName="fk_permissions_menu" referencedTableName="menus" referencedColumnNames="id"/>
+            </column>
+            <column name="role_id" type="BIGINT">
+                <constraints foreignKeyName="fk_permissions_role" referencedTableName="roles" referencedColumnNames="id"/>
+            </column>
+            <column name="view" type="boolean" defaultValueBoolean="false"/>
+            <column name="edit" type="boolean" defaultValueBoolean="false"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_request_log_table" author="Edgars">
+        <createTable tableName="request_log">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="request_log_pkey"/>
+            </column>
+            <column name="object" type="varchar"/>
+            <column name="request_date_time" type="timestamp without time zone"/>
+            <column name="request" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_physical_tickets_table" author="Edgars">
+        <createTable tableName="physical_tickets">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="physical_tickets_pkey"/>
+            </column>
+            <column name="ticket_id" type="bigint"/>
+            <column name="valid_from_time" type="timestamp without time zone"/>
+            <column name="valid_to_time" type="timestamp without time zone"/>
+            <column name="zone_tariff_id" type="bigint">
+                <constraints foreignKeyName="fk_physical_tickets_zone_tariffs" referencedTableName="zone_tariffs" referencedColumnNames="id"/>
+            </column>
+            <column name="station_from_id" type="bigint">
+                <constraints foreignKeyName="fk_physical_tickets_station_from" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="station_to_id" type="bigint">
+                <constraints foreignKeyName="fk_physical_tickets_station_to" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="ticket_type" type="bigint"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_atd_ticket_table" author="Edgars">
+        <createTable tableName="atd_tickets">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="atd_tickets_pkey"/>
+            </column>
+            <column name="ticket_code" type="varchar"/>
+            <column name="valid_from_time" type="timestamp without time zone"/>
+            <column name="valid_to_time" type="timestamp without time zone"/>
+            <column name="route_id" type="bigint">
+                <constraints foreignKeyName="fk_atd_tickets_route" referencedTableName="routes" referencedColumnNames="id"/>
+            </column>
+            <column name="station_from_id" type="bigint">
+                <constraints foreignKeyName="fk_atd_tickets_station_from" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="station_to_id" type="bigint">
+                <constraints foreignKeyName="fk_atd_tickets_station_to" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="from_riga" type="bool" defaultValueBoolean="true"/>
+            <column name="added_date_time" type="timestamp without time zone"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_atd_ticket_import_log_table" author="Edgars">
+        <createTable tableName="atd_ticket_import_log">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="atd_ticket_import_log_pkey"/>
+            </column>
+            <column name="date_time" type="timestamp without time zone"/>
+            <column name="ticket_code" type="varchar"/>
+            <column name="ticket_id" type="bigint"/>
+            <column name="status" type="varchar"/>
+            <column name="error" type="varchar"/>
+            <column name="type" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-table-platforms" author="Edgars">
+        <createTable tableName="platforms">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="platforms_pkey"/>
+            </column>
+            <column name="platform_number" type="varchar"/>
+            <column name="routes" type="varchar"/>
+            <column name="dates" type="varchar"/>
+            <column name="created_date_time" type="timestamp without time zone"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_atd_ticket_import_log_table" author="Edgars">
+        <createTable tableName="atd_ticket_import_log">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="atd_ticket_import_log_pkey"/>
+            </column>
+            <column name="date_time" type="timestamp without time zone"/>
+            <column name="ticket_code" type="varchar"/>
+            <column name="ticket_id" type="bigint"/>
+            <column name="status" type="varchar"/>
+            <column name="error" type="varchar"/>
+            <column name="type" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>

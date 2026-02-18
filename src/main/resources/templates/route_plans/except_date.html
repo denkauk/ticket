@@ -1,0 +1,26 @@
+<div class="modal" tabindex="-1" role="dialog" data-bs-backdrop="static" data-bs-keyboard="false" id="confirm_date_except">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-th-text="#{routePlans.form.modal.dateExcept.title}"></h5>
+            </div>
+            <div class="modal-body" style="margin: 0 auto">
+                <div class="input-group log-event" id="form-dateExcept" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                    <input id="form-dateExceptInput" type="hidden" class="form-control" data-td-target="#form-dateExcept"
+                           th:field="*{dateExcept}" readonly/>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-th-text="#{routePlans.form.modal.dateExcept.confirm}"></button>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $('#confirm_date_except').on('show.bs.modal', function(e) {
+        $('.date-container-days').children('.dow').each(function () {
+            var element = $(this);
+            element.text(element.text().substring(0, 4));
+        });
+    });
+</script>

@@ -1,0 +1,32 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="add-route_seat_orders_lt-stations-columns" author="Edgars">
+        <addColumn tableName="route_seat_orders_lt">
+            <column name="station_from_id" type="bigint">
+                <constraints foreignKeyName="fk_route_seat_orders_lt_station_from" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="route_seat_orders_lt">
+            <column name="from_seq" type="int"/>
+        </addColumn>
+        <addColumn tableName="route_seat_orders_lt">
+            <column name="station_to_id" type="bigint">
+                <constraints foreignKeyName="fk_route_seat_orders_lt_station_to" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+        <addColumn tableName="route_seat_orders_lt">
+            <column name="to_seq" type="int"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-route_seat_orders_lt-stations-names-columns" author="Edgars">
+        <addColumn tableName="route_seat_orders_lt">
+            <column name="station_from" type="varchar"/>
+            <column name="station_to" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

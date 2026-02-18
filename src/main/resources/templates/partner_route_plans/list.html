@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <form th:action="@{/partner_route_plans}" method="get" id="route-plans-table-form">
+        <input type="hidden" name="sort" th:value="${sort != null ? sort + ',' + sortDirection : ''}">
+
+        <div class="container-fluid">
+            <div class="float-end" th:if="${permission.edit}">
+                <a class="btn btn-primary" th:href="@{/partner_route_plans/cancel}" role="button" data-bs-toggle="modal"
+                   data-bs-target="#confirm-delete" data-th-text="#{cancel.checked}"></a>
+                <a class="btn btn-primary" th:href="@{/partner_route_plans/new}" role="button" data-th-text="#{partnerRoutePlans.button.new}"></a>
+            </div>
+            <div class="row">
+                <h3 data-th-text="#{partnerRoutePlans.table.title}"></h3>
+            </div>
+
+            <div class="d-flex mb-3 filters">
+                <div class="">
+                    <label for="filter-number" class="form-label" data-th-text="#{partnerRoutePlans.table.filter.number}"></label>
+                    <input type="text" class="form-control" name="number" id="filter-number" th:value="${search.get('number')}"/>
+                </div>
+                <div class="ms-3">
+                    <label for="filter-stationFrom" class="form-label" data-th-text="#{partnerRoutePlans.table.filter.stationFrom}"></label>
+                    <select class="form-select" name="stationFrom" id="filter-stationFrom">
+                        <option value=""></option>
+                        <option th:each="station : ${allStations}"
+                                th:value="${station.id}" th:text="${station.nameLv}"
+                                th:selected="${station.id} == ${search.get('stationFrom')}"></option>
+                    </select>
+                </div>
+                <div class="ms-3">
+                    <label for="filter-stationTo" class="form-label" data-th-text="#{partnerRoutePlans.table.filter.stationTo}"></label>
+                    <select class="form-select" name="stationTo" id="filter-stationTo">
+                        <option value=""></option>
+                        <option th:each="station : ${allStations}"
+                                th:value="${station.id}" th:text="${station.nameLv}"
+                                th:selected="${station.id} == ${search.get('stationTo')}"></option>
+                    </select>
+                </div>
+                <div class="ms-3">
+                    <label for="filter-dateFrom" class="form-label" data-th-text="#{partnerRoutePlans.table.filter.dateFrom}"></label>
+                    <div class="input-group log-event" id="filter-dateFrom" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                        <input id="filter-dateFromInput" type="text" class="form-control" data-td-target="#filter-dateFrom"
+                               name="dateFrom" th:value="${search.get('dateFrom')}"/>
+                        <span class="input-group-text" data-td-target="#filter-dateFrom" data-td-toggle="datetimepicker">
+                            <i class="fas fa-calendar"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="ms-3">
+                    <label for="filter-dateTo" class="form-label" data-th-text="#{partnerRoutePlans.table.filter.dateTo}"></label>
+                    <div class="input-group log-event" id="filter-dateTo" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                        <input id="filter-dateToInput" type="text" class="form-control" data-td-target="#filter-dateTo"
+                               name="dateTo" th:value="${search.get('dateTo')}"/>
+                        <span class="input-group-text" data-td-target="#filter-dateTo" data-td-toggle="datetimepicker">
+                            <i class="fas fa-calendar"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="ms-3">
+                    <label for="filter-dateExcept" class="form-label" data-th-text="#{partnerRoutePlans.table.filter.dateExcept}"></label>
+                    <div class="input-group log-event" id="filter-dateExcept" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                        <input id="filter-dateExceptInput" type="text" class="form-control" data-td-target="#filter-dateExcept"
+                               name="dateExcept" th:value="${search.get('dateExcept')}"/>
+                        <span class="input-group-text" data-td-target="#filter-dateExcept" data-td-toggle="datetimepicker">
+                            <i class="fas fa-calendar"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="ms-3 align-items-end d-flex">
+                    <button type="submit" class="btn btn-info" data-th-text="#{table.filter.apply}"></button>
+                    <a class="btn btn-link" th:href="@{/partner_route_plans}" data-th-text="#{table.filter.clear}"></a>
+                </div>
+            </div>
+
+            <div class="col-1 mb-1">
+                <select class="form-select" name="size" id="size">
+                    <option value="10" th:selected="10 == ${size}">10</option>
+                    <option value="25" th:selected="25 == ${size}">25</option>
+                    <option value="50" th:selected="50 == ${size}">50</option>
+                    <option value="100" th:selected="100 == ${size}">100</option>
+                </select>
+            </div>
+
+            <table class="table" th:data-sort="${sort}" th:data-sort-direction="${sortDirection}">
+                <thead class="table-light">
+                    <tr class="table-bordered" style="border-top-width: 1px;">
+                        <th th:if="${permission.edit}"></th>
+                        <th data-sort="number" data-sort-direction="ASC">
+                            <th:block th:with="elemSort='number',actualSort=${sort},direction=${sortDirection}"
+                                      th:insert="~{sort_icon}"></th:block>
+                            <span class="flex-grow-1 mr-2 left" data-th-text="#{partnerRoutePlans.table.number}"></span>
+                        </th>
+                        <th data-sort="stationFrom" data-sort-direction="ASC">
+                            <th:block th:with="elemSort='stationFrom',actualSort=${sort},direction=${sortDirection}"
+                                      th:insert="~{sort_icon}"></th:block>
+                            <span class="flex-grow-1 mr-2 left" data-th-text="#{partnerRoutePlans.table.stationFrom}"></span>
+                        </th>
+                        <th data-sort="stationTo" data-sort-direction="ASC">
+                            <th:block th:with="elemSort='stationTo',actualSort=${sort},direction=${sortDirection}"
+                                      th:insert="~{sort_icon}"></th:block>
+                            <span class="flex-grow-1 mr-2 left" data-th-text="#{partnerRoutePlans.table.stationTo}"></span>
+                        </th>
+                        <th data-sort="dateFrom" data-sort-direction="ASC">
+                            <th:block th:with="elemSort='dateFrom',actualSort=${sort},direction=${sortDirection}"
+                                      th:insert="~{sort_icon}"></th:block>
+                            <span class="flex-grow-1 mr-2 left" data-th-text="#{partnerRoutePlans.table.dateFrom}"></span>
+                        </th>
+                        <th data-sort="dateTo" data-sort-direction="ASC">
+                            <th:block th:with="elemSort='dateTo',actualSort=${sort},direction=${sortDirection}"
+                                      th:insert="~{sort_icon}"></th:block>
+                            <span class="flex-grow-1 mr-2 left" data-th-text="#{partnerRoutePlans.table.dateTo}"></span>
+                        </th>
+                        <th data-sort="timeFrom" data-sort-direction="ASC">
+                            <th:block th:with="elemSort='timeFrom',actualSort=${sort},direction=${sortDirection}"
+                                      th:insert="~{sort_icon}"></th:block>
+                            <span class="flex-grow-1 mr-2 left" data-th-text="#{partnerRoutePlans.table.timeFrom}"></span>
+                        </th>
+                        <th data-sort="daysOfWeek" data-sort-direction="ASC">
+                            <th:block th:with="elemSort='daysOfWeek',actualSort=${sort},direction=${sortDirection}"
+                                      th:insert="~{sort_icon}"></th:block>
+                            <span class="flex-grow-1 mr-2 left" data-th-text="#{partnerRoutePlans.table.daysOfWeek}"></span>
+                        </th>
+                        <th data-sort="routePlanStatus" data-sort-direction="ASC">
+                            <th:block th:with="elemSort='routePlanStatus',actualSort=${sort},direction=${sortDirection}"
+                                      th:insert="~{sort_icon}"></th:block>
+                            <span class="flex-grow-1 mr-2 left" data-th-text="#{partnerRoutePlans.table.status}"></span>
+                        </th>
+                        <th data-sort="comment" data-sort-direction="ASC">
+                            <th:block th:with="elemSort='comment',actualSort=${sort},direction=${sortDirection}"
+                                      th:insert="~{sort_icon}"></th:block>
+                            <span class="flex-grow-1 mr-2 left" data-th-text="#{partnerRoutePlans.table.comment}"></span>
+                        </th>
+                        <th th:if="${permission.edit}"><span class="flex-grow-1 mr-2 left" data-th-text="#{table.actions}"></span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="row : ${routePlans}">
+                        <td class="align-middle" th:if="${permission.edit}">
+                            <input type="checkbox">
+                            <input type="hidden" th:value="${row.id}">
+                        </td>
+                        <td class="align-middle" th:text="${row.number}"></td>
+                        <td class="align-middle" th:text="${row.stationFrom.nameLv}"></td>
+                        <td class="align-middle" th:text="${row.stationTo.nameLv}"></td>
+                        <td class="align-middle" th:text="${#temporals.format(row.dateFrom, 'dd.MM.yyyy')}"></td>
+                        <td class="align-middle" th:text="${#temporals.format(row.dateTo, 'dd.MM.yyyy')}"></td>
+                        <td class="align-middle" th:text="${row.timeFrom}"></td>
+                        <td class="align-middle" th:text="${row.daysOfWeek()}"></td>
+                        <td class="align-middle" th:text="#{'partnerRoutePlans.form.status.' + ${row.getRoutePlanStatus()}}"></td>
+                        <td class="align-middle" th:text="${row.comment}"></td>
+                        <td class="align-middle" th:if="${permission.edit}">
+                            <a class="btn btn-icon btn-outline-secondary" th:href="@{/partner_route_plans/new?copyId={id}(id=${row.id})}">
+                                <i class="fa-regular fa-copy"></i>
+                            </a>
+
+                            <a class="btn btn-icon btn-outline-secondary" th:href="@{/partner_route_plans/{id}/edit(id=${row.id})}">
+                                <th:block th:with="icon='pencil',size=16" th:insert="~{icon}"></th:block>
+                            </a>
+
+                            <button type="submit" class="btn btn-icon btn-outline-danger delete-button" th:value="${row.id}"
+                                    th:data-value="${row.id}" th:data-name="${row.id}" data-bs-toggle="modal"
+                                    data-bs-target="#confirm-delete">
+                                <th:block th:with="icon='trash',size=16" th:insert="~{icon}"></th:block>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div th:with="section='partner_route_plans',page=${routePlans}" th:insert="~{pagination}"></div>
+
+            <div th:insert="~{delete}"></div>
+
+            <script th:inline="javascript">
+                $(document).ready(function () {
+                    $('#filter-stationFrom').select2({
+                        theme: 'bootstrap-5',
+                        ajax: null,
+                        minimumInputLength: 0,
+                        allowClear: true,
+                        placeholder: ''
+                    });
+
+                    $('#filter-stationTo').select2({
+                        theme: 'bootstrap-5',
+                        ajax: null,
+                        minimumInputLength: 0,
+                        allowClear: true,
+                        placeholder: ''
+                    });
+
+                    $('input#filter-dateFromInput').inputmask({
+                        alias: "datetime",
+                        inputFormat: "dd.mm.yyyy",
+                        clearIncomplete: true
+                    });
+
+                    $('input#filter-dateToInput').inputmask({
+                        alias: "datetime",
+                        inputFormat: "dd.mm.yyyy",
+                        clearIncomplete: true
+                    });
+
+                    $('input#filter-dateExceptInput').inputmask({
+                        alias: "datetime",
+                        inputFormat: "dd.mm.yyyy",
+                        clearIncomplete: true
+                    });
+
+                    new tempusDominus.TempusDominus(document.getElementById('filter-dateFrom'), {
+                        localization: {
+                            locale: 'lv-LV',
+                            startOfTheWeek: 1,
+                            format: 'dd.MM.yyyy'
+                        },
+                        display: {
+                            components: {
+                                clock: false
+                            }
+                        }
+                    });
+
+                    new tempusDominus.TempusDominus(document.getElementById('filter-dateTo'), {
+                        localization: {
+                            locale: 'lv-LV',
+                            startOfTheWeek: 1,
+                            format: 'dd.MM.yyyy'
+                        },
+                        display: {
+                            components: {
+                                clock: false
+                            }
+                        }
+                    });
+
+                    new tempusDominus.TempusDominus(document.getElementById('filter-dateExcept'), {
+                        localization: {
+                            locale: 'lv-LV',
+                            startOfTheWeek: 1,
+                            format: 'dd.MM.yyyy'
+                        },
+                        display: {
+                            components: {
+                                clock: false
+                            }
+                        }
+                    });
+
+                    $('.delete-button').on('click', function (event) {
+                        event.preventDefault();
+                    });
+
+                    $('#confirm-delete').on('show.bs.modal', function (e) {
+                        var target = $(e.relatedTarget);
+                        $(this).find('input#deleteModal').attr('value', target.data('value'));
+                    });
+
+                    $('.btn-danger').on('click', function (event) {
+                        let routePlanId = $('input#deleteModal').val();
+                        event.preventDefault();
+                        toastr.options = {
+                            positionClass: "toast-bottom-center"
+                        }
+
+                        if (routePlanId != '') {
+                            $.ajax({
+                                url: '/partner_route_plans/' + routePlanId + '/delete',
+                                data: {
+                                    routePlanId: routePlanId,
+                                    _csrf: [[${_csrf.token}]]
+                                },
+                                type: 'POST',
+                                success: function (response) {
+                                    document.location.reload();
+                                },
+                                error: function (error) {
+                                    if (error.responseJSON.message === 'Nedrīkst rediģēt!') {
+                                        toastr.error(error.responseJSON.message);
+                                        $('#confirm-delete').modal('hide');
+                                    } else {
+                                        toastr.error('Reisu plāns ar ID=' + routePlanId + ' tiek izmantots!');
+                                        $('#confirm-delete').modal('hide');
+                                    }
+                                }
+                            });
+                        } else {
+                            $.ajax({
+                                url: '/partner_route_plans/cancel',
+                                data: {
+                                    _csrf: [[${_csrf.token}]]
+                                },
+                                type: 'POST',
+                                beforeSend: function () {
+                                    $('#confirm-delete .modal-body').html(`
+                                        <div class='text-center'>
+                                            <div class='spinner-border m-3'>
+                                                <span class='sr-only'>Loading...</span>
+                                            </div>
+                                        </div>
+                                    `);
+                                },
+                                success: function (response) {
+                                    document.location.reload();
+                                },
+                                error: function (error) {
+                                    toastr.error('Kāds no reisu plāniem tiek izmantots!');
+                                    $('#confirm-delete').modal('hide');
+                                }
+                            });
+                        }
+                    });
+                });
+
+                $('#size').on('change', function () {
+                    $('form').submit();
+                });
+
+                sortableTable($('#route-plans-table-form'));
+            </script>
+        </div>
+    </form>
+</th:block>

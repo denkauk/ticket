@@ -1,0 +1,74 @@
+server:
+  tomcat:
+    connection-timeout: -1
+
+spring:
+  data.web.pageable.default-page-size: 10
+  mvc:
+    static-path-pattern: /resources/**
+  liquibase:
+    change-log: classpath:/db/changelog/changelog.xml
+  profiles:
+      active: localhost
+  datasource:
+    hikari:
+      connection-init-sql: SET TIME ZONE 'Europe/Riga'
+      minimum-idle: 5
+      maximum-pool-size: 50
+      idle-timeout: 240000
+      connection-timeout: 600000
+      leak-detection-threshold: 600000
+    tomcat:
+      init-s-q-l: SET TIME ZONE 'Europe/Riga'
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        temp:
+          use_jdbc_metadata_defaults: false
+        format_sql: true
+        jdbc:
+          time_zone: GMT+2
+          lob:
+            non_contextual_creation: true
+      open-in-view: true
+  sql:
+    init:
+      mode: never
+      encoding: UTF-8
+  mail:
+    protocol: smtp
+    host: smtprelay1.schwenkad.com
+    port: 25
+    properties:
+      from: PV-notification.dms@pv.lv
+      personal: PV Support
+
+logging:
+  pattern:
+    dateformat: yyyy-MM-dd'T'HH:mm:ss.SSSXXX,Europe/Riga
+
+springdoc:
+  api-docs:
+    path: /openapi
+  swagger-ui:
+    path: /swagger
+    disable-swagger-default-url: true
+
+pv:
+  atd:
+    API-A: API-A
+    API-V: API-V
+    command:
+      changeAccountPassword: ChangeAccountPassword
+      loginAccount: LoginAccount
+      ticketDataLimited: TicketDataLimited
+      sendTicketEvent: SendTicketEvent
+  distribution:
+    link: https://intl.vivi.lv/result?retailerPartnerNumber=285496&locale=en&departureDate={date}&pax=1&seatProduct=false&departureStation={fromStation}&arrivalStation={toStation}&currency=EUR
+  partner:
+    link:
+      ltg: https://bilietas.ltglink.lt/journeys?oStop={startId}&dStop={endId}&oDate={date}
+      elron: https://elron.pilet.ee/en/otsing/{startName}/{endName}/{date}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <div class="container-fluid">
+        <div class="row">
+            <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{stations.edit.form.title}"></h3>
+            <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{stations.new.form.title}"></h3>
+        </div>
+
+        <form th:object="${station}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <input type="hidden" name="referrer" th:value="${referrer}" />
+            <input type="hidden" name="id" th:field="*{id}" />
+
+            <div class="row">
+                <div class="mb-3 col-2">
+                    <label for="form-name_lv" class="form-label" data-th-text="#{stations.form.name_lv}"></label>
+                    <input type="text" autofocus="autofocus" class="form-control" id="form-name_lv" maxlength="100"
+                           th:field="*{nameLv}" th:classappend="${#fields.hasErrors('nameLv')} ? 'is-invalid'" required/>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nameLv')}" th:errors="*{nameLv}"></div>
+                </div>
+
+                <div class="mb-3 col-2">
+                    <label for="form-name_eng" class="form-label" data-th-text="#{stations.form.name_eng}"></label>
+                    <input type="text" class="form-control" id="form-name_eng" th:field="*{nameEng}" maxlength="100"
+                           th:classappend="${#fields.hasErrors('nameEng')} ? 'is-invalid'" required/>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nameEng')}" th:errors="*{nameEng}"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="mb-3 col-1">
+                    <label for="form-zone" class="form-label" data-th-text="#{stations.form.zone1}"></label>
+                    <select class="form-select" id="form-zone" th:field="*{zone}">
+                        <option value=""></option>
+                        <option th:each="zoneType : ${T(bi.lv.pv.model.station.StationZone).values()}"
+                                th:value="${zoneType}" th:text="${zoneType}"></option>
+                    </select>
+                </div>
+
+                <div class="mb-3 col-1">
+                    <label for="form-zone2" class="form-label" data-th-text="#{stations.form.zone2}"></label>
+                    <select class="form-select" id="form-zone2" th:field="*{zone2}">
+                        <option value=""></option>
+                        <option th:each="zoneType : ${T(bi.lv.pv.model.station.StationZone).values()}"
+                                th:value="${zoneType}" th:text="${zoneType}"></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mb-3 col-2">
+                <label for="form-latitude" class="form-label" data-th-text="#{stations.form.latitude}"></label>
+                <input class="form-control" id="form-latitude" th:field="*{latitude}"
+                       th:classappend="${#fields.hasErrors('latitude')} ? 'is-invalid'"/>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('latitude')}" th:errors="*{latitude}"></div>
+            </div>
+
+            <div class="mb-3 col-2">
+                <label for="form-longitude" class="form-label" data-th-text="#{stations.form.longitude}"></label>
+                <input class="form-control" id="form-longitude" th:field="*{longitude}"
+                       th:classappend="${#fields.hasErrors('longitude')} ? 'is-invalid'"/>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('longitude')}" th:errors="*{longitude}"></div>
+            </div>
+
+            <div class="mb-3">
+                <div class="form-check form-check-inline me-5" th:each="stationType : ${T(bi.lv.pv.model.station.StationType).values()}">
+                    <input type="radio" class="form-check-input" th:id="${'form_station_type_' + stationType}"
+                           th:field="*{type}" th:value="${stationType}" name="type"/>
+                    <label class="form-check-label" th:for="${'form_station_type_' + stationType}" data-th-text="#{'stations.form.type.' + ${stationType}}"></label>
+                </div>
+            </div>
+
+            <div class="mb-3 col-2">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="form-freeBus" th:field="*{freeBus}"/>
+                    <label class="form-check-label" for="form-freeBus" data-th-text="#{stations.form.freeBus}"></label>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-3">
+                    <label for="form-platformTypes" class="form-label" data-th-text="#{stations.form.platformTypes}"></label>
+                    <select class="form-select" id="form-platformTypes" th:field="*{platformTypes}" multiple>
+                        <option th:each="platformType : ${T(bi.lv.pv.model.station.PlatformType).values()}"
+                                th:value="${platformType}" th:text="${platformType}"></option>
+                    </select>
+                    <textarea class="d-none" id="platformTypes" th:text="${station.platformTypes}"></textarea>
+                </div>
+
+                <div class="col-2">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="form-acHoist" th:field="*{acHoist}"/>
+                        <label class="form-check-label" for="form-acHoist" data-th-text="#{stations.form.acHoist}"></label>
+                    </div>
+                </div>
+
+                <div class="col-2">
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="form-ldzHoist" th:field="*{ldzHoist}"/>
+                        <label class="form-check-label" for="form-ldzHoist" data-th-text="#{stations.form.ldzHoist}"></label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col-4">
+                    <label for="form-comment_lv" class="form-label" data-th-text="#{stations.form.comment_lv}"></label>
+                    <textarea class="form-control" id="form-comment_lv" rows="6"
+                              th:field="*{commentLv}" th:classappend="${#fields.hasErrors('commentLv')} ? 'is-invalid'"></textarea>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('commentLv')}" th:errors="*{commentLv}"></div>
+                </div>
+
+                <div class="col-4">
+                    <label for="form-comment_eng" class="form-label" data-th-text="#{stations.form.comment_eng}"></label>
+                    <textarea class="form-control" id="form-comment_eng" rows="6"
+                              th:field="*{commentEng}" th:classappend="${#fields.hasErrors('commentEng')} ? 'is-invalid'"></textarea>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('commentEng')}" th:errors="*{commentEng}"></div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <a th:href="@{/stations}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+                <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+            </div>
+        </form>
+    </div>
+
+    <script th:inline="javascript">
+        let platformTypes = $('#platformTypes').text();
+        if (platformTypes.length > 0) {
+            let oldTags = platformTypes.split(',');
+            $('#form-platformTypes').val(oldTags);
+        }
+
+        $('#form-platformTypes').select2({
+            theme: 'bootstrap-5',
+            ajax: null,
+            minimumInputLength: 0,
+            placeholder: ''
+        });
+
+        $(document).ready(function () {
+            $('input#form-latitude').inputmask("[-]99.99{1,15}");
+            $('input#form-longitude').inputmask("[-]99.99{1,15}");
+
+            if ($('#form-zone').val() !== '') {
+                $('#form-zone2').attr('disabled', false);
+            } else {
+                $('#form-zone2').attr('disabled', true);
+                $('#form-zone2').val(null);
+            }
+
+            $('#form-zone').on('change', function () {
+                if ($(this).val() !== '') {
+                    $('#form-zone2').attr('disabled', false);
+                } else {
+                    $('#form-zone2').attr('disabled', true);
+                    $('#form-zone2').val(null);
+                }
+            });
+        });
+    </script>
+</th:block>

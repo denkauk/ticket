@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <div class="container-fluid">
+        <div class="row">
+            <h3>
+                [[#{priceMatrix.form.title.start}]]
+                <span class="line_name"></span>
+                [[#{priceMatrix.form.title.end}]]
+            </h3>
+        </div>
+
+        <form method="post" th:object="${priceMatrix}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <input type="hidden" name="id" th:field="*{id}" />
+
+            <div class="mb-3 col-3">
+                <label for="form-name" class="form-label" data-th-text="#{priceMatrix.form.name}"></label>
+                <input type="text" class="form-control" id="form-name" maxlength="100"
+                       th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" required/>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+
+            <div class="row">
+                <div class="mb-3 col-2">
+                    <label for="form-activeFrom" class="form-label" data-th-text="#{priceMatrix.form.activeFrom}"></label>
+                    <div class="input-group log-event" id="form-activeFrom" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                        <input id="form-activeFromInput" type="text" class="form-control" data-td-target="#form-activeFrom"
+                               th:field="*{activeFrom}" th:classappend="${#fields.hasErrors('activeFrom')} ? 'is-invalid'"/>
+                        <span class="input-group-text" data-td-target="#filter-activeFrom" data-td-toggle="datetimepicker">
+                            <i class="fas fa-calendar"></i>
+                        </span>
+                    </div>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('activeFrom')}" th:errors="*{activeFrom}"></div>
+                </div>
+
+                <div class="mb-3 col-2">
+                    <label for="form-activeTo" class="form-label" data-th-text="#{priceMatrix.form.activeTo}"></label>
+                    <div class="input-group log-event" id="form-activeTo" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                        <input id="form-activeToInput" type="text" class="form-control" data-td-target="#form-activeTo"
+                               th:field="*{activeTo}" th:classappend="${#fields.hasErrors('activeTo')} ? 'is-invalid'"/>
+                        <span class="input-group-text" data-td-target="#filter-activeTo" data-td-toggle="datetimepicker">
+                            <i class="fas fa-calendar"></i>
+                        </span>
+                    </div>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('activeTo')}" th:errors="*{activeTo}"></div>
+                </div>
+            </div>
+
+            <div class="col-2 mb-3">
+                <label for="form-line" class="form-label" data-th-text="#{priceMatrix.form.lines}"></label>
+                <select class="form-select" id="form-line">
+                    <option th:each="line: ${allLines}" th:value="${line.id}" th:text="${line.nameLv}"></option>
+                </select>
+            </div>
+
+            <div class="overflow-auto">
+                <table class="table" id="prices_table">
+                </table>
+            </div>
+
+            <button type="submit" name="action" value="save" class="btn btn-primary mt-4" data-th-text="#{priceMatrix.form.save}" th:if="${permission.edit}"></button>
+        </form>
+    </div>
+
+    <script th:inline="javascript">
+        var edit = /*[[${permission.edit}]]*/'';
+
+        $(document).ready(function () {
+            new tempusDominus.TempusDominus(document.getElementById('form-activeFrom'), {
+                localization: {
+                    locale: 'lv-LV',
+                    startOfTheWeek: 1,
+                    format: 'dd.MM.yyyy'
+                },
+                display: {
+                    components: {
+                        clock: false
+                    }
+                }
+            });
+            new tempusDominus.TempusDominus(document.getElementById('form-activeTo'), {
+                localization: {
+                    locale: 'lv-LV',
+                    startOfTheWeek: 1,
+                    format: 'dd.MM.yyyy'
+                },
+                display: {
+                    components: {
+                        clock: false
+                    }
+                }
+            });
+
+            drawPriceMatrix();
+
+            $('#form-line').on('change', function (){
+                drawPriceMatrix();
+            });
+
+            function drawPriceMatrix(){
+                let priceMatrixId = $('#id').val() == '' ? 0 : $('#id').val();
+                let lineId = $('#form-line').val();
+                var priceIndex = 0;
+
+                $.ajax({
+                    url: '/admin/api/price_matrix',
+                    data: { priceMatrixId: priceMatrixId, lineId: lineId },
+                    success: function (matrix){
+                        let priceTable = $("#prices_table");
+                        priceTable.empty();
+                        priceIndex = 0;
+
+                        $('.line_name').text($('#form-line option:selected').text());
+
+                        let thead = "<thead><tr><td class='cell-border'></td>";
+                        matrix.stations.forEach(function (item, indexItem){
+                            thead += "<td class='text-center cell-border'>" + item.nameLv + "</td>"
+                        })
+                        thead += "</tr></thead>";
+                        priceTable.append(thead);
+
+                        let tbody = "<tbody>";
+                        matrix.prices.forEach(function (item, indexItem){
+                            tbody += "<tr><td class='cell-border'>" + matrix.stations[indexItem].nameLv + "</td>"
+                            item.forEach(function (subItem, indexSubItem){
+                                let id = subItem.id === null ? "" : subItem.id;
+                                let price = subItem.price === null ? "" : subItem.price;
+
+                                if (edit) {
+                                    tbody += "<td class='cell-no-border'>" +
+                                        "<input type='hidden' name='prices[" + priceIndex + "].id' value='" + id + "'/>" +
+                                        "<input type='hidden' name='prices[" + priceIndex + "].priceMatrix.id' value='" + $('#id').val() + "'/>" +
+                                        "<input type='hidden' name='prices[" + priceIndex + "].fromStation' value='" + subItem.fromStation.id + "'/>" +
+                                        "<input type='hidden' name='prices[" + priceIndex + "].toStation' value='" + subItem.toStation.id + "'/>" +
+                                        "<input type='number' name='prices[" + priceIndex + "].price' style='width: 80px' min='0' step='0.01' max='999999' class='form-control mx-auto fixedTwoDecimals' value='" + price + "'/>" +
+                                        "</td>";
+                                } else {
+                                    tbody += "<td class='cell-no-border'>" +
+                                        "<input type='hidden' name='prices[" + priceIndex + "].id' value='" + id + "'/>" +
+                                        "<input type='hidden' name='prices[" + priceIndex + "].priceMatrix.id' value='" + $('#id').val() + "'/>" +
+                                        "<input type='hidden' name='prices[" + priceIndex + "].fromStation' value='" + subItem.fromStation.id + "'/>" +
+                                        "<input type='hidden' name='prices[" + priceIndex + "].toStation' value='" + subItem.toStation.id + "'/>" +
+                                        "<input type='number' name='prices[" + priceIndex + "].price' style='width: 80px' min='0' step='0.01' max='999999' class='form-control mx-auto fixedTwoDecimals' value='" + price + "' readonly/>" +
+                                        "</td>";
+                                }
+                                priceIndex++;
+                            });
+                            tbody += "<td colspan='" + matrix.prices.length - indexItem + "'></td></tr>";
+                        })
+                        priceTable.append(tbody);
+
+                        $('input[type="number"].fixedTwoDecimals').each(function (index){
+                            fixedTwoDecimals(this);
+                            allowComma(this);
+                        });
+                    }
+                });
+            }
+        })
+    </script>
+</th:block>

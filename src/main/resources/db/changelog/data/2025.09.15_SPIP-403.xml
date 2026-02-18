@@ -1,0 +1,132 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="add-discounts-code-and-is_active-column" author="Edgars">
+        <addColumn tableName="discounts">
+            <column name="code" type="varchar"/>
+            <column name="is_active" type="boolean" defaultValueBoolean="true"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-surcharges-code-and-is_active-column" author="Edgars">
+        <addColumn tableName="surcharges">
+            <column name="code" type="varchar"/>
+            <column name="is_active" type="boolean" defaultValueBoolean="true"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="update-discounts-and-surcharges-is_active" author="Edgars">
+        <sql>
+            update discounts
+            set is_active = false
+            where trim(name) in ('Sezona','GHETTO GAME');
+
+            update surcharges
+            set is_active = false
+            where trim(name) in ('Dīzeļvilcieniem posmā Rīga-Lielvārde-Rīga',
+                                 'Par ātrumu un sēdvietu vilcienos ar numurētām vietām',
+                                 'Par sēdvietu komforta vagonā vilcienos ar numurētām vietām',
+                                 'Dīzeļvilcieniem posmā Rīga-Jelgava-Rīga');
+        </sql>
+    </changeSet>
+
+    <changeSet id="update-discounts-and-surcharges-code" author="Edgars">
+        <sql>
+            update discounts
+            set code = 'MUSEUMNIGHT50'
+            where trim(name) in ('Muzeju nakts');
+
+            update surcharges
+            set code = 'DVSPEED070'
+            where trim(name) in ('Dīzeļvilcieniem par ātrumu')
+            and value = 0.7;
+
+            update surcharges
+            set code = 'DV100'
+            where trim(name) in ('Piemaksa DV vilcienos');
+
+            update surcharges
+            set code = 'DVSPEED100'
+            where trim(name) in ('Dīzeļvilcieniem par ātrumu')
+            and value = 1;
+
+            update surcharges
+            set code = 'PESA100'
+            where trim(name) in ('Piemaksa PESA vilcienam');
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-ticket_discounts-code-column" author="Edgars">
+        <addColumn tableName="ticket_discounts">
+            <column name="code" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-ticket_surcharges-code-column" author="Edgars">
+        <addColumn tableName="ticket_surcharges">
+            <column name="code" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="drop-ticket_discounts-and-ticket_surcharges-tables" author="Edgars">
+        <dropTable tableName="ticket_discounts"/>
+        <dropTable tableName="ticket_surcharges"/>
+    </changeSet>
+
+    <changeSet id="create-ticket_price_adjustments-table" author="Edgars">
+        <createTable tableName="ticket_price_adjustments">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ticket_price_adjustments_pkey"/>
+            </column>
+            <column name="ticket_id" type="bigint">
+                <constraints foreignKeyName="fk_ticket_price_adjustments_ticket" referencedTableName="tickets" referencedColumnNames="id"/>
+            </column>
+            <column name="name" type="varchar"/>
+            <column name="value" type="NUMERIC(10,2)"/>
+            <column name="code" type="varchar"/>
+            <column name="adjustment_type" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="add-atd_tickets-line_id-column" author="Edgars">
+        <addColumn tableName="atd_tickets">
+            <column name="line_id" type="bigint">
+                <constraints foreignKeyName="fk_atd_tickets_line" referencedTableName="lines" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-mobilly_tickets-line_id-column" author="Edgars">
+        <addColumn tableName="mobilly_tickets">
+            <column name="line_id" type="bigint">
+                <constraints foreignKeyName="fk_mobilly_tickets_line" referencedTableName="lines" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-physical_tickets-line_id-column" author="Edgars">
+        <addColumn tableName="physical_tickets">
+            <column name="line_id" type="bigint">
+                <constraints foreignKeyName="fk_physical_tickets_line" referencedTableName="lines" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-ticket_types-controller_attention-column" author="Edgars">
+        <addColumn tableName="ticket_types">
+            <column name="controller_attention" type="bool" defaultValueBoolean="false"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="update-ticket_types-controller_attention-value" author="Edgars">
+        <sql>
+            update ticket_types
+            set controller_attention = true
+            where (active_to is null or active_to >= current_date)
+            and family_discount_type in ('Family40','Family50','Family90');
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

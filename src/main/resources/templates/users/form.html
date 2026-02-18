@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+<div class="container-fluid">
+    <div class="row">
+        <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{users.edit.form.title}"></h3>
+        <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{users.new.form.title}"></h3>
+    </div>
+
+    <form th:object="${user}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="hidden" name="referrer" th:value="${referrer}" />
+        <input type="hidden" name="id" th:field="*{id}" />
+
+        <div class="mb-3 col-2">
+            <label for="form-firstName" class="form-label" data-th-text="#{users.form.firstName}"></label>
+            <input type="text" autofocus="autofocus" class="form-control" id="form-firstName" th:field="*{firstName}" maxlength="100"
+                   th:classappend="${#fields.hasErrors('firstName')} ? 'is-invalid'" required/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+        </div>
+
+        <div class="mb-3 col-2">
+            <label for="form-lastName" class="form-label" data-th-text="#{users.form.lastName}"></label>
+            <input type="text" class="form-control" id="form-lastName" th:field="*{lastName}" maxlength="100"
+                   th:classappend="${#fields.hasErrors('lastName')} ? 'is-invalid'" required/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+        </div>
+
+        <div class="mb-3 col-2">
+            <label for="form-email" class="form-label" data-th-text="#{users.form.email}"></label>
+            <input type="email" class="form-control" id="form-email" th:field="*{email}" maxlength="100"
+                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'" required/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+        </div>
+
+        <div class="mb-3 col-2">
+            <label for="form-role" class="form-label" data-th-text="#{users.form.role}"></label>
+            <select class="form-select" th:field="*{role}" id="form-role" required>
+                <option value=""></option>
+                <option th:each="role : ${roles}" th:value="${role.id}" th:text="${role.name}"></option>
+            </select>
+        </div>
+
+        <div class="col-2" th:if="${type.name() == 'NEW'}">
+            <label for="form-password" class="form-label" data-th-text="#{users.new.form.password}"></label>
+            <input type="password" autocomplete="new-password" class="form-control" id="form-password" maxlength="50"
+                   th:field="*{password}" th:classappend="${#fields.hasErrors('password')} ? 'is-invalid'" required/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+        </div>
+        <div class="mb-3 col-2" th:if="${type.name() == 'NEW'}">
+            <div class="col-sm-10">
+                <input class="form-check-input" type="checkbox" value="" id="password-show" onclick="myFunction()">
+                <label class="form-check-label" for="password-show" data-th-text="#{login.password.show}"></label>
+            </div>
+        </div>
+
+        <div class="col-2" th:if="${type.name() == 'NEW'}">
+            <label for="form-passwordRepeated" class="form-label"
+                   data-th-text="#{users.new.form.passwordRepeat}"></label>
+            <input type="password" autocomplete="new-password" class="form-control" id="form-passwordRepeated" maxlength="50"
+                   th:field="*{passwordRepeated}"
+                   th:classappend="${#fields.hasErrors('passwordRepeated')} ? 'is-invalid'" required/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('passwordRepeated')}"
+                 th:errors="*{passwordRepeated}"></div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <a th:href="@{/users}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+            <!--<button th:if="${type.name() == 'EDIT'}" type="button" class="btn btn-warning" data-th-text="#{users.form.sendCredentials}"></button>-->
+            <div th:if="${type.name() == 'EDIT'}" class="mx-sm-4 my-sm-2">
+                <input class="form-check-input" type="checkbox" id="form-isBlocked" th:field="*{isBlocked}">
+                <label class="form-check-label" for="form-isBlocked" data-th-text="#{users.edit.form.isBlocked}"></label>
+            </div>
+            <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+        </div>
+    </form>
+</div>
+
+    <script>
+        function myFunction() {
+            var x = document.getElementById('form-password');
+            var y = document.getElementById('form-passwordRepeated');
+            if (x.type === 'password') {
+                x.type = 'text';
+                y.type = 'text';
+            } else {
+                x.type = 'password';
+                y.type = 'password';
+            }
+        }
+    </script>
+</th:block>>
+</html>

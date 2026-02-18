@@ -1,0 +1,100 @@
+version: "3.8"
+services:
+  pv-int-app:
+    container_name: pv-int-app
+    build:
+      context: "."
+      dockerfile: Dockerfile
+    restart: always
+    expose:
+      - 8080
+    environment:
+      TZ: 'Europe/Riga'
+    depends_on:
+      - pv-int-redis
+      - pv-int-db-v2
+    volumes:
+      - /opt/docker-shared/pv-int/files:/opt/fileStore
+      - /opt/docker-shared/pv-int/logs:/opt/log
+    ports:
+      - "8421:8080"
+
+  pv-int-cron:
+    container_name: pv-int-cron
+    build:
+      context: "."
+      dockerfile: Dockerfile-cron
+    restart: always
+    expose:
+      - 8080
+    environment:
+      TZ: 'Europe/Riga'
+    depends_on:
+      - pv-int-db-v2
+    volumes:
+      - /opt/docker-shared/pv-int/files:/opt/fileStore
+      - /opt/docker-shared/pv-int/logs:/opt/log
+
+  pv-int-lt:
+    container_name: pv-int-lt
+    build:
+      context: "."
+      dockerfile: Dockerfile-LT
+    restart: always
+    expose:
+      - 8080
+    environment:
+      TZ: 'Europe/Riga'
+    depends_on:
+      - pv-int-db-v2
+    volumes:
+      - /opt/docker-shared/pv-int/files:/opt/fileStore
+      - /opt/docker-shared/pv-int/logs:/opt/log
+    ports:
+      - "8422:8080"
+
+  pv-int-rs:
+    container_name: pv-int-rs
+    build:
+      context: "."
+      dockerfile: Dockerfile-RS
+    restart: always
+    expose:
+      - 8080
+    environment:
+      TZ: 'Europe/Riga'
+    depends_on:
+      - pv-int-db-v2
+    volumes:
+      - /opt/docker-shared/pv-int/files:/opt/fileStore
+      - /opt/docker-shared/pv-int/logs:/opt/log
+    ports:
+      - "8428:8080"
+
+  pv-int-redis:
+    container_name: pv-int-redis
+    image: redis:7.4.2
+    restart: always
+    volumes:
+      - /opt/docker-shared/pv-int/redis:/data
+    ports:
+      - "6379:6379"
+
+  pv-int-db-v2:
+    container_name: pv-int-db-v2
+    image: postgres:13-alpine
+    restart: always
+    expose:
+      - 5432
+    environment:
+      TZ: 'Europe/Riga'
+      POSTGRES_PASSWORD: 5QqcaZr6oU7H
+      POSTGRES_DB: pv
+    volumes:
+      - pv-int-db-v2:/var/lib/postgresql/data
+      - /opt/docker-shared/backup/pv-int:/backup
+    ports:
+      - "5437:5432"
+
+volumes:
+  pv-int-db-v2:

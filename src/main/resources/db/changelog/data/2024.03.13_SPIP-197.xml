@@ -1,0 +1,49 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="create-price-matrix-table" author="Edgars">
+        <createTable tableName="price_matrix">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="price_matrix_pkey"/>
+            </column>
+            <column name="name" type="varchar"/>
+            <column name="active_from" type="date"/>
+            <column name="active_to" type="date"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="insert-price-matrix-temp-row" author="Edgars">
+        <sql>
+            insert into price_matrix (id, name, active_from, active_to) values
+            (nextval('price_matrix_id_seq'), 'v1', '2023-12-01', '2024-03-31'),
+            (nextval('price_matrix_id_seq'), 'v2', '2024-04-01', null);
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-prices-price-matrix-id-column" author="Edgars">
+        <addColumn tableName="prices">
+            <column name="price_matrix_id" type="bigint" defaultValueNumeric="1">
+                <constraints nullable="false" foreignKeyName="fk_prices_price_matrix" referencedTableName="price_matrix" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="remove-prices-price-matrix-default-value" author="Edgars">
+        <dropDefaultValue tableName="prices" columnName="price_matrix_id"/>
+    </changeSet>
+
+    <changeSet id="insert-into-prices-v2-values" author="Edgars">
+        <sql>
+            insert into prices (id,price,from_station_id,to_station_id,price_matrix_id)
+            select nextval('prices_id_seq') as id,
+            p.price as price,
+            p.from_station_id as from_station_id ,
+            p.to_station_id as to_station_id ,
+            2 as price_matrix_id
+            from prices p;
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

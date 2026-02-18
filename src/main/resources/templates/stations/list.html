@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <form th:action="@{/stations}" method="get" id="stations-table-form">
+        <input type="hidden" name="sort" th:value="${sort != null ? sort + ',' + sortDirection : ''}">
+
+        <div class="container-fluid">
+            <div class="float-end" th:if="${permission.edit}">
+                <a class="btn btn-primary" th:href="@{/stations/new}" role="button" data-th-text="#{stations.button.new}"></a>
+            </div>
+            <div class="row">
+                <h3 data-th-text="#{stations.table.title}"></h3>
+            </div>
+
+            <div class="d-flex mb-3 filters">
+                <div>
+                    <label for="filter-nameLv" class="form-label" data-th-text="#{stations.table.filter.nameLv}"></label>
+                    <input type="text" class="form-control" name="nameLv" id="filter-nameLv" th:value="${search.get('nameLv')}"/>
+                </div>
+                <div class="ms-3">
+                    <label for="filter-platformTypes" class="form-label" data-th-text="#{stations.table.filter.platformTypes}"></label>
+                    <select class="form-select" id="filter-platformTypes" name="platformTypes">
+                        <option value=""></option>
+                        <option th:each="platformType : ${T(bi.lv.pv.model.station.PlatformType).values()}"
+                                th:value="${platformType}" th:text="${platformType}"
+                                th:selected="${platformType.name()} == ${search.get('platformTypes')}"></option>
+                    </select>
+                </div>
+                <div class="ms-3">
+                    <label for="filter-acHoist" class="form-label" data-th-text="#{stations.table.filter.acHoist}"></label>
+                    <select class="form-select" id="filter-acHoist" name="acHoist">
+                        <option value=""></option>
+                        <option value="true" th:text="#{true}"
+                                th:selected="'true' == ${search.get('acHoist')}"></option>
+                        <option value="false" th:text="#{false}"
+                                th:selected="'false' == ${search.get('acHoist')}"></option>
+                    </select>
+                </div>
+                <div class="ms-3">
+                    <label for="filter-ldzHoist" class="form-label" data-th-text="#{stations.table.filter.ldzHoist}"></label>
+                    <select class="form-select" id="filter-ldzHoist" name="ldzHoist">
+                        <option value=""></option>
+                        <option value="true" th:text="#{true}"
+                                th:selected="'true' == ${search.get('ldzHoist')}"></option>
+                        <option value="false" th:text="#{false}"
+                                th:selected="'false' == ${search.get('ldzHoist')}"></option>
+                    </select>
+                </div>
+                <div class="ms-3 align-items-end d-flex">
+                    <button type="submit" class="btn btn-info" data-th-text="#{table.filter.apply}"></button>
+                    <a class="btn btn-link" th:href="@{/stations}" data-th-text="#{table.filter.clear}"></a>
+                </div>
+            </div>
+
+            <div class="col-1 mb-1">
+                <select class="form-select" name="size" id="size">
+                    <option value="10" th:selected="10 == ${size}">10</option>
+                    <option value="25" th:selected="25 == ${size}">25</option>
+                    <option value="50" th:selected="50 == ${size}">50</option>
+                    <option value="100" th:selected="100 == ${size}">100</option>
+                </select>
+            </div>
+
+            <table class="table" th:data-sort="${sort}"  th:data-sort-direction="${sortDirection}">
+                <thead class="table-light">
+                <tr class="table-bordered">
+                    <th data-sort="nameLv" data-sort-direction="ASC">
+                        <th:block th:with="elemSort='nameLv',actualSort=${sort},direction=${sortDirection}"
+                                  th:insert="~{sort_icon}"></th:block>
+                        <span class="flex-grow-1 mr-2 left" data-th-text="#{stations.table.name}"></span>
+                    </th>
+                    <th data-sort="platformTypes" data-sort-direction="ASC">
+                        <th:block th:with="elemSort='platformTypes',actualSort=${sort},direction=${sortDirection}"
+                                  th:insert="~{sort_icon}"></th:block>
+                        <span class="flex-grow-1 mr-2 left" data-th-text="#{stations.table.platformTypes}"></span>
+                    </th>
+                    <th data-sort="acHoist" data-sort-direction="ASC">
+                        <th:block th:with="elemSort='acHoist',actualSort=${sort},direction=${sortDirection}"
+                                  th:insert="~{sort_icon}"></th:block>
+                        <span class="flex-grow-1 mr-2 left" data-th-text="#{stations.table.acHoist}"></span>
+                    </th>
+                    <th data-sort="ldzHoist" data-sort-direction="ASC">
+                        <th:block th:with="elemSort='ldzHoist',actualSort=${sort},direction=${sortDirection}"
+                                  th:insert="~{sort_icon}"></th:block>
+                        <span class="flex-grow-1 mr-2 left" data-th-text="#{stations.table.ldzHoist}"></span>
+                    </th>
+                    <th th:if="${permission.edit}"><span class="flex-grow-1 mr-2 left" data-th-text="#{table.actions}"></span></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="row : ${stations}">
+                        <td class="align-middle" th:text="${row.nameLv}"></td>
+                        <td class="align-middle" th:text="${row.platformTypes}"></td>
+                        <td class="align-middle" th:text="#{${row.acHoist}}"></td>
+                        <td class="align-middle" th:text="#{${row.ldzHoist}}"></td>
+                        <td class="align-middle" th:if="${permission.edit}">
+                            <a class="btn btn-icon btn-outline-secondary" th:href="@{/stations/{id}/edit(id=${row.id})}">
+                                <th:block th:with="icon='pencil',size=16" th:insert="~{icon}"></th:block>
+                            </a>
+
+                            <button type="submit" class="btn btn-icon btn-outline-danger delete-button" th:value="${row.id}"
+                                    th:data-value="${row.id}" th:data-name="${row.id}" data-bs-toggle="modal"
+                                    data-bs-target="#confirm-delete">
+                                <th:block th:with="icon='trash',size=16" th:insert="~{icon}"></th:block>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div th:with="section='stations',page=${stations}" th:insert="~{pagination}"></div>
+
+            <div th:insert="~{delete}"></div>
+
+            <script th:inline="javascript">
+                $(document).ready(function () {
+                    $('.delete-button').on('click', function (event) {
+                        event.preventDefault();
+                    });
+
+                    $('#confirm-delete').on('show.bs.modal', function (e) {
+                        var target = $(e.relatedTarget);
+                        $(this).find('input#deleteModal').attr('value', target.data('value'));
+                    });
+
+                    $('.btn-danger').on('click', function (event) {
+                        let stationId = $('input#deleteModal').val();
+                        event.preventDefault();
+                        toastr.options = {
+                            positionClass: "toast-bottom-center"
+                        }
+                        $.ajax({
+                            url: '/stations/' + stationId + '/delete',
+                            data: {
+                                stationId: stationId,
+                                _csrf: [[${_csrf.token}]]
+                            },
+                            type: 'POST',
+                            success: function (response) {
+                                document.location.reload();
+                            },
+                            error: function (error) {
+                                toastr.error('Stacija ar ID=' + stationId + ' tiek izmantota!');
+                                $('#confirm-delete').modal('hide');
+                            }
+                        });
+                    });
+                });
+
+                $('#size').on('change', function () {
+                    $('form').submit();
+                });
+
+                sortableTable($('#stations-table-form'));
+            </script>
+        </div>
+    </form>
+</th:block>

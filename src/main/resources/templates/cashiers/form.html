@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+<div class="container-fluid">
+    <div class="row">
+        <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{cashiers.edit.form.title}"></h3>
+        <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{cashiers.new.form.title}"></h3>
+    </div>
+
+    <form th:object="${cashier}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="hidden" name="referrer" th:value="${referrer}" />
+        <input type="hidden" name="id" th:field="*{id}" />
+
+        <div class="mb-3 col-2">
+            <label for="form-number" class="form-label" data-th-text="#{cashiers.form.number}"></label>
+            <input type="text" autofocus="autofocus" class="form-control" id="form-number" th:field="*{number}" maxlength="10"
+                   th:classappend="${#fields.hasErrors('number')} ? 'is-invalid'" required/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('number')}" th:errors="*{number}"></div>
+        </div>
+
+        <div class="mb-3 col-2">
+            <label for="form-firstName" class="form-label" data-th-text="#{cashiers.form.firstName}"></label>
+            <input type="text" class="form-control" id="form-firstName" th:field="*{firstName}" maxlength="100"
+                   th:classappend="${#fields.hasErrors('firstName')} ? 'is-invalid'" required/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+        </div>
+
+        <div class="mb-3 col-2">
+            <label for="form-lastName" class="form-label" data-th-text="#{cashiers.form.lastName}"></label>
+            <input type="text" class="form-control" id="form-lastName" th:field="*{lastName}" maxlength="100"
+                   th:classappend="${#fields.hasErrors('lastName')} ? 'is-invalid'" required/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <a th:href="@{/cashiers}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+            <div th:if="${type.name() == 'EDIT'}" class="mx-sm-4 my-sm-2">
+                <input class="form-check-input" type="checkbox" id="form-isBlocked" th:field="*{isBlocked}">
+                <label class="form-check-label" for="form-isBlocked" data-th-text="#{cashiers.edit.form.isBlocked}"></label>
+            </div>
+            <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+        </div>
+    </form>
+</div>
+</th:block>
+</html>

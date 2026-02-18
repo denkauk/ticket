@@ -1,0 +1,50 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="create_mobilly_ticket_table" author="Edgars">
+        <createTable tableName="mobilly_tickets">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="mobilly_tickets_pkey"/>
+            </column>
+            <column name="ticket_code" type="varchar"/>
+            <column name="valid_from_time" type="timestamp without time zone"/>
+            <column name="valid_to_time" type="timestamp without time zone"/>
+            <column name="route_id" type="bigint">
+                <constraints foreignKeyName="fk_mobilly_tickets_route" referencedTableName="routes" referencedColumnNames="id"/>
+            </column>
+            <column name="additional_route_id" type="bigint">
+                <constraints foreignKeyName="fk_mobilly_tickets_additional_route" referencedTableName="routes" referencedColumnNames="id"/>
+            </column>
+            <column name="station_from_id" type="bigint">
+                <constraints foreignKeyName="fk_mobilly_tickets_station_from" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="station_to_id" type="bigint">
+                <constraints foreignKeyName="fk_mobilly_tickets_station_to" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="from_riga" type="bool" defaultValueBoolean="true"/>
+            <column name="added_date_time" type="timestamp without time zone"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_mobilly_ticket_import_log_table" author="Edgars">
+        <createTable tableName="mobilly_ticket_import_log">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="mobilly_ticket_import_log_pkey"/>
+            </column>
+            <column name="date_time" type="timestamp without time zone"/>
+            <column name="ticket_code" type="varchar"/>
+            <column name="status" type="varchar"/>
+            <column name="error" type="varchar"/>
+            <column name="type" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="add_ticket_validation_event_platform_column" author="Edgars">
+        <addColumn tableName="ticket_validation_events">
+            <column name="platform" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

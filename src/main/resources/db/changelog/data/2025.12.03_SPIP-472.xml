@@ -1,0 +1,30 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="add-route_plans-updated-column" author="Edgars">
+        <addColumn tableName="route_plans">
+            <column name="star_route" type="boolean" defaultValueBoolean="false"/>
+            <column name="updated" type="timestamp" defaultValueDate="2025-01-01T03:00:00">
+                <constraints nullable="false"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="drop-trains-columns" author="Edgars">
+        <dropColumn tableName="trains" columnName="is_hoist"/>
+        <dropColumn tableName="trains" columnName="is_transportation_of_bicycles"/>
+        <dropColumn tableName="trains" columnName="is_bicycle_stand"/>
+        <dropColumn tableName="trains" columnName="is_for_disabled_people"/>
+        <dropColumn tableName="trains" columnName="is_wc"/>
+        <dropColumn tableName="trains" columnName="is_comfort"/>
+    </changeSet>
+
+    <changeSet id="add-trains-numbered_wagons_count-columns" author="Edgars">
+        <addColumn tableName="trains">
+            <column name="numbered_wagons_count" type="int4" defaultValueNumeric="4"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,305 @@
+{
+  "startStopId": 3,
+  "endStopId": 252,
+  "departure_date": "LocalDate.now()", /* optinal param */
+  "crossStationId":246,
+  "crossStations":[123,45,246],
+  "trips": [
+    {
+      "trip": [
+        {
+          "trainID": "46456456",
+          "startStopId": 3,
+          "endStopId": 62,
+          "departure": "06:47",
+          "arrival": "07:21",
+          "fromZone": "A",
+          "toZone": "B",
+          "interZone1": "ab",
+          "routeNo": "6782",
+          "trackNumber": 12,
+          "routeName": "Rīga-Ogre",
+          "routeNameENG": "Riga-Ogre",
+          "comfort": 0,
+          "bus": 0,
+          "discount": 20,
+          "price": 2.67,
+          "fuelType": "E",
+          "days": "w",
+          "sell_ticket": 1,
+          "stations": [
+            {
+              "stationId": 3,
+              "arrivalTime": "18:34"
+            },
+            {
+              "stationId": 12,
+              "arrivalTime": "18:38"
+            }
+          ]
+        },
+        {
+          "trainID": "46456456",
+          "startStopId": 3,
+          "endStopId": 62,
+          "departure": "06:47",
+          "arrival": "07:21",
+          "fromZone": "A",
+          "toZone": "B",
+          "interZone1": "ab",
+          "routeNo": "6782",
+          "trackNumber": 12,
+          "routeName": "Rīga-Ogre",
+          "routeNameENG": "Riga-Ogre",
+          "comfort": 0,
+          "bus": 0,
+          "discount": 20,
+          "price": 2.67,
+          "fuelType": "E",
+          "days": "w",
+          "sell_ticket": 1,
+          "stations": [
+            {
+              "stationId": 3,
+              "arrivalTime": "18:34"
+            },
+            {
+              "stationId": 12,
+              "arrivalTime": "18:38"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "trip": [
+        {
+          "train": "1745",
+          "startStopId": 62,
+          "endStopId": 252,
+          "departure": "06:47",
+          "arrival": "07:21",
+          "routeNo": "6782",
+          "trackNumber": 12,
+          "routeName": "Rīga-Ogre",
+          "routeNameENG": "Riga-Ogre",
+          "comfort": 0,
+          "bus": 0,
+          "discount": 20,
+          "price": 2.67,
+          "fuelType": "E",
+          "days": "w",
+          "sell_ticket": 1,
+          "stations": [
+            {
+              "stationId": 3,
+              "arrivalTime": "18:34"
+            },
+            {
+              "stationId": 12,
+              "arrivalTime": "18:38"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+
+
+{
+  "startStopId": 50,
+  "endStopId": 68,
+  "crossStationId": null,
+  "crossStations": [],
+  "trips": [
+    {
+      "trip": [
+        {
+          "trainId": 3,
+          "startStopId": 50,
+          "endStopId": 46,
+          "departure": "15:20",
+          "arrival": "18:30",
+          "fromZone": "A",
+          "toZone": "A",
+          "interZone1": null,
+          "interZone2": null,
+          "routeNo": "RSN-3",
+          "trackNumber": "9",
+          "routeName": "Gauja - Rīga Pasažieru",
+          "comfort": 1,
+          "bus": 0,
+          "discount": 0.0,
+          "price": 1.0,
+          "fuelType": "D",
+          "stations": [
+            {
+              "stationId": 50,
+              "name": "Mangaļi",
+              "arrivalTime": "15:15"
+            },
+            {
+              "stationId": 49,
+              "name": "Sarkandaugava",
+              "arrivalTime": "16:00"
+            },
+            {
+              "stationId": 48,
+              "name": "Brasa",
+              "arrivalTime": "16:55"
+            },
+            {
+              "stationId": 47,
+              "name": "Zemitāni",
+              "arrivalTime": "17:50"
+            },
+            {
+              "stationId": 46,
+              "name": "Rīga Pasažieru",
+              "arrivalTime": "18:30"
+            }
+          ],
+          "sell_ticket": 1
+        },
+        {
+          "trainId": 3,
+          "startStopId": 46,
+          "endStopId": 68,
+          "departure": "18:55",
+          "arrival": "21:05",
+          "fromZone": "A",
+          "toZone": "B",
+          "interZone1": null,
+          "interZone2": null,
+          "routeNo": "RSN-4",
+          "trackNumber": "11",
+          "routeName": "Rīga Pasažieru - Vangaži",
+          "comfort": 1,
+          "bus": 0,
+          "discount": null,
+          "price": 1.0,
+          "fuelType": "D",
+          "stations": [
+            {
+              "stationId": 46,
+              "name": "Rīga Pasažieru",
+              "arrivalTime": "18:50"
+            },
+            {
+              "stationId": 47,
+              "name": "Zemitāni",
+              "arrivalTime": "19:20"
+            },
+            {
+              "stationId": 66,
+              "name": "Čiekurkalns",
+              "arrivalTime": "19:55"
+            },
+            {
+              "stationId": 67,
+              "name": "Jugla",
+              "arrivalTime": "20:30"
+            },
+            {
+              "stationId": 68,
+              "name": "Garkalne",
+              "arrivalTime": "21:05"
+            }
+          ],
+          "sell_ticket": 1
+        }
+      ]
+    },
+    {
+      "trip": [
+        {
+          "trainId": 3,
+          "startStopId": 50,
+          "endStopId": 47,
+          "departure": "15:20",
+          "arrival": "17:50",
+          "fromZone": "A",
+          "toZone": "A",
+          "interZone1": "ab",
+          "interZone2": null,
+          "routeNo": "RSN-3",
+          "trackNumber": "9",
+          "routeName": "Gauja - Rīga Pasažieru",
+          "comfort": 1,
+          "bus": 0,
+          "discount": 0.0,
+          "price": 1.0,
+          "fuelType": "D",
+          "stations": [
+            {
+              "stationId": 50,
+              "name": "Mangaļi",
+              "arrivalTime": "15:15"
+            },
+            {
+              "stationId": 49,
+              "name": "Sarkandaugava",
+              "arrivalTime": "16:00"
+            },
+            {
+              "stationId": 48,
+              "name": "Brasa",
+              "arrivalTime": "16:55"
+            },
+            {
+              "stationId": 47,
+              "name": "Zemitāni",
+              "arrivalTime": "17:50"
+            }
+          ],
+          "sell_ticket": 1
+        },
+        {
+          "trainId": 3,
+          "startStopId": 47,
+          "endStopId": 68,
+          "departure": "19:25",
+          "arrival": "21:05",
+          "fromZone": "A",
+          "toZone": "B",
+          "interZone1": "ab",
+          "interZone2": null,
+          "routeNo": "RSN-4",
+          "trackNumber": "11",
+          "routeName": "Rīga Pasažieru - Vangaži",
+          "comfort": 1,
+          "bus": 0,
+          "discount": null,
+          "price": 1.0,
+          "fuelType": "D",
+          "stations": [
+            {
+              "stationId": 47,
+              "name": "Zemitāni",
+              "arrivalTime": "19:20"
+            },
+            {
+              "stationId": 66,
+              "name": "Čiekurkalns",
+              "arrivalTime": "19:55"
+            },
+            {
+              "stationId": 67,
+              "name": "Jugla",
+              "arrivalTime": "20:30"
+            },
+            {
+              "stationId": 68,
+              "name": "Garkalne",
+              "arrivalTime": "21:05"
+            }
+          ],
+          "sell_ticket": 1
+        }
+      ]
+    }
+  ],
+  "departure_date": "2023-02-24"
+}

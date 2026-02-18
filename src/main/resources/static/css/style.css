@@ -1,0 +1,134 @@
+html {
+    margin: 0;
+    padding: 0;
+    background: #cdd9c9;
+    height: 100%;
+}
+body {
+    background: transparent;
+    padding: 15px 15px 15px 230px;
+    height: 100%;
+}
+.menu{
+    background: #fff;
+    position: fixed;
+    z-index: 999;
+    left: 15px;
+    top: 15px;
+    bottom: 15px;
+    width: 200px;
+    border-radius: 10px;
+    overflow: auto;
+}
+.menu .logo {
+    display: block;
+    width: 80px;
+    margin-left: 29px;
+}
+.menu .logo a {
+    display: block;
+    width: 100%;
+    padding-top: 15px;
+    padding-bottom: 20px;
+}
+.menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.menu ul li {
+    display: block;
+    position: relative;
+}
+.menu ul li a {
+    display: block;
+    padding: 10px 10px 10px 20px;
+    text-decoration: none;
+    color: #000;
+    position: relative;
+    line-height: 22px;
+    font-size: 17px;
+    font-weight: 500;
+}
+.wrapper {
+    min-height: 100%;
+    padding-bottom: 85px;
+}
+.menu ul li ul {
+    float: none;
+}
+.menu ul li ul a {
+    text-transform: none;
+    font-size: 14px;
+    padding: 5px 20px 5px 30px;
+    height: auto;
+    font-weight: normal;
+}
+.mainContent {
+    padding: 7px 15px;
+}
+.line_stations button, .discounts button{
+    border-color: transparent!important;
+    --bs-btn-padding-x: 0.25rem;
+}
+.line_stations button .fa-trash-can, .replacements button .fa-trash-can, .discounts button .fa-trash-can, .surcharges button .fa-trash-can{
+    color: red;
+}
+.calendar-border{
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+.cell-border{
+    border-width: 1px;
+}
+.cell-no-border{
+    border: none;
+}
+.pe-auto {
+    cursor: pointer!important;
+}
+.nav-tab-color.active {
+    background-color: #0d6efd!important;
+    color: white!important;
+}
+
+#progress-overlay {
+    display: none;
+}
+
+#progress-overlay.basic-overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#progress-status {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+#progress-bar {
+    width: 500px;
+    background-color: #ddd;
+}
+
+#progress-bar-status {
+    width: 0;
+    height: 38px;
+    background-color: #04AA6D;
+    color: black;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+}

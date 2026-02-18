@@ -1,0 +1,96 @@
+version: "3.7"
+services:
+  pv-int-app:
+    container_name: pv-int-app
+    image: docker.efumo.lv/pv-int
+    restart: always
+    expose:
+      - 8080
+    environment:
+      TZ: 'Europe/Riga'
+      SPRING_PROFILES_ACTIVE: 'client_test'
+    depends_on:
+      - pv-int-redis
+      - pv-int-db
+    volumes:
+      - /opt/docker-shared/pv-int/files:/opt/fileStore
+      - /opt/docker-shared/pv-int/logs:/opt/log
+    ports:
+      - "80:8080"
+
+  pv-int-cron:
+    container_name: pv-int-cron
+    image: docker.efumo.lv/pv-int
+    restart: always
+    expose:
+      - 8080
+    environment:
+      TZ: 'Europe/Riga'
+      SPRING_PROFILES_ACTIVE: 'client_test_cron'
+    depends_on:
+      - pv-int-db
+    volumes:
+      - /opt/docker-shared/pv-int/files:/opt/fileStore
+      - /opt/docker-shared/pv-int/logs:/opt/log
+
+  pv-int-lt:
+    container_name: pv-int-lt
+    image: docker.efumo.lv/pv-int
+    restart: always
+    expose:
+      - 8080
+    environment:
+      TZ: 'Europe/Riga'
+      SPRING_PROFILES_ACTIVE: 'client_test_lt'
+    depends_on:
+      - pv-int-db
+    volumes:
+      - /opt/docker-shared/pv-int/files:/opt/fileStore
+      - /opt/docker-shared/pv-int/logs:/opt/log
+    ports:
+      - "81:8080"
+
+  pv-int-rs:
+    container_name: pv-int-rs
+    image: docker.efumo.lv/pv-int
+    restart: always
+    expose:
+      - 8080
+    environment:
+      TZ: 'Europe/Riga'
+      SPRING_PROFILES_ACTIVE: 'client_test_rs'
+    depends_on:
+      - pv-int-db
+    volumes:
+      - /opt/docker-shared/pv-int/files:/opt/fileStore
+      - /opt/docker-shared/pv-int/logs:/opt/log
+    ports:
+      - "83:8080"
+
+  pv-int-redis:
+    container_name: pv-int-redis
+    image: redis:7.4.2
+    restart: always
+    volumes:
+      - /opt/docker-shared/pv-int/redis:/data
+    ports:
+      - "6379:6379"
+
+  pv-int-db:
+    container_name: pv-int-db
+    image: postgres:13-alpine
+    restart: always
+    expose:
+      - 5432
+    environment:
+      TZ: 'Europe/Riga'
+      POSTGRES_PASSWORD: 9hJdzQnpowpc
+      POSTGRES_DB: pv
+    volumes:
+      - pv-int-db:/var/lib/postgresql/data
+      - /opt/docker-shared/backup/pv-int:/backup
+    ports:
+      - "5432:5432"
+
+volumes:
+  pv-int-db:

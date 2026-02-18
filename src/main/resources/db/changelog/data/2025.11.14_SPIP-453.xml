@@ -1,0 +1,34 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="create-route_plan_replacement-table" author="Edgars">
+        <createTable tableName="route_plan_replacements">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_plan_replacements_pkey"/>
+            </column>
+            <column name="route_plan_id" type="bigint">
+                <constraints foreignKeyName="fk_route_plan_replacements_route_plan" referencedTableName="route_plans" referencedColumnNames="id"/>
+            </column>
+            <column name="from_station_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_route_plan_replacements_from_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="to_station_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_route_plan_replacements_to_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="action" type="varchar"/>
+            <column name="type" type="varchar"/>
+            <column name="fuel" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="add-route_replacements-action-type-fuel-columns" author="Edgars">
+        <addColumn tableName="route_replacements">
+            <column name="action" type="varchar"/>
+            <column name="type" type="varchar"/>
+            <column name="fuel" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

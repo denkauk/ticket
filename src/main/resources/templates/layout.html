@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+
+    <script th:src="@{/resources/jquery/dist/jquery.min.js}"></script>
+    <script th:src="@{/resources/bootstrap/dist/js/bootstrap.min.js}"></script>
+    <script th:src="@{/resources/@popperjs/core/dist/umd/popper.min.js}"></script>
+    <script th:src="@{/resources/@eonasdan/tempus-dominus/dist/js/tempus-dominus.min.js}"></script>
+    <script th:src="@{/resources/toastr/build/toastr.min.js}"></script>
+    <script th:src="@{/resources/scripts/common.js}"></script>
+    <script th:src="@{/resources/inputmask/dist/jquery.inputmask.js}"></script>
+    <script th:src="@{/resources/select2/dist/js/select2.min.js}"></script>
+    <script th:src="@{/resources/select2/dist/js/i18n/lv.js}"></script>
+
+    <link rel="stylesheet" th:href="@{/resources/bootstrap/dist/css/bootstrap.min.css}"/>
+    <link rel="stylesheet" th:href="@{/resources/bootstrap-icons/font/bootstrap-icons.css}"/>
+    <link rel="stylesheet" th:href="@{/resources/toastr/build/toastr.min.css}"/>
+    <link rel="stylesheet" th:href="@{/resources/fontawesome-free-v6/css/all.css}"/>
+    <link rel="stylesheet" th:href="@{/resources/@eonasdan/tempus-dominus/dist/css/tempus-dominus.min.css}"/>
+    <link rel="stylesheet" th:href="@{/resources/css/style.css}"/>
+    <link rel="stylesheet" th:href="@{/resources/select2/dist/css/select2.min.css}"/>
+    <link rel="stylesheet" th:href="@{/resources/select2-bootstrap-5-theme/dist/select2-bootstrap-5-theme.min.css}"/>
+</head>
+<body>
+
+<div id="progress-overlay">
+    <div id="progress-status">0 / 0</div>
+    <div id="progress-bar">
+        <div id="progress-bar-status">0%</div>
+    </div>
+</div>
+
+<div class="menu">
+    <div class="logo">
+        <a href="/"><img th:src="@{/resources/images/Vivi_logo.png}" alt="PV" height="80"></a>
+    </div>
+    <ul id="menu_accordion">
+        <li th:each="menu : ${menus}">
+            <th:block th:if="${menu.children.isEmpty()}">
+                <a th:href="@{/{url}(url=${menu.url})}" th:text="${menu.name}"></a>
+            </th:block>
+            <th:block th:if="${!menu.children.isEmpty()}">
+                <a th:href="${'#menu' + menu.id + '-collapse'}" class="btn-toggle d-flex flex-wrap" data-bs-toggle="collapse" aria-expanded="false"
+                   th:aria-controls="${'menu' + menu.id + '-collapse'}">
+                    <span th:text="${menu.name}"></span>
+                </a>
+                <ul class="collapse" th:id="${'menu' + menu.id + '-collapse'}" data-bs-parent="#menu_accordion">
+                    <li th:each="submenu : ${menu.children}">
+                        <a th:href="@{/{url}(url=${submenu.url})}" th:text="${submenu.name}"></a>
+                    </li>
+                </ul>
+            </th:block>
+        </li>
+        <li th:if="${refreshCache}"><a href="#" id="refreshCache">Atjaunot kešatmiņu</a></li>
+        <li><a href="#" id="logoutLink">Iziet</a></li>
+    </ul>
+
+    <form th:action="@{/logout}" method="post" th:hidden="true" name="logoutForm">
+        <button type="submit">Iziet</button>
+    </form>
+</div>
+
+<div class="wrapper">
+    <section class="mainContent card mb-3">
+        <th:block layout:fragment="content"></th:block>
+    </section>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#logoutLink").on("click", function(e) {
+            e.preventDefault();
+            document.logoutForm.submit();
+        });
+
+        $('#refreshCache').on('click', function (e) {
+            toastr.options = {
+                positionClass: "toast-bottom-center"
+            }
+
+            $('#progress-overlay').addClass('basic-overlay');
+
+            $.ajax({
+                url: '/admin/api/refresh-cache',
+                type: 'GET',
+                success: function () {
+                    clearInterval(interval);
+                    $('#progress-overlay').removeClass('basic-overlay');
+                    $('#progress-overlay').find('#progress-status').html('');
+                    $('#progress-overlay').find('#progress-bar-status').css('width', 0).html('');
+                    toastr.success('Kešatmiņa atjaunota veiksmīgi!');
+                },
+                error: function () {
+                    clearInterval(interval);
+                    $('#progress-overlay').removeClass('basic-overlay');
+                    $('#progress-overlay').find('#progress-status').html('');
+                    $('#progress-overlay').find('#progress-bar-status').css('width', 0).html('');
+                    toastr.error('Neizdevās atjaunot kešatmiņu!');
+                }
+            });
+
+            var interval = setInterval(() => {
+                $.ajax({
+                    url: '/admin/api/refresh-cache-status',
+                    type: 'GET',
+                    success: function (data) {
+                        var percent;
+                        if (data.stationTotal == 0) {
+                            percent = 0;
+                        } else {
+                            percent = (data.stationIndex / data.stationTotal * 100).toFixed(0);
+                        }
+
+                        $('#progress-status').html(data.station + ' [' + data.stationIndex + '/' + data.stationTotal + ']');
+                        $('#progress-bar-status').css('width', percent == 0 ? percent : percent + '%').html(percent + '%');
+                    }
+                });
+            }, 500);
+        });
+    });
+</script>
+</body>
+</html>

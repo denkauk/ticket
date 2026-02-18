@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <form th:action="@{/platforms}" method="get" id="platforms-table-form">
+        <input type="hidden" name="sort" th:value="${sort != null ? sort + ',' + sortDirection : ''}">
+
+        <div class="container-fluid">
+            <div class="float-end" th:if="${permission.edit}">
+                <a class="btn btn-primary" th:href="@{/platforms/new}" role="button" data-th-text="#{platforms.button.new}"></a>
+            </div>
+            <div class="row">
+                <h3 data-th-text="#{platforms.table.title}"></h3>
+            </div>
+
+            <div class="d-flex mb-3 filters">
+                <div>
+                    <label for="filter-platformNumber" class="form-label" data-th-text="#{platforms.table.filter.platformNumber}"></label>
+                    <input type="text" class="form-control" name="platformNumber" id="filter-platformNumber" th:value="${search.get('platformNumber')}"/>
+                </div>
+                <div class="ms-3">
+                    <label for="filter-routeNumber" class="form-label" data-th-text="#{platforms.table.filter.routeNumber}"></label>
+                    <input type="text" class="form-control" name="routeNumber" id="filter-routeNumber" th:value="${search.get('routeNumber')}"/>
+                </div>
+                <div class="ms-3">
+                    <label for="filter-date" class="form-label" data-th-text="#{platforms.table.filter.date}"></label>
+                    <div class="input-group log-event" id="filter-date" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                        <input id="filter-dateInput" type="text" class="form-control" data-td-target="#filter-date"
+                               name="date" th:value="${search.get('date')}"/>
+                        <span class="input-group-text" data-td-target="#filter-date" data-td-toggle="datetimepicker">
+                            <i class="fas fa-calendar"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="ms-3 align-items-end d-flex">
+                    <button type="submit" class="btn btn-info" data-th-text="#{table.filter.apply}"></button>
+                    <a class="btn btn-link" th:href="@{/platforms}" data-th-text="#{table.filter.clear}"></a>
+                </div>
+            </div>
+
+            <div class="col-1 mb-1">
+                <select class="form-select" name="size" id="size">
+                    <option value="10" th:selected="10 == ${size}">10</option>
+                    <option value="25" th:selected="25 == ${size}">25</option>
+                    <option value="50" th:selected="50 == ${size}">50</option>
+                    <option value="100" th:selected="100 == ${size}">100</option>
+                </select>
+            </div>
+
+            <table class="table" th:data-sort="${sort}"  th:data-sort-direction="${sortDirection}">
+                <thead class="table-light">
+                <tr class="table-bordered">
+                    <th data-sort="platformNumber" data-sort-direction="ASC">
+                        <th:block th:with="elemSort='platformNumber',actualSort=${sort},direction=${sortDirection}"
+                                  th:insert="~{sort_icon}"></th:block>
+                        <span class="flex-grow-1 mr-2 left" data-th-text="#{platforms.table.platformNumber}"></span>
+                    </th>
+                    <th>
+                        <span class="flex-grow-1 mr-2 left" data-th-text="#{platforms.table.routes}"></span>
+                    </th>
+                    <th>
+                        <span class="flex-grow-1 mr-2 left" data-th-text="#{platforms.table.dateFrom}"></span>
+                    </th>
+                    <th>
+                        <span class="flex-grow-1 mr-2 left" data-th-text="#{platforms.table.dateTo}"></span>
+                    </th>
+                    <th th:if="${permission.edit}"><span class="flex-grow-1 mr-2 left" data-th-text="#{table.actions}"></span></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : ${platforms}">
+                    <td class="align-middle" th:text="${row.platformNumber}"></td>
+                    <td class="align-middle" th:text="${row.routes}"></td>
+                    <td class="align-middle" th:text="${#temporals.format(row.dateFrom, 'dd.MM.yyyy')}"></td>
+                    <td class="align-middle" th:text="${#temporals.format(row.dateTo, 'dd.MM.yyyy')}"></td>
+                    <td class="align-middle" th:if="${permission.edit}">
+                        <a class="btn btn-icon btn-outline-secondary" th:href="@{/platforms/{id}/edit(id=${row.id})}">
+                            <th:block th:with="icon='pencil',size=16" th:insert="~{icon}"></th:block>
+                        </a>
+
+                        <button type="submit" class="btn btn-icon btn-outline-danger delete-button" th:value="${row.id}"
+                                th:data-value="${row.id}" th:data-name="${row.id}" data-bs-toggle="modal"
+                                data-bs-target="#confirm-delete">
+                            <th:block th:with="icon='trash',size=16" th:insert="~{icon}"></th:block>
+                        </button>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+
+            <div th:with="section='platforms',page=${platforms}" th:insert="~{pagination}"></div>
+
+            <div th:insert="~{delete}"></div>
+
+            <script th:inline="javascript">
+                $(document).ready(function () {
+                    $('.delete-button').on('click', function (event) {
+                        event.preventDefault();
+                    });
+
+                    $('#confirm-delete').on('show.bs.modal', function (e) {
+                        var target = $(e.relatedTarget);
+                        $(this).find('input#deleteModal').attr('value', target.data('value'));
+                    });
+
+                    $('.btn-danger').on('click', function (event) {
+                        let platformId = $('input#deleteModal').val();
+                        event.preventDefault();
+                        toastr.options = {
+                            positionClass: "toast-bottom-center"
+                        }
+                        $.ajax({
+                            url: '/platforms/' + platformId + '/delete',
+                            data: {
+                                platformId: platformId,
+                                _csrf: [[${_csrf.token}]]
+                            },
+                            type: 'POST',
+                            success: function (response) {
+                                document.location.reload();
+                            },
+                            error: function (error) {
+                                toastr.error('Ceļš ar ID=' + platformId + ' tiek izmantots!');
+                                $('#confirm-delete').modal('hide');
+                            }
+                        });
+                    });
+
+                    $('input#filter-dateInput').inputmask({
+                        alias: "datetime",
+                        inputFormat: "dd.mm.yyyy",
+                        clearIncomplete: true
+                    });
+
+                    new tempusDominus.TempusDominus(document.getElementById('filter-date'), {
+                        localization: {
+                            locale: 'lv-LV',
+                            startOfTheWeek: 1,
+                            format: 'dd.MM.yyyy'
+                        },
+                        display: {
+                            components: {
+                                clock: false
+                            }
+                        }
+                    });
+                });
+
+                $('#size').on('change', function () {
+                    $('form').submit();
+                });
+
+                sortableTable($('#platforms-table-form'));
+            </script>
+        </div>
+    </form>
+</th:block>
+</html>

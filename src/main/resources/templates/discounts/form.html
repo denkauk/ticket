@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <div class="container-fluid">
+        <div class="row">
+            <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{discounts.edit.form.title}"></h3>
+            <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{discounts.new.form.title}"></h3>
+        </div>
+
+        <form th:object="${discount}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <input type="hidden" name="referrer" th:value="${referrer}" />
+            <input type="hidden" name="id" th:field="*{id}" />
+
+            <div class="mb-3 col-8">
+                <label for="form-name" class="form-label" data-th-text="#{discounts.form.name}"></label>
+                <input type="text" autofocus="autofocus" class="form-control" id="form-name" maxlength="100"
+                       th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" required/>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+
+            <div class="mb-3 col-2">
+                <label for="form-value" class="form-label" data-th-text="#{discounts.form.value}"></label>
+                <div class="input-group">
+                    <input type="number" class="form-control fixedTwoDecimals" id="form-value" min="-100" max="100" step="0.01"
+                           th:field="*{value}" th:classappend="${#fields.hasErrors('value')} ? 'is-invalid'" required/>
+                    <span class="input-group-text">%</span>
+                </div>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('value')}" th:errors="*{value}"></div>
+            </div>
+
+            <div class="mb-3 col-2">
+                <label for="form-code" class="form-label" data-th-text="#{discounts.form.code}"></label>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="form-code" th:field="*{code}"
+                           th:classappend="${#fields.hasErrors('code')} ? 'is-invalid'"/>
+                </div>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('code')}" th:errors="*{code}"></div>
+            </div>
+
+            <div class="mb-2 col-2">
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="form-isActive" th:field="*{isActive}"/>
+                    <label class="form-check-label" for="form-isActive" data-th-text="#{discounts.form.isActive}"></label>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <a th:href="@{/discounts}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+                <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            allowComma2($('#form-value'));
+        });
+    </script>
+</th:block>

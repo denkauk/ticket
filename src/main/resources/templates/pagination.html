@@ -1,0 +1,16 @@
+<nav class="d-flex justify-content-center" style="align-items: flex-start">
+    <ul class="pagination justify-content-center">
+        <li class="page-item" th:classappend="${page.number == 0} ? 'disabled'">
+            <a class="page-link" th:href="@{/{section}?page={id}&size={size}(section=${section},size=${page.size},id=${page.number - 1})} + '&' + ${searchUrl}">«</a>
+        </li>
+        <li class="page-item" th:classappend="(${i == page.number + 1} ? 'active' : '') + (${i == -1} ? 'disabled' : '')"
+            th:each="i : ${T(bi.lv.pv.utils.Utils).pagination(page.totalPages, page.number + 1)}">
+            <a class="page-link" th:if="${i > -1}" th:text="${i}"
+               th:href="@{/{section}?page={id}&size={size}(section=${section},size=${page.size},id=${i} - 1)} + '&' + ${searchUrl}"></a>
+            <span class="page-link" th:if="${i == -1}">...</span>
+        </li>
+        <li class="page-item" th:classappend="${page.number + 1 >= page.totalPages} ? 'disabled'">
+            <a class="page-link" th:href="@{/{section}?page={id}&size={size}(section=${section},size=${page.size},id=${page.number + 1})} + '&' + ${searchUrl}">»</a>
+        </li>
+    </ul>
+</nav>

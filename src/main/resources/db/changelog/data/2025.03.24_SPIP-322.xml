@@ -1,0 +1,52 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="add-ticket_types-is_baggage-and-special_type-columns" author="Edgars">
+        <addColumn tableName="ticket_types">
+            <column name="is_baggage" type="boolean" defaultValueBoolean="false"/>
+            <column name="special_type" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="update-ticket_types-special_type-column" author="Edgars">
+        <sql>
+            UPDATE ticket_types
+            SET special_type = 'Jurmala'
+            WHERE type = 'Special'
+        </sql>
+    </changeSet>
+
+    <changeSet id="update-ticket_types-type-baggage-rows" author="Edgars">
+        <sql>
+            UPDATE ticket_types
+            SET type = 'Standard',
+                is_baggage = TRUE
+            WHERE type = 'Baggage'
+            AND is_lt = FALSE
+        </sql>
+    </changeSet>
+
+    <changeSet id="update-ticket_types-type-baggage-and-is_lt-true-rows" author="Edgars">
+        <sql>
+            UPDATE ticket_types
+            SET type = 'Special',
+                is_baggage = TRUE,
+                special_type = 'Lietuva'
+            WHERE type = 'Baggage'
+            AND is_lt = TRUE
+        </sql>
+    </changeSet>
+
+    <changeSet id="update-ticket_types-type-standard-and-is_lt-true-rows" author="Edgars">
+        <sql>
+            UPDATE ticket_types
+            SET type = 'Special',
+                special_type = 'Lietuva'
+            WHERE type = 'Standard'
+            AND is_lt = TRUE
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+<div class="container-fluid">
+    <div class="row">
+        <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{roles.edit.form.title}"></h3>
+        <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{roles.new.form.title}"></h3>
+    </div>
+
+    <form th:object="${role}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="hidden" name="referrer" th:value="${referrer}" />
+        <input type="hidden" name="id" th:field="*{id}" />
+
+        <div class="mb-3 col-2">
+            <label for="form-name" class="form-label" data-th-text="#{roles.form.name}"></label>
+            <input type="text" autofocus="autofocus" class="form-control" id="form-name" th:field="*{name}" maxlength="100"
+                   th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" required/>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <div class="mb-3 col-6 d-grid">
+            <label for="form-permission" class="form-label" data-th-text="#{roles.form.permission}"></label>
+            <table id="form-permission">
+                <thead>
+                <tr>
+                    <th data-orderable="false">
+                        <div>
+                            <span class="flex-grow-1 mr-2" th:text="#{roles.form.table.name}"/>
+                        </div>
+                    </th>
+                    <th data-orderable="false" th:text="#{roles.form.table.view}"></th>
+                    <th data-orderable="false" th:text="#{roles.form.table.edit}"></th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="row : *{permissions}">
+                    <input type="hidden" th:field="*{permissions[__${rowStat.index}__].id}">
+                    <input type="hidden" th:field="*{permissions[__${rowStat.index}__].menu.id}">
+                    <input type="hidden" th:field="*{permissions[__${rowStat.index}__].menu.name}">
+                    <input type="hidden" th:field="*{permissions[__${rowStat.index}__].menu.parent}">
+                    <td>
+                        <div class="form-group">
+                            <span class="form-control-plaintext" th:text="${row.menu.name}"></span>
+                        </div>
+                    </td>
+                    <td class="align-middle text-center">
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" th:id="${'v-' + rowStat.index}"
+                                   th:field="*{permissions[__${rowStat.index}__].view}">
+                            <label class="form-check-label" th:for="${'v-' + rowStat.index}"></label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" th:id="${'e-' + rowStat.index}"
+                                   th:field="*{permissions[__${rowStat.index}__].edit}">
+                            <label class="form-check-label" th:for="${'e-' + rowStat.index}"></label>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="form-group">
+                            <span class="form-control-plaintext">Atjaunot kešatmiņu</span>
+                        </div>
+                    </td>
+                    <td class="align-middle text-center"></td>
+                    <td>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="form-refreshCache"
+                                   th:field="*{refreshCache}">
+                            <label class="form-check-label" for="form-refreshCache"></label>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <a th:href="@{/roles}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+            <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+        </div>
+    </form>
+</div>
+</th:block>>
+</html>

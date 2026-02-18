@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <div class="container-fluid">
+        <div class="row">
+            <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{partnerRoutePlans.edit.form.title}"></h3>
+            <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{partnerRoutePlans.new.form.title}"></h3>
+        </div>
+
+        <form th:object="${routePlan}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <input type="hidden" name="referrer" th:value="${referrer}" />
+            <input type="hidden" name="id" th:field="*{id}" />
+
+            <div class="row fw-bold my-4" th:if="${type.name() == 'EDIT'}">
+                <div class="col-2" data-th-text="${'ID:' + id}"></div>
+            </div>
+
+            <div class="row mb-2">
+                <div class="col-8">
+                    <div class="row mb-2">
+                        <div class="col-3">
+                            <label for="form-number" class="form-label" data-th-text="#{partnerRoutePlans.form.number}"></label>
+                            <input type="text" class="form-control" id="form-number" maxlength="100"
+                                   th:field="*{number}" th:classappend="${#fields.hasErrors('number')} ? 'is-invalid'" required/>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('number')}" th:errors="*{number}"></div>
+                        </div>
+                        <div class="col-3">
+                            <label for="form-dateFrom" class="form-label" data-th-text="#{partnerRoutePlans.form.dateFrom}"></label>
+                            <div class="input-group log-event" id="form-dateFrom" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input id="form-dateFromInput" type="text" class="form-control" data-td-target="#form-dateFrom"
+                                       th:field="*{dateFrom}" th:classappend="${#fields.hasErrors('dateFrom')} ? 'is-invalid'" required/>
+                                <span class="input-group-text" data-td-target="#filter-dateFrom" data-td-toggle="datetimepicker">
+                                    <i class="fas fa-calendar"></i>
+                                </span>
+                            </div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('dateFrom')}" th:errors="*{dateFrom}"></div>
+                        </div>
+                        <div class="col-3">
+                            <label for="form-dateTo" class="form-label" data-th-text="#{partnerRoutePlans.form.dateTo}"></label>
+                            <div class="input-group log-event" id="form-dateTo" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                <input id="form-dateToInput" type="text" class="form-control" data-td-target="#form-dateTo"
+                                       th:field="*{dateTo}" th:classappend="${#fields.hasErrors('dateTo')} ? 'is-invalid'" required/>
+                                <span class="input-group-text" data-td-target="#filter-dateTo" data-td-toggle="datetimepicker">
+                                    <i class="fas fa-calendar"></i>
+                                </span>
+                            </div>
+                            <div class="invalid-feedback" th:if="${#fields.hasErrors('dateTo')}" th:errors="*{dateTo}"></div>
+                        </div>
+                        <div class="col-3">
+                            <label for="form-routePlanStatus" class="form-label" data-th-text="#{partnerRoutePlans.form.routeStatus}"></label>
+                            <select class="form-select" th:field="*{routePlanStatus}" id="form-routePlanStatus">
+                                <option th:each="status : ${T(bi.lv.pv.model.partnerRoutePlan.PartnerRoutePlanStatus).values()}"
+                                        th:value="${status}" th:text="#{'partnerRoutePlans.form.status.' + ${status}}"></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row align-items-end mb-2">
+                        <div class="col-3">
+                            <label for="form-stationFrom" class="form-label" data-th-text="#{partnerRoutePlans.form.stationFrom}"></label>
+                            <select class="form-select" th:field="*{stationFrom}" id="form-stationFrom">
+                                <option th:each="station: ${allStations}" th:value="${station.id}" th:text="${station.nameLv}"></option>
+                            </select>
+                        </div>
+                        <div class="col-3">
+                            <label for="form-stationTo" class="form-label" data-th-text="#{partnerRoutePlans.form.stationTo}"></label>
+                            <select class="form-select" th:field="*{stationTo}" id="form-stationTo">
+                                <option th:each="station: ${allStations}" th:value="${station.id}" th:text="${station.nameLv}"></option>
+                            </select>
+                        </div>
+                        <div class="col-3">
+                            <label for="form-partnerType" class="form-label" data-th-text="#{partnerRoutePlans.form.partnerType}"></label>
+                            <select class="form-select" th:field="*{partnerType}" id="form-partnerType">
+                                <option th:each="type: ${T(bi.lv.pv.model.partnerRoute.PartnerType).values()}" th:value="${type}"
+                                        th:text="#{'partnerRoutePlans.form.partner.type.' + ${type}}"></option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <h3 data-th-text="#{partnerRoutePlans.form.WeeklyScheduleOfRoutes}"></h3>
+                    </div>
+
+                    <div class="row align-items-end">
+                        <div class="col-6 mb-2">
+                            <div class="form-check form-check-inline" th:each="day: ${T(java.time.DayOfWeek).values()}">
+                                <input type="checkbox" class="form-check-input" th:id="${'form-' + day}" th:field="*{daysOfWeek}" th:value="${day}"/>
+                                <label class="form-check-label" th:for="${'form-' + day}"  th:text="#{'partnerRoutePlans.form.dayOfWeek.' + ${day}}"></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-9">
+                        <div class="row">
+                            <h5 data-th-text="#{partnerRoutePlans.form.stations}"></h5>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-4"><p class="mb-1" data-th-text="#{partnerRoutePlans.form.stations.name}"></p></div>
+                            <div class="col-3 text-center"><p class="mb-1" data-th-text="#{partnerRoutePlans.form.stations.timeFrom}"></p></div>
+                            <div class="col-3 text-center"><p class="mb-1" data-th-text="#{partnerRoutePlans.form.stations.timeTo}"></p></div>
+                        </div>
+                        <select hidden disabled class="all_stations">
+                            <option th:each="station: ${allStations}" th:value="${station.id}" th:text="${station.nameLv}"></option>
+                        </select>
+                        <div  class="line_stations">
+                            <div class="row mb-2" th:each="routeStation, stat : *{stations}">
+                                <input type="hidden" th:field="*{stations[__${stat.index}__].id}"/>
+                                <input type="hidden" th:field="*{stations[__${stat.index}__].partnerRoutePlan}"/>
+                                <input type="hidden" th:field="*{stations[__${stat.index}__].seq}" class="station_seq"/>
+
+                                <th:block th:if="${!stat.first}">
+                                    <th:block th:if="${routePlan.stations[__${stat.index - 1}__].timeFrom != null
+                                    && routePlan.stations[__${stat.index}__].timeFrom != null
+                                    && routePlan.stations[__${stat.index - 1}__].timeFrom.isAfter(routePlan.stations[__${stat.index}__].timeFrom)}">
+                                        <div data-th-text="#{partnerRoutePlans.form.stations.nextDate}"></div>
+                                    </th:block>
+                                </th:block>
+
+                                <div class="col-4">
+                                    <select class="form-select" th:field="*{stations[__${stat.index}__].station}">
+                                        <option th:each="station: ${allStations}" th:value="${station.id}" th:text="${station.nameLv}"></option>
+                                    </select>
+                                </div>
+                                <div class="col-3">
+                                    <div class="input-group log-event" th:id="${'stations' + __${stat.index}__ + '.timeFrom'}"
+                                         data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                        <input th:id="${'stations' + __${stat.index}__ + '.timeFromInput'}" type="text" class="form-control"
+                                               th:data-td-target="${'#stations' + __${stat.index}__ + '.timeFrom'}"
+                                               th:field="*{stations[__${stat.index}__].timeFrom}" required/>
+                                        <span class="input-group-text" th:data-td-target="${'#stations' + __${stat.index}__ + '.timeFrom'}"
+                                              data-td-toggle="datetimepicker">
+                                    <i class="fas fa-clock"></i>
+                                </span>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="input-group log-event" th:id="${'stations' + __${stat.index}__ + '.timeTo'}"
+                                         data-td-target-input="nearest" data-td-target-toggle="nearest">
+                                        <input th:id="${'stations' + __${stat.index}__ + '.timeToInput'}" type="text" class="form-control"
+                                               th:data-td-target="${'#stations' + __${stat.index}__ + '.timeTo'}"
+                                               th:field="*{stations[__${stat.index}__].timeTo}" required/>
+                                        <span class="input-group-text" th:data-td-target="${'#stations' + __${stat.index}__ + '.timeTo'}"
+                                              data-td-toggle="datetimepicker">
+                                    <i class="fas fa-clock"></i>
+                                </span>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <button type="button" class="btn add_station">
+                                        <i class="fa-solid fa-plus" style="color: forestgreen"></i>
+                                    </button>
+                                    <button type="button" class="btn remove_station" th:if="${!stat.first}">
+                                        <i class="fa-solid fa-trash-can"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-4">
+                    <div class="row mb-2">
+                        <label for="form-dateExceptBtn" class="form-label" data-th-text="#{partnerRoutePlans.form.dateExcept}"></label>
+                        <div class="input-group log-event" id="form-dateExceptBtn">
+                        <span class="input-group-text" data-bs-toggle="modal" data-bs-target="#confirm_date_except" style="height: 37px">
+                            <i class="fas fa-calendar"></i>
+                        </span>
+                        </div>
+                    </div>
+                    <div class="row table-responsive">
+                        <table class="table w-auto" id="exceptDateTable">
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <button th:if="${type.name() == 'EDIT' && !routePlan.routePlanStatus.equals(T(bi.lv.pv.model.partnerRoutePlan.PartnerRoutePlanStatus).CANCELLED)}"
+                        type="button" name="cancel_route_plan" class="btn btn-outline-danger" data-th-text="#{partnerRoutePlans.form.cancelRoutePlan}"
+                        th:data-value="${routePlan.id}" th:data-name="${routePlan.id}" data-bs-toggle="modal"
+                        data-bs-target="#confirm_cancel_route_plan"></button>
+                <a th:href="@{/partner_route_plans}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+                <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+            </div>
+
+            <div th:insert="~{partner_route_plans/except_date}"></div>
+            <div th:insert="~{partner_route_plans/confirm_save}"></div>
+        </form>
+    </div>
+
+    <div th:insert="~{partner_route_plans/cancel_route_plan}"></div>
+
+    <script th:inline="javascript">
+        var stationIndex = [[${#lists.size(routePlan.stations)}]];
+        var routePlanId = $('[name="id"]').val();
+        var type = /*[[${type}]]*/'';
+        var allowToSave = /*[[${allowToSave}]]*/'';
+        var routes = /*[[${routes}]]*/'';
+
+        $(document).ready(function () {
+            $('#form-stationFrom').select2({
+                theme: 'bootstrap-5',
+                ajax: null,
+                minimumInputLength: 0
+            });
+
+            $('#form-stationTo').select2({
+                theme: 'bootstrap-5',
+                ajax: null,
+                minimumInputLength: 0
+            });
+
+            if (allowToSave != null && allowToSave.status === false) {
+                toastr.options = {
+                    positionClass: "toast-bottom-center"
+                }
+                toastr.error(allowToSave.reason);
+            }
+
+            for (let i = 0; i < stationIndex; i++) {
+                initDateTimePicker('stations' + i + '.timeFrom');
+                initDateTimePicker('stations' + i + '.timeTo');
+            }
+
+            new tempusDominus.TempusDominus(document.getElementById('form-dateFrom'), {
+                localization: {
+                    locale: 'lv-LV',
+                    startOfTheWeek: 1,
+                    format: 'dd.MM.yyyy'
+                },
+                display: {
+                    components: {
+                        clock: false
+                    }
+                }
+            });
+            new tempusDominus.TempusDominus(document.getElementById('form-dateTo'), {
+                localization: {
+                    locale: 'lv-LV',
+                    startOfTheWeek: 1,
+                    format: 'dd.MM.yyyy'
+                },
+                display: {
+                    components: {
+                        clock: false
+                    }
+                }
+            });
+            new tempusDominus.TempusDominus(document.getElementById('form-dateExcept'), {
+                localization: {
+                    locale: 'lv-LV',
+                    startOfTheWeek: 1,
+                    format: 'dd.MM.yyyy'
+                },
+                display: {
+                    components: {
+                        clock: false
+                    },
+                    inline: true
+                },
+                useCurrent: false,
+                multipleDates: true,
+                multipleDatesSeparator: '; '
+            });
+
+            createExceptDateTable();
+
+            var form;
+            $('form').on('submit', function (e) {
+                if (routes !== null && routes > 0) {
+                    form = e.target;
+                    $('#confirm_save').modal('show');
+                    e.preventDefault();
+                }
+            });
+
+            $('#confirm_save .btn-danger').on('click', function () {
+                form.submit();
+            });
+
+            var routePlanStatus = $('#form-routePlanStatus').val();
+            $('#form-routePlanStatus').on('change', function () {
+                if ($(this).val() === 'CANCELLED') {
+                    $('input#cancelRoutePlanModal').val(routePlanId);
+                    $('#confirm_cancel_route_plan').modal('show');
+                }
+            });
+
+            $(".line_stations").on("click", ".remove_station", function (){
+                $(this).parent().parent().remove();
+            })
+
+            $('button[name="cancel_route_plan"]').on('click', function (event) {
+                event.preventDefault();
+            });
+
+            $('#confirm_cancel_route_plan').on('show.bs.modal', function (e) {
+                let target = $(e.relatedTarget);
+                $(this).find('input#cancelRoutePlanModal').attr('value', target.data('value'));
+            });
+
+            $('#confirm_cancel_route_plan').on('hide.bs.modal', function (event) {
+                $('#form-routePlanStatus').val(routePlanStatus).trigger('change');
+            });
+
+            $('#confirm_cancel_route_plan .btn-danger').on('click', function (event) {
+                let routePlanId = $('input#cancelRoutePlanModal').val();
+                let reason = $('textarea#reason').val();
+
+                event.preventDefault();
+                toastr.options = {
+                    positionClass: "toast-bottom-center"
+                }
+                $.ajax({
+                    url: '/partner_route_plans/' + routePlanId + '/cancel',
+                    data: {
+                        routePlanId: routePlanId,
+                        reason: reason,
+                        _csrf: [[${_csrf.token}]]
+                    },
+                    type: 'POST',
+                    success: function (response) {
+                        document.location.reload();
+                    },
+                    error: function (error) {
+                        toastr.error('Neizdevās atcelt reisu plānu ar ID=' + routePlanId + '!');
+                        $('#confirm_cancel_route_plan').modal('hide');
+                    }
+                });
+            });
+
+            $(".line_stations").on("click", ".add_station", function (){
+                let currentRow = $(this).parent().parent();
+                let options = $('.line_stations select:first').html();
+                let seq = parseInt($(this).parent().parent().find('.station_seq').val());
+
+                $(currentRow).nextAll().find('.station_seq').each(function (index){
+                    let currentElem = $(this);
+                    let seq = parseInt(currentElem.val());
+                    currentElem.val(seq + 1);
+                });
+
+                let stationDiv = createRoutePlanStation(routePlanId, seq, options);
+                currentRow.after(stationDiv);
+                initDateTimePicker('stations' + stationIndex + '.timeFrom');
+                initDateTimePicker('stations' + stationIndex + '.timeTo');
+                stationIndex++;
+            });
+
+            function initDateTimePicker(idSelector) {
+                new tempusDominus.TempusDominus(document.getElementById(idSelector), {
+                    localization: {
+                        locale: 'lv-LV',
+                        startOfTheWeek: 1,
+                        format: 'HH:mm',
+                        hourCycle: 'h23'
+                    },
+                    display: {
+                        viewMode: 'clock',
+                        components: {
+                            calendar: false
+                        }
+                    }
+                });
+            }
+
+            function createRoutePlanStation(routePlanId, seq, options){
+                let div = document.createElement('div');
+                div.className = 'row mb-2';
+                div.innerHTML =
+                    '<input type="hidden" name="stations[' + stationIndex + '].partnerRoutePlan" value="' + routePlanId + '"/>' +
+                    '<input type="hidden" name="stations[' + stationIndex + '].seq" class="station_seq" value="' + (seq + 1) + '"/>' +
+                    '<div class="col-4">' +
+                        '<select class="form-select" name="stations[' + stationIndex + '].station">' + options + '</select>' +
+                    '</div>' +
+                    '<div class="col-3"><div class="input-group log-event" id="stations' + stationIndex + '.timeFrom" data-td-target-input="nearest" data-td-target-toggle="nearest">' +
+                    '<input id="stations' + stationIndex + '.timeFromInput" type="text" class="form-control" data-td-target="#stations' + stationIndex + '.timeFrom" name="stations[' + stationIndex + '].timeFrom" required/>' +
+                    '<span class="input-group-text" data-td-target="#stations' + stationIndex + '.timeFrom" data-td-toggle="datetimepicker">' +
+                    '<i class="fas fa-clock"></i></span></div></div>' +
+                    '<div class="col-3"><div class="input-group log-event" id="stations' + stationIndex + '.timeTo" data-td-target-input="nearest" data-td-target-toggle="nearest">' +
+                    '<input id="stations' + stationIndex + '.timeToInput" type="text" class="form-control" data-td-target="#stations' + stationIndex + '.timeTo" name="stations[' + stationIndex + '].timeTo" required/>' +
+                    '<span class="input-group-text" data-td-target="#stations' + stationIndex + '.timeTo" data-td-toggle="datetimepicker">' +
+                    '<i class="fas fa-clock"></i></span></div></div>' +
+                    '<div class="col-auto">' +
+                        '<button type="button" class="btn add_station"><i class="fa-solid fa-plus" style="color: forestgreen"></i></button>' +
+                        '<button type="button" class="btn remove_station"><i class="fa-solid fa-trash-can"></i></button>' +
+                    '</div>';
+
+                return div;
+            }
+
+            $('input[type="number"].fixedTwoDecimals').each(function (index){
+                allowComma(this);
+            });
+
+            $('#confirm_date_except .modal-footer').on('click', 'button', function() {
+                createExceptDateTable();
+            });
+
+            function createExceptDateTable() {
+                let months = ['Janvāris', 'Februāris', 'Marts', 'Aprīlis', 'Maijs', 'Jūnijs', 'Jūlijs', 'Augusts', 'Septembris', 'Oktobris', 'Novembris', 'Decembris'];
+                let exceptDatesStr = $('#confirm_date_except .modal-body input').val();
+                if (exceptDatesStr !== '') {
+                    let exceptDates = exceptDatesStr.split('; ').sort((a,b) => {
+                        let first = a.split('.');
+                        let second = b.split('.');
+                        return new Date(first[2], first[1] - 1, first[0]) - new Date(second[2], second[1] - 1, second[0]);
+                    });
+
+                    let headerMonths = new Set();
+                    for (let i = 0; i < exceptDates.length; i++) {
+                        headerMonths.add(exceptDates[i].split('.')[1]);
+                    }
+                    let tableMap = new Map();
+                    for (let headerMonth of headerMonths) {
+                        tableMap.set(headerMonth, []);
+                    }
+                    for (let i = 0; i < exceptDates.length; i++) {
+                        let date = exceptDates[i].split('.');
+                        tableMap.get(date[1]).push(date[0]);
+                    }
+                    let rowLength = 0;
+                    for (let [key, value] of tableMap) {
+                        if (rowLength < value.length) {
+                            rowLength = value.length;
+                        }
+                    }
+                    for (let [key, value] of tableMap) {
+                        if (value.length < rowLength) {
+                            for (let i = 0; i < rowLength; i++) {
+                                if (value[i] === undefined) {
+                                    value.push('');
+                                }
+                            }
+                        }
+                    }
+
+                    $('#exceptDateTable').html(`
+                        <thead class="table-light">
+                            <tr class="table-bordered" style="border-top-width: 1px;">
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    `);
+
+                    for (let headerMonth of headerMonths) {
+                        let month = months[parseInt(headerMonth.replace(/-0+/g, '')) - 1].toUpperCase();
+                        $('#exceptDateTable thead tr').append(`
+                            <th class="month-header-` + headerMonth + `">
+                                <span class="flex-grow-1 mr-2 left">` + month + `</span>
+                            </th>
+                        `);
+                    }
+
+                    for (let i = 0; i < rowLength; i++) {
+                        $('#exceptDateTable tbody').append(`
+                            <tr class="row-index-` + i + `"></tr>
+                        `);
+                    }
+
+                    for (let [key, value] of tableMap) {
+                        for (let i = 0; i < value.length; i++) {
+                            $('#exceptDateTable tbody tr:eq(' + i + ')').append(`
+                                <td class="date-` + value[i] + ` month-` + key + `">` + value[i] + `</td>
+                            `);
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</th:block>

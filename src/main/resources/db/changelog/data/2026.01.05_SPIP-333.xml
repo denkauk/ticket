@@ -1,0 +1,380 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="insert-into-menus-partner_price_matrix-nav" author="Edgars">
+        <sql>
+            insert into menus ("name", url, "index" , "type", parent_id) values
+            ('Partneru cenu matrica', 'partner_price_matrix', 180, 'MENU', null);
+        </sql>
+    </changeSet>
+
+    <changeSet id="insert-into-permissions-partner_price_matrix-nav" author="Edgars">
+        <sql>
+            INSERT INTO permissions(id, menu_id, role_id, view, edit)
+            SELECT nextval('permissions_id_seq'),
+                   sub.id,
+                   r.id,
+                   true,
+                   true
+            FROM roles r
+                     CROSS JOIN LATERAL (
+                SELECT m.id as id
+                FROM menus m
+                WHERE m."name" = 'Partneru cenu matrica'
+                    ) AS sub;
+        </sql>
+    </changeSet>
+
+    <changeSet id="create-partner_price_matrix-table" author="Edgars">
+        <createTable tableName="partner_price_matrix">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="partner_price_matrix_pkey"/>
+            </column>
+            <column name="partner_type" type="varchar"/>
+        </createTable>
+    </changeSet>
+    
+    <changeSet id="create-partner_prices-table" author="Edgars">
+        <createTable tableName="partner_prices">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="partner_prices_pkey"/>
+            </column>
+            <column name="partner_price_matrix_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_partner_prices_partner_price_matrix" referencedTableName="partner_price_matrix" referencedColumnNames="id"/>
+            </column>
+            <column name="distribution_from_station_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_partner_prices_distribution_from_station" referencedTableName="distribution_stations" referencedColumnNames="id"/>
+            </column>
+            <column name="distribution_to_station_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_partner_prices_distribution_to_station" referencedTableName="distribution_stations" referencedColumnNames="id"/>
+            </column>
+            <column name="price" type="numeric(10, 2)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="insert-distribution_stations-missing-estonia-stations" author="Edgars">
+        <sql>
+            insert into distribution_stations (id, name_lv, name_en, name_original, country, distribution_id, station_id, elron_id)
+            select nextval('distribution_stations_id_seq'), 'Sangaste', 'Sangaste', 'Sangaste', 'Estonia', '', null, 'Sangaste' where not exists (select 1 from distribution_stations ds where ds.name_lv = 'Sangaste');
+
+            insert into distribution_stations (id, name_lv, name_en, name_original, country, distribution_id, station_id, elron_id)
+            select nextval('distribution_stations_id_seq'), 'Kēni', 'Keeni', 'Keeni', 'Estonia', '', null, 'Keeni' where not exists (select 1 from distribution_stations ds where ds.name_lv = 'Kēni');
+
+            insert into distribution_stations (id, name_lv, name_en, name_original, country, distribution_id, station_id, elron_id)
+            select nextval('distribution_stations_id_seq'), 'Megiste', 'Mägiste', 'Mägiste', 'Estonia', '', null, 'Mägiste' where not exists (select 1 from distribution_stations ds where ds.name_lv = 'Megiste');
+
+            insert into distribution_stations (id, name_lv, name_en, name_original, country, distribution_id, station_id, elron_id)
+            select nextval('distribution_stations_id_seq'), 'Puka', 'Puka', 'Puka', 'Estonia', '', null, 'Puka' where not exists (select 1 from distribution_stations ds where ds.name_lv = 'Puka');
+
+            insert into distribution_stations (id, name_lv, name_en, name_original, country, distribution_id, station_id, elron_id)
+            select nextval('distribution_stations_id_seq'), 'Palupera', 'Palupera', 'Palupera', 'Estonia', '', null, 'Palupera' where not exists (select 1 from distribution_stations ds where ds.name_lv = 'Palupera');
+
+            insert into distribution_stations (id, name_lv, name_en, name_original, country, distribution_id, station_id, elron_id)
+            select nextval('distribution_stations_id_seq'), 'Pēdu', 'Peedu', 'Peedu', 'Estonia', '', null, 'Peedu' where not exists (select 1 from distribution_stations ds where ds.name_lv = 'Pēdu');
+
+            insert into distribution_stations (id, name_lv, name_en, name_original, country, distribution_id, station_id, elron_id)
+            select nextval('distribution_stations_id_seq'), 'Teravere', 'Tõravere', 'Tõravere', 'Estonia', '', null, 'Tõravere' where not exists (select 1 from distribution_stations ds where ds.name_lv = 'Teravere');
+
+            insert into distribution_stations (id, name_lv, name_en, name_original, country, distribution_id, station_id, elron_id)
+            select nextval('distribution_stations_id_seq'), 'Neo', 'Nõo', 'Nõo', 'Estonia', '', null, 'Nõo' where not exists (select 1 from distribution_stations ds where ds.name_lv = 'Neo');
+
+            insert into distribution_stations (id, name_lv, name_en, name_original, country, distribution_id, station_id, elron_id)
+            select nextval('distribution_stations_id_seq'), 'Ropka', 'Ropka', 'Ropka', 'Estonia', '', null, 'Ropka' where not exists (select 1 from distribution_stations ds where ds.name_lv = 'Ropka');
+
+            insert into distribution_stations (id, name_lv, name_en, name_original, country, distribution_id, station_id, elron_id)
+            select nextval('distribution_stations_id_seq'), 'Ārdla', 'Aardla', 'Aardla', 'Estonia', '', null, 'Aardla' where not exists (select 1 from distribution_stations ds where ds.name_lv = 'Ārdla');
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-distribution_stations-index-column" author="Edgars">
+        <addColumn tableName="distribution_stations">
+            <column name="index" type="int"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="update-distribution_stations-index-column" author="Edgars">
+        <sql>
+            update distribution_stations
+            set index = 0
+            where name_lv = 'Viļņa';
+
+            update distribution_stations
+            set index = 10
+            where name_lv = 'Kaišadore';
+
+            update distribution_stations
+            set index = 20
+            where name_lv = 'Jonava';
+
+            update distribution_stations
+            set index = 30
+            where name_lv = 'Ķēdaiņi';
+
+            update distribution_stations
+            set index = 40
+            where name_lv = 'Radvilišķi';
+
+            update distribution_stations
+            set index = 50
+            where name_lv = 'Šauļi';
+
+            update distribution_stations
+            set index = 60
+            where name_lv = 'Jonišķi';
+
+            update distribution_stations
+            set index = 70
+            where name_lv = 'Jelgava';
+
+            update distribution_stations
+            set index = 80
+            where name_lv = 'Rīga';
+
+            update distribution_stations
+            set index = 90
+            where name_lv = 'Zemitāni';
+
+            update distribution_stations
+            set index = 100
+            where name_lv = 'Jugla';
+
+            update distribution_stations
+            set index = 110
+            where name_lv = 'Garkalne';
+
+            update distribution_stations
+            set index = 120
+            where name_lv = 'Inčukalns';
+
+            update distribution_stations
+            set index = 130
+            where name_lv = 'Sigulda';
+
+            update distribution_stations
+            set index = 140
+            where name_lv = 'Līgatne';
+
+            update distribution_stations
+            set index = 150
+            where name_lv = 'Ieriķi';
+
+            update distribution_stations
+            set index = 160
+            where name_lv = 'Cēsis';
+
+            update distribution_stations
+            set index = 170
+            where name_lv = 'Lode';
+
+            update distribution_stations
+            set index = 180
+            where name_lv = 'Valmiera';
+
+            update distribution_stations
+            set index = 190
+            where name_lv = 'Stenči';
+
+            update distribution_stations
+            set index = 200
+            where name_lv = 'Lugaži';
+
+            update distribution_stations
+            set index = 210
+            where name_lv = 'Valga';
+
+            update distribution_stations
+            set index = 220
+            where name_lv = 'Sangaste';
+
+            update distribution_stations
+            set index = 230
+            where name_lv = 'Kēni';
+
+            update distribution_stations
+            set index = 240
+            where name_lv = 'Megiste';
+
+            update distribution_stations
+            set index = 250
+            where name_lv = 'Puka';
+
+            update distribution_stations
+            set index = 260
+            where name_lv = 'Palupera';
+
+            update distribution_stations
+            set index = 270
+            where name_lv = 'Elva';
+
+            update distribution_stations
+            set index = 280
+            where name_lv = 'Pēdu';
+
+            update distribution_stations
+            set index = 290
+            where name_lv = 'Teravere';
+
+            update distribution_stations
+            set index = 300
+            where name_lv = 'Neo';
+
+            update distribution_stations
+            set index = 310
+            where name_lv = 'Ropka';
+
+            update distribution_stations
+            set index = 320
+            where name_lv = 'Ārdla';
+
+            update distribution_stations
+            set index = 330
+            where name_lv = 'Tartu';
+
+            update distribution_stations
+            set index = 340
+            where name_lv = 'Jegeva';
+
+            update distribution_stations
+            set index = 350
+            where name_lv = 'Tamsalu';
+
+            update distribution_stations
+            set index = 360
+            where name_lv = 'Tapa';
+
+            update distribution_stations
+            set index = 370
+            where name_lv = 'Ilemiste';
+
+            update distribution_stations
+            set index = 380
+            where name_lv = 'Kitsekila';
+
+            update distribution_stations
+            set index = 390
+            where name_lv = 'Tallina';
+        </sql>
+    </changeSet>
+
+    <changeSet id="insert-partner_price_matrix-distribution-and-elron-values" author="Edgars">
+        <sql>
+            insert into partner_price_matrix (id, partner_type) values
+            (nextval('partner_price_matrix_id_seq'), 'DISTRIBUTION'),
+            (nextval('partner_price_matrix_id_seq'), 'ELRON');
+        </sql>
+    </changeSet>
+
+    <changeSet id="insert-partner_prices-elron-values" author="Edgars">
+        <sql>
+            insert into partner_prices (id, distribution_from_station_id, distribution_to_station_id, price, partner_price_matrix_id) values
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Zemitāni'), 2.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Sigulda'), 3.8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Cēsis'), 6.6, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Valmiera'), 8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Valga'), 12.8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Sangaste'), 14.2, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Kēni'), 15, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Megiste'), 15.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Puka'), 16, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Palupera'), 16.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Elva'), 17.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Pēdu'), 17.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Teravere'), 18, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Neo'), 18.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Ropka'), 18.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Tartu'), 22, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Jegeva'), 22.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Tamsalu'), 26.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Tapa'), 28.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Rīga'), (select id from distribution_stations where name_lv = 'Tallina'), 32, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Sigulda'), 3.8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Cēsis'), 6.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Valmiera'), 7.8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Valga'), 11.8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Sangaste'), 13.2, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Kēni'), 14, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Megiste'), 14.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Puka'), 15, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Palupera'), 15.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Elva'), 16.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Pēdu'), 16.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Teravere'), 17, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Neo'), 17.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Ropka'), 17.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Tartu'), 19, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Jegeva'), 21.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Tamsalu'), 25.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Tapa'), 27.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Zemitāni'), (select id from distribution_stations where name_lv = 'Tallina'), 31, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Cēsis'), 3.9, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Valmiera'), 5.3, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Valga'), 10.8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Sangaste'), 11.2, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Kēni'), 12, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Megiste'), 12.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Puka'), 13, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Palupera'), 13.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Elva'), 14.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Pēdu'), 14.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Teravere'), 15, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Neo'), 15.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Ropka'), 15.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Tartu'), 16, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Jegeva'), 19.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Tamsalu'), 23.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Tapa'), 25.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Sigulda'), (select id from distribution_stations where name_lv = 'Tallina'), 29, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Valmiera'), 3, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Valga'), 8.8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Sangaste'), 9.2, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Kēni'), 10, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Megiste'), 10.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Puka'), 11, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Palupera'), 11.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Elva'), 12.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Pēdu'), 12.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Teravere'), 13, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Neo'), 13.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Ropka'), 13.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Tartu'), 14, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Jegeva'), 17.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Tamsalu'), 21.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Tapa'), 23.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Cēsis'), (select id from distribution_stations where name_lv = 'Tallina'), 27, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Valga'), 7.2, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Sangaste'), 7.2, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Kēni'), 8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Megiste'), 8.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Puka'), 9, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Palupera'), 9.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Elva'), 10.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Pēdu'), 10.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Teravere'), 11, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Neo'), 11.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Ropka'), 11.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Tartu'), 12, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Jegeva'), 15.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Tamsalu'), 19.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Tapa'), 21.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valmiera'), (select id from distribution_stations where name_lv = 'Tallina'), 25, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Sangaste'), 4.7, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Kēni'), 5.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Megiste'), 6, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Puka'), 6.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Palupera'), 7, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Elva'), 8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Pēdu'), 8, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Teravere'), 8.5, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Neo'), 9, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Ropka'), 9, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Tartu'), 10, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Jegeva'), 13, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Tamsalu'), 17, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Tapa'), 19, (select id from partner_price_matrix where partner_type = 'ELRON')),
+            (nextval('partner_prices_id_seq'), (select id from distribution_stations where name_lv = 'Valga'), (select id from distribution_stations where name_lv = 'Tallina'), 22.5, (select id from partner_price_matrix where partner_type = 'ELRON'));
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <form th:action="@{/partner_price_matrix}" method="get" id="partnerPriceMatrix-table-form">
+        <input type="hidden" name="sort" th:value="${sort != null ? sort + ',' + sortDirection : ''}">
+
+        <div class="container-fluid">
+            <div class="row">
+                <h3 data-th-text="#{partnerPriceMatrix.table.title}"></h3>
+            </div>
+
+            <div class="d-flex mb-3 filters">
+                <div>
+                    <label for="filter-partnerType" class="form-label" data-th-text="#{partnerPriceMatrix.table.filter.partnerType}"></label>
+                    <select class="form-select" name="partnerType" id="filter-partnerType">
+                        <option value=""></option>
+                        <option th:each="type : ${T(bi.lv.pv.model.partnerRoute.PartnerType).values()}"
+                                th:value="${type}" th:text="#{'partnerPriceMatrix.table.filter.type.' + ${type}}"
+                                th:selected="${type.name()} == ${search.get('partnerType')}"></option>
+                    </select>
+                </div>
+                <div class="ms-3 align-items-end d-flex">
+                    <button type="submit" class="btn btn-info" data-th-text="#{table.filter.apply}"></button>
+                    <a class="btn btn-link" th:href="@{/partner_price_matrix}" data-th-text="#{table.filter.clear}"></a>
+                </div>
+            </div>
+
+            <div class="col-1 mb-1">
+                <select class="form-select" name="size" id="size">
+                    <option value="10" th:selected="10 == ${size}">10</option>
+                    <option value="25" th:selected="25 == ${size}">25</option>
+                    <option value="50" th:selected="50 == ${size}">50</option>
+                    <option value="100" th:selected="100 == ${size}">100</option>
+                </select>
+            </div>
+
+            <table class="table" th:data-sort="${sort}" th:data-sort-direction="${sortDirection}">
+                <thead class="table-light">
+                <tr class="table-bordered">
+                    <th data-sort="partnerType" data-sort-direction="ASC">
+                        <th:block th:with="elemSort='partnerType',actualSort=${sort},direction=${sortDirection}"
+                                  th:insert="~{sort_icon}"></th:block>
+                        <span class="flex-grow-1 mr-2 left" data-th-text="#{partnerPriceMatrix.table.partnerType}"></span>
+                    </th>
+                    <th th:if="${permission.edit}"><span class="flex-grow-1 mr-2 left" data-th-text="#{table.actions}"></span></th>
+                </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="row : ${partnerPriceMatrixList}">
+                        <td class="align-middle" th:text="#{'partnerPriceMatrix.table.type.' + ${row.partnerType}}"></td>
+                        <td class="align-middle" th:if="${permission.edit}">
+                            <a class="btn btn-icon btn-outline-secondary" th:href="@{/partner_price_matrix/{id}/edit(id=${row.id})}">
+                                <th:block th:with="icon='pencil',size=16" th:insert="~{icon}"></th:block>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div th:with="section='partner_price_matrix',page=${partnerPriceMatrixList}" th:insert="~{pagination}"></div>
+
+            <script th:inline="javascript">
+                $('#size').on('change', function () {
+                    $('form').submit();
+                });
+
+                sortableTable($('#partnerPriceMatrix-table-form'));
+            </script>
+        </div>
+    </form>
+</th:block>

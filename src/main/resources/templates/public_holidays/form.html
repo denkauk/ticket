@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <div class="container-fluid">
+        <div class="row">
+            <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{publicHolidays.edit.form.title}"></h3>
+            <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{publicHolidays.new.form.title}"></h3>
+        </div>
+
+        <form th:object="${publicHoliday}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <input type="hidden" name="referrer" th:value="${referrer}" />
+            <input type="hidden" name="id" th:field="*{id}" />
+
+            <div class="mb-3 col-8">
+                <label for="form-name" class="form-label" data-th-text="#{publicHolidays.form.name}"></label>
+                <input type="text" autofocus="autofocus" class="form-control" id="form-name" maxlength="100"
+                       th:field="*{name}" th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'" required/>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+            </div>
+
+            <div class="mb-3 col-2">
+                <label for="form-date" class="form-label" data-th-text="#{publicHolidays.form.date}"></label>
+                <div class="input-group log-event" id="form-date" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                    <input id="form-dateInput" type="text" class="form-control" data-td-target="#form-date"
+                           th:field="*{date}" th:classappend="${#fields.hasErrors('date')} ? 'is-invalid'" required/>
+                    <span class="input-group-text" data-td-target="#form-date" data-td-toggle="datetimepicker">
+                        <i class="fas fa-calendar"></i>
+                    </span>
+                </div>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('date')}" th:errors="*{date}"></div>
+            </div>
+
+            <div class="col-2">
+                <label for="form-shiftedDate" class="form-label" data-th-text="#{publicHolidays.form.shiftedDate}"></label>
+                <div class="input-group log-event" id="form-shiftedDate" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                    <input id="form-shiftedDateInput" type="text" class="form-control" data-td-target="#form-shiftedDate"
+                           th:field="*{shiftedDate}" th:classappend="${#fields.hasErrors('shiftedDate')} ? 'is-invalid'" required/>
+                    <span class="input-group-text" data-td-target="#form-shiftedDate" data-td-toggle="datetimepicker">
+                        <i class="fas fa-calendar"></i>
+                    </span>
+                </div>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('shiftedDate')}" th:errors="*{shiftedDate}"></div>
+            </div>
+
+
+            <div class="d-flex justify-content-end">
+                <a th:href="@{/public_holidays}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+                <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+            </div>
+
+        </form>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            new tempusDominus.TempusDominus(document.getElementById('form-date'), {
+                localization: {
+                    locale: 'lv-LV',
+                    startOfTheWeek: 1,
+                    format: 'dd.MM.yyyy'
+                },
+                display: {
+                    components: {
+                        clock: false
+                    }
+                }
+            });
+
+            new tempusDominus.TempusDominus(document.getElementById('form-shiftedDate'), {
+                localization: {
+                    locale: 'lv-LV',
+                    startOfTheWeek: 1,
+                    format: 'dd.MM.yyyy'
+                },
+                display: {
+                    components: {
+                        clock: false
+                    }
+                }
+            });
+        });
+    </script>
+</th:block>

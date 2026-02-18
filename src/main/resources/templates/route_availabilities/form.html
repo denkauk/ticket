@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+<div class="container-fluid">
+    <div class="row">
+        <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{routeAvailabilities.edit.form.title}"></h3>
+        <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{routeAvailabilities.new.form.title}"></h3>
+    </div>
+
+    <form th:object="${routeAvailability}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="hidden" name="referrer" th:value="${referrer}" />
+        <input type="hidden" name="id" th:field="*{id}" />
+
+        <div class="row mb-2">
+            <div class="col-1">
+                <label for="form-type" class="form-label" data-th-text="#{routeAvailabilities.form.type}"></label>
+                <select class="form-select" id="form-type" th:field="*{type}" required>
+                    <option th:each="compType : ${T(bi.lv.pv.model.train.CompositionType).values()}"
+                            th:value="${compType}" th:text="${compType.value}"></option>
+                </select>
+            </div>
+            <div class="col-2">
+                <label class="form-label"></label>
+                <div class="form-check">
+                    <input type="checkbox" class="form-check-input" id="form-isExceptionRoad" th:field="*{isExceptionRoad}"/>
+                    <label class="form-check-label" for="form-isExceptionRoad" data-th-text="#{routeAvailabilities.form.isExceptionRoad}"></label>
+                </div>
+            </div>
+            <div class="col-7">
+                <label for="form-routeNumbers" class="form-label" data-th-text="#{routeAvailabilities.form.routeNumbers}"></label>
+                <select class="form-select" id="form-routeNumbers" th:field="*{routes}" multiple required>
+                </select>
+                <textarea class="d-none" id="routeNumbers" th:text="${routeAvailability.routes}"></textarea>
+            </div>
+            <div class="col-2">
+                <label for="form-dayValues" class="form-label" data-th-text="#{routeAvailabilities.form.days}"></label>
+                <select class="form-select" id="form-dayValues" th:field="*{days}" multiple required>
+                    <option th:each="day : ${#numbers.sequence(1, 7)}"
+                            th:value="${day}" th:text="${day}"></option>
+                </select>
+                <textarea class="d-none" id="dayValues" th:text="${routeAvailability.days}"></textarea>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <a th:href="@{/route_availabilities}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+            <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+        </div>
+    </form>
+</div>
+
+    <script>
+        let routeNumbers = $('#routeNumbers').text();
+        if (routeNumbers.length > 0) {
+            let oldTags = routeNumbers.split(',');
+            for (let i = 0; i < oldTags.length; i++) {
+                let option = new Option(oldTags[i], oldTags[i], true, true);
+                $('#form-routeNumbers').append(option);
+            }
+        }
+
+        let dayValues = $('#dayValues').text();
+        if (dayValues.length > 0) {
+            let oldTags = dayValues.split(',');
+            $('#form-dayValues').val(oldTags);
+        }
+
+        $('#form-routeNumbers').select2({
+            theme: 'bootstrap-5',
+            ajax: null,
+            minimumInputLength: 0,
+            placeholder: '',
+            tags: true,
+            tokenSeparators: [',']
+        });
+
+        $('#form-dayValues').select2({
+            theme: 'bootstrap-5',
+            ajax: null,
+            minimumInputLength: 0,
+            placeholder: ''
+        });
+
+        // $('body').on('paste', '.select2-search__field', function (e) {
+        //     let delimiter = ',';
+        //     let clipboardData = e.clipboardData || window.clipboardData || e.originalEvent.clipboardData;
+        //     let newTags = clipboardData.getData('text/plain');
+        //     if (!newTags.endsWith(delimiter)) {
+        //         newTags += delimiter;
+        //     }
+        //     e.preventDefault();
+        //     e.target.value = newTags;
+        //     return false;
+        // });
+    </script>
+</th:block>>
+</html>

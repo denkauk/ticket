@@ -1,0 +1,38 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="create-refund-ticket-info-table" author="dkazachenko">
+        <createTable tableName="refund_ticket_info">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="refund_ticket_info_pkey"/>
+            </column>
+            <column name="ticket_ref_id" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)"/>
+            <column name="ticket_type_id" type="bigint"/>
+            <column name="price" type="numeric(10, 2)"/>
+            <column name="code" type="varchar(255)"/>
+            <column name="refund_time" type="timestamp">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="refund-ticket-info-unique" author="dkazachenko">
+        <addUniqueConstraint tableName="refund_ticket_info"
+                             columnNames="ticket_ref_id, refund_time"
+                             constraintName="refund_ticket_info_ticket_ref_id_refund_time_uk"/>
+    </changeSet>
+
+    <changeSet id="refund-ticket-info-ticket-ref-index" author="dkazachenko">
+        <createIndex tableName="refund_ticket_info" indexName="refund_ticket_info_ticket_ref_id_idx">
+            <column name="ticket_ref_id"/>
+        </createIndex>
+    </changeSet>
+
+</databaseChangeLog>

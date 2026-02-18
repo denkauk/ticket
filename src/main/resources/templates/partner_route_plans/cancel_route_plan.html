@@ -1,0 +1,28 @@
+<div class="modal" tabindex="-1" role="dialog" id="confirm_cancel_route_plan">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" data-th-text="#{partnerRoutePlans.form.modal.cancelRoutePlan.title}"></h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <label for="reason" class="form-label" data-th-text="#{partnerRoutePlans.form.modal.cancelRoutePlan.reason}"></label>
+                <textarea class="form-control" id="reason" rows="4"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" data-th-text="#{partnerRoutePlans.form.modal.cancelRoutePlan.cancel}"></button>
+                <form method="post">
+                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                    <input type="hidden" id="cancelRoutePlanModal"/>
+                    <button type="submit" class="btn btn-danger" data-th-text="#{partnerRoutePlans.form.modal.cancelRoutePlan.confirm}"></button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    $('#confirm_cancel_route_plan').on('show.bs.modal', function(e) {
+        var target = $(e.relatedTarget);
+        $(this).find('form').attr('action', target.attr('href'));
+    });
+</script>

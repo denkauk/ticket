@@ -1,0 +1,39 @@
+server:
+  address: localhost
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: postgres
+  liquibase.enabled: false
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+logging:
+  level:
+    org.hibernate.SQL: INFO
+    bi.lv: DEBUG
+
+pv:
+  atd:
+    env: localhost
+    host: https://prevbn.atd.lv/
+  web:
+    host: http://172.16.17.182:8437/cache-api/clear-cache
+    token: ft47u5tdy5e4374w1t0i
+  rs:
+    host: http://dbs-test.rigassatiksme.lv
+    ticketType: 63377843-9595-4d0d-bdd6-82c55f1b6626
+    amount: 150
+    user:
+      id: e50866bf-9f7d-4726-87fc-001053463074
+      privateKey: MC4CAQAwBQYDK2VwBCIEIOvaZW2qQuI9oVSoB5O0LwjOkl7PoaFwVAaEPQJAS8VJ
+      publicKey: MCowBQYDK2VwAyEAFxfUOGGWwmZtTfiIgj0ZrP2J/lFIpRIeWJZa8Vei1mw=
+    merchant:
+      id: bd5ecf5d-d000-46f4-8a3a-49e8bd198d12
+      privateKey: MC4CAQAwBQYDK2VwBCIEIHV08PtuKu9T5SLapXgnMzlmo6VlbKcq7+DpuH/nZMaY
+      publicKey: MCowBQYDK2VwAyEALslXpDnVozyXSgfTqVJ11p2Q44/CXmJUwnbseSaQ0uU=

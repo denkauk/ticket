@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+<div class="container-fluid">
+    <div class="row">
+        <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{routeSanitaryAreas.edit.form.title}"></h3>
+        <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{routeSanitaryAreas.new.form.title}"></h3>
+    </div>
+
+    <form th:object="${routeSanitaryArea}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+        <input type="hidden" name="referrer" th:value="${referrer}" />
+        <input type="hidden" name="id" th:field="*{id}" />
+
+        <div class="row mb-2">
+            <div class="col-7">
+                <label for="form-routeNumbers" class="form-label" data-th-text="#{routeSanitaryAreas.form.routeNumbers}"></label>
+                <select class="form-select" id="form-routeNumbers" th:field="*{routes}" multiple required>
+                </select>
+                <textarea class="d-none" id="routeNumbers" th:text="${routeSanitaryArea.routes}"></textarea>
+            </div>
+            <div class="col-2">
+                <label for="form-stationFrom" class="form-label" data-th-text="#{routeSanitaryAreas.form.stationFrom}"></label>
+                <select class="form-select" th:field="*{stationFrom}" id="form-stationFrom" required>
+                    <option value=""></option>
+                    <option th:each="station: ${allStations}" th:value="${station.id}" th:text="${station.nameLv}"></option>
+                </select>
+            </div>
+            <div class="col-2">
+                <label for="form-stationTo" class="form-label" data-th-text="#{routeSanitaryAreas.form.stationTo}"></label>
+                <select class="form-select" th:field="*{stationTo}" id="form-stationTo" required>
+                    <option value=""></option>
+                    <option th:each="station: ${allStations}" th:value="${station.id}" th:text="${station.nameLv}"></option>
+                </select>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end">
+            <a th:href="@{/route_sanitary_areas}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+            <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+        </div>
+    </form>
+</div>
+
+    <script>
+        let routeNumbers = $('#routeNumbers').text();
+        if (routeNumbers.length > 0) {
+            let oldTags = routeNumbers.split(',');
+            for (let i = 0; i < oldTags.length; i++) {
+                let option = new Option(oldTags[i], oldTags[i], true, true);
+                $('#form-routeNumbers').append(option);
+            }
+        }
+
+        $('#form-routeNumbers').select2({
+            theme: 'bootstrap-5',
+            ajax: null,
+            minimumInputLength: 0,
+            placeholder: '',
+            tags: true,
+            tokenSeparators: [',']
+        });
+
+        $('#form-stationFrom').select2({
+            theme: 'bootstrap-5',
+            ajax: null,
+            minimumInputLength: 0
+        });
+
+        $('#form-stationTo').select2({
+            theme: 'bootstrap-5',
+            ajax: null,
+            minimumInputLength: 0
+        });
+
+        // $('body').on('paste', '.select2-search__field', function (e) {
+        //     let delimiter = ',';
+        //     let clipboardData = e.clipboardData || window.clipboardData || e.originalEvent.clipboardData;
+        //     let newTags = clipboardData.getData('text/plain');
+        //     if (!newTags.endsWith(delimiter)) {
+        //         newTags += delimiter;
+        //     }
+        //     e.preventDefault();
+        //     e.target.value = newTags;
+        //     return false;
+        // });
+    </script>
+</th:block>>
+</html>

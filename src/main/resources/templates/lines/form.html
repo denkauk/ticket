@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <div class="container-fluid">
+        <div class="row">
+            <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{lines.edit.form.title}"></h3>
+            <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{lines.new.form.title}"></h3>
+        </div>
+
+        <form th:object="${line}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <input type="hidden" name="referrer" th:value="${referrer}" />
+            <input type="hidden" name="id" th:field="*{id}" />
+            <input type="hidden" name="code" th:field="*{code}" />
+
+            <p th:if="${type.name() == 'EDIT'}" class="fw-bold my-4" data-th-text="${'ID:' + id}"></p>
+
+            <div class="row">
+                <div class="mb-3 col-2">
+                    <label for="form-name_lv" class="form-label" data-th-text="#{lines.form.name_lv}"></label>
+                    <input type="text" autofocus="autofocus" class="form-control" id="form-name_lv" maxlength="100"
+                           th:field="*{nameLv}" th:classappend="${#fields.hasErrors('nameLv')} ? 'is-invalid'" required/>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nameLv')}" th:errors="*{nameLv}"></div>
+                </div>
+
+                <div class="mb-3 col-2">
+                    <label for="form-name_eng" class="form-label" data-th-text="#{lines.form.name_eng}"></label>
+                    <input type="text" class="form-control" id="form-name_eng" th:field="*{nameEng}" maxlength="100"
+                           th:classappend="${#fields.hasErrors('nameEng')} ? 'is-invalid'" required/>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nameEng')}" th:errors="*{nameEng}"></div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="mb-3 col-2">
+                    <label for="form-name2_lv" class="form-label" data-th-text="#{lines.form.name2_lv}"></label>
+                    <input type="text" class="form-control" id="form-name2_lv" maxlength="100"
+                           th:field="*{name2Lv}" th:classappend="${#fields.hasErrors('name2Lv')} ? 'is-invalid'"/>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('name2Lv')}" th:errors="*{name2Lv}"></div>
+                </div>
+
+                <div class="mb-3 col-2">
+                    <label for="form-name2_eng" class="form-label" data-th-text="#{lines.form.name2_eng}"></label>
+                    <input type="text" class="form-control" id="form-name2_eng" th:field="*{name2Eng}" maxlength="100"
+                           th:classappend="${#fields.hasErrors('name2Eng')} ? 'is-invalid'"/>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('name2Eng')}" th:errors="*{name2Eng}"></div>
+                </div>
+            </div>
+
+            <div class="mb-3 col-2">
+                <label for="form-colorHexCode" class="form-label" data-th-text="#{lines.form.colorHexCode}"></label>
+                <input type="color" class="form-control form-control-color" id="form-colorHexCode"
+                       th:field="*{colorHexCode}" th:classappend="${#fields.hasErrors('colorHexCode')} ? 'is-invalid'"/>
+                <div class="invalid-feedback" th:if="${#fields.hasErrors('colorHexCode')}" th:errors="*{colorHexCode}"></div>
+            </div>
+
+            <div class="mb-2 line_stations">
+                <p data-th-text="#{lines.form.stations}"></p>
+
+                <div class="row mb-2" th:each="lineStation, iStat : *{lineStations}">
+                    <input type="hidden" th:field="*{lineStations[__${iStat.index}__].id}"/>
+                    <input type="hidden" th:field="*{lineStations[__${iStat.index}__].line}"/>
+                    <input type="hidden" th:field="*{lineStations[__${iStat.index}__].seq}" class="station_seq"/>
+
+                    <div class="col-2">
+                        <select class="form-select" th:field="*{lineStations[__${iStat.index}__].station}">
+                            <option th:each="station: ${allStations}" th:value="${station.id}" th:text="${station.nameLv}"></option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <button type="button" class="btn add_station">
+                            <i class="fa-solid fa-plus" style="color: forestgreen"></i>
+                        </button>
+                        <button type="button" class="btn remove_station" th:if="${!iStat.first}">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <a th:href="@{/lines}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+                <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+            </div>
+        </form>
+    </div>
+
+    <script th:inline="javascript">
+        var index = [[${#lists.size(line.lineStations)}]];
+
+        $(document).ready(function () {
+            $(".line_stations").on("click", ".remove_station", function (){
+                $(this).parent().parent().remove();
+            })
+
+            $(".line_stations").on("click", ".add_station", function (){
+                let currentRow = $(this).parent().parent();
+                let options = $('.line_stations select:first').html();
+                let lineId = $('[name="id"]').val();
+                let seq = parseInt($(this).parent().parent().find('.station_seq').val());
+
+                $(currentRow).nextAll().find('.station_seq').each(function (index){
+                    let currentElem = $(this);
+                    let seq = parseInt(currentElem.val());
+                    currentElem.val(seq + 1);
+                });
+
+                let div = document.createElement('div');
+                div.className = 'row mb-2';
+                div.innerHTML =
+                    '<div class="col-2">' +
+                        '<input type="hidden" name="lineStations[' + index + '].line" value="' + lineId + '"/>' +
+                        '<input type="hidden" name="lineStations[' + index + '].seq" class="station_seq" value="' + (seq + 1) + '"/>' +
+                        '<select class="form-select" name="lineStations[' + index + '].station">' + options + '</select>' +
+                    '</div>' +
+                    '<div class="col-auto">' +
+                        '<button type="button" class="btn add_station"><i class="fa-solid fa-plus" style="color: forestgreen"></i></button>' +
+                        '<button type="button" class="btn remove_station"><i class="fa-solid fa-trash-can"></i></button>' +
+                    '</div>';
+                currentRow.after(div);
+                index++;
+            })
+        })
+    </script>
+
+</th:block>

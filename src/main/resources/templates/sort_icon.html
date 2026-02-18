@@ -1,0 +1,11 @@
+<span style="float: right" th:if="${elemSort == actualSort}"
+      th:with="icon='caret-' + ${direction == 'DESC' ? 'down' : 'up'} + '-fill',size=16"
+      th:insert="~{icon}"></span>
+
+<span style="float: right" th:if="${elemSort != actualSort}"
+      th:with="icon='caret-down',size=16"
+      th:insert="~{icon}"></span>
+
+<span style="float: right" th:if="${elemSort != actualSort}"
+      th:with="icon='caret-up',size=16"
+      th:insert="~{icon}"></span>

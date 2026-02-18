@@ -1,0 +1,63 @@
+plugins {
+    id 'java'
+    id 'war'
+    id "org.springframework.boot" version "3.0.1"
+    id "io.spring.dependency-management" version "1.1.0"
+}
+
+group = "bi.lv"
+java.sourceCompatibility = JavaVersion.VERSION_18
+
+test {
+    useJUnitPlatform()
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.springframework.boot:spring-boot-starter-security")
+    implementation("org.springframework.boot:spring-boot-starter-validation")
+    implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-thymeleaf")
+    implementation("org.springframework.boot:spring-boot-starter-data-jpa")
+    implementation("org.springframework.boot:spring-boot-starter-mail")
+    implementation("org.springframework.boot:spring-boot-starter-data-redis")
+    implementation ('org.springframework:spring-context-support')
+    implementation("org.liquibase:liquibase-core")
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.0-rc2'
+    implementation 'org.json:json:20230227'
+    implementation 'net.bytebuddy:byte-buddy:1.14.2'
+    implementation 'org.apache.commons:commons-text:1.10.0'
+
+    implementation ('nz.net.ultraq.thymeleaf:thymeleaf-layout-dialect')
+    implementation ('org.thymeleaf.extras:thymeleaf-extras-java8time:3.0.4.RELEASE')
+    implementation ('org.postgresql:postgresql:42.5.1')
+    implementation ('com.machinezoo.noexception:noexception:1.9.0')
+    implementation ('com.google.guava:guava:31.1-jre')
+    implementation ('org.apache.httpcomponents.client5:httpclient5:5.2.1')
+    implementation ('org.bouncycastle:bcpkix-jdk18on:1.80')
+    implementation ('com.jcraft:jsch:0.1.55')
+    implementation ('mysql:mysql-connector-java:8.0.33')
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-hibernate6:2.19.0")
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'
+
+    compileOnly("org.projectlombok:lombok")
+    implementation("org.thymeleaf.extras:thymeleaf-extras-springsecurity6")
+    developmentOnly("org.springframework.boot:spring-boot-devtools")
+    annotationProcessor("org.projectlombok:lombok")
+    providedRuntime("org.springframework.boot:spring-boot-starter-tomcat")
+    testImplementation("org.springframework.boot:spring-boot-starter-test")
+    testImplementation("org.springframework.security:spring-security-test")
+    testImplementation 'junit:junit:4.13.2'
+}
+
+task copyNodeModules (type: Copy) {
+    from("${projectDir}/node_modules/") {
+        include '**'
+    }
+    into "${buildDir}/resources/main/public"
+}
+processResources.dependsOn copyNodeModules

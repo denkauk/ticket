@@ -1,0 +1,42 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="create-route_seats_lt-table" author="Edgars">
+        <createTable tableName="route_seats_lt">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_seats_lt_pkey"/>
+            </column>
+            <column name="total" type="int4" defaultValueNumeric="0"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-route_seat_orders_lt-table" author="Edgars">
+        <createTable tableName="route_seat_orders_lt">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_seat_orders_lt_pkey"/>
+            </column>
+            <column name="route_seat_lt_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_route_seat_orders_lt_route_seats_lt" referencedTableName="route_seats_lt" referencedColumnNames="id"/>
+            </column>
+            <column name="reservation_till" type="timestamp without time zone"/>
+            <column name="platform" type="varchar"/>
+        </createTable>
+    </changeSet>
+    
+    <changeSet id="add-routes-route_seat_lt_id-column" author="Edgars">
+        <addColumn tableName="routes">
+            <column name="route_seat_lt_id" type="bigint">
+                <constraints nullable="true" foreignKeyName="fk_routes_route_seats_lt" referencedTableName="route_seats_lt" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-route_plans-total_route_seat_lt-column" author="Edgars">
+        <addColumn tableName="route_plans">
+            <column name="total_route_seat_lt" type="int4" defaultValueNumeric="0"/>
+        </addColumn>
+    </changeSet>
+
+</databaseChangeLog>

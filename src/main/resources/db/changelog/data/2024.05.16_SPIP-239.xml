@@ -1,0 +1,40 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="create-atd-authorizations-table" author="Edgars">
+        <createTable tableName="atd_authorizations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="atd_authorizations_pkey"/>
+            </column>
+            <column name="user_name" type="varchar"/>
+            <column name="account_user" type="varchar"/>
+            <column name="password" type="varchar"/>
+            <column name="member" type="varchar"/>
+            <column name="member_code" type="varchar"/>
+            <column name="next_password" type="varchar"/>
+            <column name="env" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create_atd_authorizations_log_table" author="Edgars">
+        <createTable tableName="atd_authorizations_log">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="atd_authorizations_log_pkey"/>
+            </column>
+            <column name="date_time" type="timestamp without time zone"/>
+            <column name="status" type="varchar"/>
+            <column name="message" type="varchar"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="insert-atd-authorizations-prod-and-test-users" author="Edgars">
+        <sql>
+            insert into atd_authorizations (id, user_name, account_user, password, member, member_code, next_password, env) values
+            (nextval('atd_authorizations_id_seq'), 'PV-system', 'PV-system', 'Alk24GHHT8aU&amp;', 'Akciju Sabiedrība "Pasažieru vilciens"', '40003567907', 'Alk24GHHT8aU&amp;_', 'prod'),
+            (nextval('atd_authorizations_id_seq'), 'PV_viss_Raivis', 'Raivis Kalnins', 'sys246ATD', 'AS "Pasažieru vilciens"', '40003567907', 'sys246ATD_', 'test');
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

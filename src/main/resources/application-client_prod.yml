@@ -1,0 +1,41 @@
+spring:
+  datasource:
+#    url: jdbc:postgresql://pv-int-db:5432/pv
+    url: jdbc:postgresql://31.24.192.12:5432/pv
+    username: postgres
+    password: Y5CV3lCa102X
+  liquibase.enabled: true
+  data:
+    redis:
+      host: pv-int-redis
+      port: 6379
+
+logging:
+  file:
+    name: /opt/log/app.log
+  level:
+    org.hibernate.SQL: WARN
+    bi.lv: DEBUG
+  logback:
+    rollingpolicy:
+      max-file-size: 100MB
+
+pv:
+  atd:
+    env: prod
+    host: https://vbn.atd.lv/
+  web:
+    host: http://31.24.192.251/cache-api/clear-cache
+    token: ft47u5tdy5e4374w1t0i
+  rs:
+    host: http://dbs.rigassatiksme.lv
+    ticketType: 31acb988-f976-4110-87be-b8c23be032de
+    amount: 100
+    user:
+      id: afef7f99-ed6b-4a76-9984-66f45de2fe8f
+      privateKey: MC4CAQAwBQYDK2VwBCIEIOvaZW2qQuI9oVSoB5O0LwjOkl7PoaFwVAaEPQJAS8VJ
+      publicKey: MCowBQYDK2VwAyEAFxfUOGGWwmZtTfiIgj0ZrP2J/lFIpRIeWJZa8Vei1mw=
+    merchant:
+      id: 5ede40c6-7890-4622-a530-66109eeb2008
+      privateKey: MC4CAQAwBQYDK2VwBCIEIBYZ4EdXVejoouWLnUdIyvO3jNLJHPjl6yQQvmgUhryH
+      publicKey: MCowBQYDK2VwAyEAAYQRK9zpbiE8OgHNQval4XdFlJdOSzNtwUUa2VC559E=

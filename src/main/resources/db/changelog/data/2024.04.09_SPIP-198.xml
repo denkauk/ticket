@@ -1,0 +1,32 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="add-station-zone2-column" author="Edgars">
+        <addColumn tableName="stations">
+            <column name="zone2" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="update-station-zone2-column" author="Edgars">
+        <sql>
+            update stations s
+            set zone2 = 'B'
+            where s.id in (213,216,241,362,451);
+
+            update stations s
+            set zone2 = 'C'
+            where s.id in (232,306,354,393,433);
+
+            update stations s
+            set zone2 = 'D'
+            where s.id in (367,395);
+
+            update stations s
+            set zone2 = 'E'
+            where s.id in (412);
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

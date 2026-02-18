@@ -1,0 +1,134 @@
+stages:
+  - test
+  - build
+  - deploy
+
+test:
+  stage: test
+  only:
+    - master
+    - test
+    - prod
+  when: manual
+  image: gradle:jdk18
+  services:
+    - postgres:13
+  cache:
+    paths:
+      - /builds/pv/PV/build/gradle/
+  variables:
+    GIT_SUBMODULE_STRATEGY: recursive
+    POSTGRES_PASSWORD: "dev"
+    MODE_CI: "true"
+  artifacts:
+    paths:
+      - /builds/pv/PV/build/reports/
+    expire_in: 1 week
+  script:
+    - gradle test -i -g /builds/pv/PV/build/gradle/
+
+build:
+  stage: build
+  only:
+    - master
+    - test
+    - prod
+  image: gradle:jdk18
+  cache:
+    paths:
+      - /builds/pv/PV/build/gradle/
+  script:
+    - rm -r /var/cache/apt/archives/partial
+    - curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
+    - apt update
+    - apt -y install nodejs
+    - npm --allow-root install
+    - gradle bootJar -g /builds/pv/PV/build/gradle/
+  artifacts:
+    paths:
+      - /builds/pv/PV/build/libs/pv-int.jar
+    expire_in: 1 week
+
+#deploy_dev:
+#  image: tmaier/docker-compose:latest
+#  only:
+#    - master
+#  stage: deploy
+#  services:
+#    - docker:dind
+#  variables:
+#    DOCKER_HOST: "tcp://172.16.17.182:2375"
+#    PROJECT_PORT: "8421"
+#    GIT_STRATEGY: none
+#    GIT_CHECKOUT: "false"
+#  script:
+#    - apk update
+#    - apk add bash jq
+#    - cp build/libs/pv-int.jar docker
+#    - docker compose -f docker/docker-compose_v2.yml --project-name pv-int build
+#    - docker compose -f docker/docker-compose_v2.yml --project-name pv-int up -d
+#
+#push_test:
+#  image: tmaier/docker-compose:latest
+#  only:
+#    - test
+#  stage: deploy
+#  services:
+#    - docker:dind
+#  variables:
+#    DOCKER_HOST: "tcp://docker:2375"
+#    DOCKER_TLS_CERTDIR: ""
+#  script:
+#    - apk update
+#    - apk add bash jq
+#    - cp build/libs/pv-int.jar docker
+#    - echo "$CI_REGISTRY_PASSWORD" | docker login docker.efumo.lv -u "$CI_REGISTRY_USER" --password-stdin
+#    - docker build --no-cache -f "docker/client-test/Dockerfile-client_test" -t docker.efumo.lv/pv-int .
+#    - docker push docker.efumo.lv/pv-int
+
+deploy_test:
+  image: tmaier/docker-compose:latest
+  stage: deploy
+  only:
+    - master
+  services:
+    - docker:26.1.4-dind
+  variables:
+    GIT_STRATEGY: none
+    GIT_CHECKOUT: "false"
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - apk update
+    - apk add bash jq
+    - cp build/libs/pv-int.jar docker
+    - |
+      echo "Deploying to dev environment..."
+      DOCKER_HOST="tcp://172.16.17.182:2375" PROJECT_PORT="8421" docker compose -f docker/docker-compose_v2.yml --project-name pv-int build
+      DOCKER_HOST="tcp://172.16.17.182:2375" PROJECT_PORT="8421" docker compose -f docker/docker-compose_v2.yml --project-name pv-int up -d
+    - |
+      echo "Waiting for docker:dind service..."
+      until docker info; do sleep 2; done
+    - |
+      echo "Pushing to test environment..."
+      echo "$CI_REGISTRY_PASSWORD" | docker login docker.efumo.lv -u "$CI_REGISTRY_USER" --password-stdin
+      docker build --no-cache -f "docker/client-test/Dockerfile-client_test" -t docker.efumo.lv/pv-int .
+      docker push docker.efumo.lv/pv-int
+
+push_prod:
+  image: tmaier/docker-compose:latest
+  only:
+    - prod
+  stage: deploy
+  services:
+    - docker:26.1.4-dind
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - apk update
+    - apk add bash jq
+    - cp build/libs/pv-int.jar docker
+    - echo "$CI_REGISTRY_PASSWORD" | docker login docker.efumo.lv -u "$CI_REGISTRY_USER" --password-stdin
+    - docker build --no-cache -f "docker/client-prod/Dockerfile-prod" -t docker.efumo.lv/pv-int/prod .
+    - docker push docker.efumo.lv/pv-int/prod

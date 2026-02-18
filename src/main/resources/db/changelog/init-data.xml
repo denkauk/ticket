@@ -1,0 +1,3559 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet dbms="postgresql" author="alexander"  id="init-user-data">
+        <sql dbms="postgresql" endDelimiter="\nGO" splitStatements="true" stripComments="true">
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('test@bi.lv','Simon','Lietotajs', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('alex@bi.lv','Alexander','Strādnieks', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('janis@bi.lv','Alexander','Visredzošs', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('denis@bi.lv','Denis','Berghamp', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('vandamme@bi.lv','Van','Damme', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('ojars.pauls@bi.lv','Ojārs','Pauls', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('elon.task@bi.lv','Elon','Task', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('elina.garancha@bi.lv','Elīna','Garanča', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('peteris.vasks@bi.lv','Peteris','Vasks', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('mariss.jansons@bi.lv','Maris','Jansons', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('alvis.hermanis@bi.lv','Alvis','Hermanis', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('gidons.kremers@bi.lv','Gidons','Krēmers', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+            INSERT INTO users (email, first_name, last_name, password) VALUES ('inese.galante@bi.lv','Inese','Galante', '$2a$10$cuE4dQ1EKmPFCn1mT.58pOcqxTG7vy/CfyvmLdwtfFY43dhjMcW8y');
+        </sql>
+    </changeSet>
+
+    <changeSet dbms="postgresql" author="alexander"  id="init-stations-data">
+        <insert tableName="stations">
+            <column name="name_lv" value="Dubulti"/>
+            <column name="name_eng" value="Dubulti"/>
+            <column name="type" value="Station"/>
+        </insert>
+
+        <insert tableName="station_work_schedule">
+            <column name="day_of_week" value="Monday"/>
+            <column name="working_hours" value="7:00 - 23:00"/>
+            <column name="station_id" valueComputed="(SELECT id FROM stations where name_lv='Dubulti')"/>
+        </insert>
+        <insert tableName="station_work_schedule">
+            <column name="day_of_week" value="Tuesday"/>
+            <column name="working_hours" value="7:00 - 22:00"/>
+            <column name="station_id" valueComputed="(SELECT id FROM stations where name_lv='Dubulti')"/>
+        </insert>
+        <insert tableName="station_work_schedule">
+            <column name="day_of_week" value="Wednesday"/>
+            <column name="working_hours" value="7:00 - 22:00"/>
+            <column name="station_id" valueComputed="(SELECT id FROM stations where name_lv='Dubulti')"/>
+        </insert>
+        <insert tableName="station_work_schedule">
+            <column name="day_of_week" value="Thursday"/>
+            <column name="working_hours" value="7:00 - 22:00"/>
+            <column name="station_id" valueComputed="(SELECT id FROM stations where name_lv='Dubulti')"/>
+        </insert>
+        <insert tableName="station_work_schedule">
+            <column name="day_of_week" value="Friday"/>
+            <column name="working_hours" value="7:00 - 22:00"/>
+            <column name="station_id" valueComputed="(SELECT id FROM stations where name_lv='Dubulti')"/>
+        </insert>
+        <insert tableName="station_work_schedule">
+            <column name="day_of_week" value="Saturday"/>
+            <column name="working_hours" value="10:00 - 20:00"/>
+            <column name="station_id" valueComputed="(SELECT id FROM stations where name_lv='Dubulti')"/>
+        </insert>
+        <insert tableName="station_work_schedule">
+            <column name="day_of_week" value="Sunday"/>
+            <column name="working_hours" value="10:00 - 20:00"/>
+            <column name="station_id" valueComputed="(SELECT id FROM stations where name_lv='Dubulti')"/>
+        </insert>
+        <insert tableName="station_work_schedule">
+            <column name="day_of_week" value="DayOfCelebration"/>
+            <column name="working_hours" value="12:00 - 19:00"/>
+            <column name="station_id" valueComputed="(SELECT id FROM stations where name_lv='Dubulti')"/>
+        </insert>
+
+    </changeSet>
+
+    <changeSet id="init-trains-data" author="alexander">
+        <insert tableName="trains">
+            <column name="number" value="JL34-D1"/>
+            <column name="type" value="Diesel"/>
+            <column name="is_hoist" valueBoolean="true"/>
+            <column name="is_transportation_of_bicycles" valueBoolean="true"/>
+            <column name="is_for_disabled_people" valueBoolean="true"/>
+            <column name="is_wc" valueBoolean="true"/>
+            <column name="is_comfort" valueBoolean="true"/>
+            <column name="wagons_count" valueNumeric="12"/>
+            <column name="seat_places_count" valueNumeric="240"/>
+            <column name="standing_places_count" valueNumeric="60"/>
+        </insert>
+    </changeSet>
+
+    <changeSet dbms="postgresql" author="alexander"  id="init-tickets-data">
+        <sql dbms="postgresql" endDelimiter="\nGO" splitStatements="true" stripComments="true">
+            INSERT INTO ticket_types (id, name_lv, name_eng, type, is_back, back_discount, number_of_days, number_of_trips,
+                                      discount, family_discount_type, discount_for_above_standard_price, discount_for_below_standard_price)
+            VALUES (5  ,'E-biļete turp (3+ / Goda - pieaugušajam 50%)','E-biļete turp (3+ / Goda - pieaugušajam 50%)','Standard'    ,false  ,0            ,NULL        ,NULL         ,NULL  ,'Family50'            ,10                               ,5),
+               (6  ,'E-biļete turp (3+ / Goda - bērnam 90%)'      ,'E-biļete turp (3+ / Goda - bērnam 90%)'      ,'Standard'    ,false  ,0            ,NULL        ,NULL         ,NULL  ,'Family90'            ,10                               ,5),
+               (1  ,'Pasažiera e-biļete turp'                     ,'Passenger e-ticketType (one way)'            ,'Standard'    ,false  ,25           ,NULL        ,NULL         ,NULL  ,'None'                ,10                               ,5),
+               (10 ,'Pasažiera e-biļete turp un atpakaļ'          ,'Pasažiera e-biļete turp un atpakaļ'          ,'Standard'    ,true   ,5            ,NULL        ,NULL         ,NULL  ,'None'                ,10                               ,5),
+               (17 ,'Bagāžas e-biļete turp'                       ,'Bagāžas e-biļete turp'                       ,'Baggage'     ,false  ,NULL       ,NULL        ,NULL         ,70      ,'None'                ,10                               ,5),
+               (4  ,'Bagāžas e-biļete turp un atpakaļ'            ,'Baggage ticketType Round trip'               ,'Baggage'     ,true   ,5            ,NULL        ,NULL         ,70      ,'None'                ,10                               ,5),
+               (18 ,'3 dienu biļete'                              ,'3 dienu biļete'                              ,'Day'         ,true   ,NULL       ,3             ,4.5            ,0       ,'None'                ,NULL                           ,NULL),
+               (11 ,'3 dienu biļete vienā virzienā'               ,'3 dienu biļete vienā virzienā'               ,'Day'         ,false  ,NULL       ,3             ,2.4            ,0       ,'None'                ,NULL                           ,NULL),
+               (19 ,'4 dienu biļete'                              ,'4 dienu biļete'                              ,'Day'         ,true   ,NULL       ,4             ,6              ,0       ,'None'                ,NULL                           ,NULL),
+               (12 ,'4 dienu biļete vienā virzienā'               ,'4 dienu biļete vienā virzienā'               ,'Day'         ,false  ,NULL       ,4             ,3.2            ,0       ,'None'                ,NULL                           ,NULL),
+               (20 ,'5 dienu biļete'                              ,'5 dienu biļete'                              ,'Day'         ,true   ,NULL       ,5             ,7.5            ,0       ,'None'                ,NULL                           ,NULL),
+               (21 ,'5 dienu biļete vienā virzienā'               ,'5 dienu biļete vienā virzienā'               ,'Day'         ,false  ,NULL       ,5             ,4              ,0       ,'None'                ,NULL                           ,NULL),
+               (14 ,'Mēneša darba dienām'                         ,'Mēneša darba dienām'                         ,'Subscription',true   ,NULL       ,NULL        ,28.6           ,0       ,'None'                ,NULL                           ,NULL),
+               (15 ,'Mēneša darba dienām vienā virzienā'          ,'Mēneša darba dienām vienā virzienā'          ,'Subscription',false  ,NULL       ,NULL        ,15.4           ,0       ,'None'                ,NULL                           ,NULL),
+               (16 ,'Visām mēneša dienām'                         ,'Visām mēneša dienām'                         ,'Subscription',true   ,NULL       ,NULL        ,32.4           ,0       ,'None'                ,NULL                           ,NULL),
+               (3  ,'1 dienas biļete'                             ,'1 dienas biļete'                             ,'Day'         ,false  ,NULL       ,1             ,3              ,20      ,'None'                ,NULL                           ,NULL);
+
+            SELECT setval('ticket_types_id_seq', 25);
+        </sql>
+    </changeSet>
+
+    <changeSet dbms="postgresql" author="alexander"  id="init-lines-data">
+        <insert tableName="lines">
+            <column name="name" value="Rīga - Tukums"/>
+            <column name="color_hex_code" value="123"/>
+        </insert>
+    </changeSet>
+
+    <changeSet dbms="postgresql" author="alexander"  id="init-line-stations-data">
+        <insert tableName="line_stations">
+            <column name="line_id" valueComputed="(SELECT id FROM lines where name='Rīga - Tukums')"/>
+            <column name="station_id" valueComputed="(SELECT id FROM stations where name_lv='Dubulti')"/>
+            <column name="seq" value="0"/>
+        </insert>
+    </changeSet>
+
+    <changeSet dbms="postgresql" author="alexander"  id="init-discounts-data">
+        <insert tableName="discounts">
+            <column name="name" value="Sezona"/>
+            <column name="discount" valueNumeric="-10.00"/>
+        </insert>
+        <insert tableName="discounts">
+            <column name="name" value="Dīzeļvilciens"/>
+            <column name="discount" valueNumeric="10.00"/>
+        </insert>
+    </changeSet>
+
+    <changeSet dbms="postgresql" id="init-public-holidays-data" author="alexander">
+        <insert tableName="public_holidays">
+            <column name="name" value="Ziemassvētku vakars"/>
+            <column name="date" valueDate="2022-12-24"/>
+            <column name="is_shifted_working_day" valueBoolean="false"/>
+        </insert>
+        <insert tableName="public_holidays">
+            <column name="name" value="Pirmie Ziemassvētki"/>
+            <column name="date" valueDate="2022-12-25"/>
+            <column name="is_shifted_working_day" valueBoolean="false"/>
+        </insert>
+        <insert tableName="public_holidays">
+            <column name="name" value="Latvijas Republikas proklamēšanas diena"/>
+            <column name="date" valueDate="2022-11-18"/>
+            <column name="is_shifted_working_day" valueBoolean="false"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="init-trip-plan-data" author="alexander">
+        <insert tableName="route_plans">
+            <column name="number" value="RG561"/>
+            <column name="date_from" valueDate="2023-01-14"/>
+            <column name="date_to" valueDate="2023-01-24"/>
+            <column name="station_from_id" valueComputed="(select id from stations where name_lv='Dubulti')"/>
+            <column name="station_to_id" valueComputed="(select id from stations where name_lv='Dubulti')"/>
+            <column name="trip_class" value="B"/>
+            <column name="platform_number" value="5"/>
+            <column name="line_id" valueComputed="(select id from lines where name='Rīga - Tukums')"/>
+            <column name="train_id" valueComputed="(select id from trains where number='JL34-D1')"/>
+            <column name="is_access_city_center" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="init-trip-plan-stations-data" author="alexander">
+        <insert tableName="route_plan_stations">
+            <column name="route_plan_id" valueComputed="(select id from route_plans where number='RG561')"/>
+            <column name="station_id" valueComputed="(select id from stations where name_lv='Dubulti')"/>
+            <column name="time_from" value="12:00:00"/>
+            <column name="time_to" value="12:15:00"/>
+            <column name="seq" valueNumeric="0"/>
+        </insert>
+        <insert tableName="route_plan_stations">
+            <column name="route_plan_id" valueComputed="(select id from route_plans where number='RG561')"/>
+            <column name="station_id" valueComputed="(select id from stations where name_lv='Dubulti')"/>
+            <column name="time_from" value="13:00:00"/>
+            <column name="time_to" value="13:20:00"/>
+            <column name="seq" valueNumeric="1"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="init-trip-plan-discounts-data" author="alexander">
+        <insert tableName="route_plan_discounts">
+            <column name="discount_id" valueComputed="(SELECT id FROM discounts where name='Sezona')"/>
+            <column name="route_plan_id" valueComputed="(select id from route_plans where number='RG561')"/>
+            <column name="percents" valueNumeric="-10"/>
+            <column name="from_date" valueDate="2023-01-04"/>
+            <column name="to_date" valueDate="2023-01-24"/>
+        </insert>
+        <insert tableName="route_plan_discounts">
+            <column name="discount_id" valueComputed="(SELECT id FROM discounts where name='Dīzeļvilciens')"/>
+            <column name="route_plan_id" valueComputed="(select id from route_plans where number='RG561')"/>
+            <column name="percents" valueNumeric="16"/>
+            <column name="from_date" valueDate="2023-01-03"/>
+            <column name="to_date" valueDate="2023-01-23"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="init_rest_user_authorization" author="alexander">
+        <insert tableName="rest_user_authorizations">
+            <column name="account_id" value="PV"/>
+            <column name="token" value="Z6MDKaNtCu3JSba9ZmmW"/>
+        </insert>
+        <insert tableName="rest_user_authorizations">
+            <column name="account_id" value="admin"/>
+            <column name="token" value="admin"/>
+        </insert>
+    </changeSet>
+    
+    <changeSet id="rename_trip_plan_to_route_plan" author="alexander">
+<!--        <renameTable oldTableName="trip_plans" newTableName="route_plans"/>-->
+<!--        <renameTable oldTableName="trip_plan_discounts" newTableName="route_plan_discounts"/>-->
+<!--        <renameTable oldTableName="trip_plan_stations" newTableName="route_plan_stations"/>-->
+        
+        <renameColumn tableName="route_plans" oldColumnName="trip_class" newColumnName="route_class"/>
+<!--        <renameColumn tableName="route_plan_stations" oldColumnName="trip_plan_id" newColumnName="route_plan_id"/>-->
+<!--        <renameColumn tableName="route_plan_discounts" oldColumnName="trip_plan_id" newColumnName="route_plan_id"/>-->
+    </changeSet>
+
+    <changeSet id="rename_trip_to_route" author="alexander">
+<!--        <renameTable oldTableName="trips" newTableName="routes"/>-->
+<!--        <renameTable oldTableName="trip_stations" newTableName="route_stations"/>-->
+
+        <renameColumn tableName="routes" oldColumnName="trip_date" newColumnName="route_date"/>
+        <renameColumn tableName="routes" oldColumnName="trip_time" newColumnName="route_time"/>
+        <renameColumn tableName="routes" oldColumnName="trip_status" newColumnName="route_status"/>
+        <renameColumn tableName="routes" oldColumnName="trip_class" newColumnName="route_class"/>
+<!--        <renameColumn tableName="route_stations" oldColumnName="trip_id" newColumnName="route_id"/>-->
+    </changeSet>
+    
+    <changeSet id="refill_stations_lines" author="alexander">
+        <delete tableName="tickets"/>
+        <delete tableName="trips"/>
+        <delete tableName="orders"/>
+        <delete tableName="route_generation_log"/>
+        <delete tableName="route_stations"/>
+        <delete tableName="routes"/>
+        <delete tableName="route_plan_discounts"/>
+        <delete tableName="route_plan_stations"/>
+        <delete tableName="route_plans"/>
+        <delete tableName="line_stations"/>
+        <delete tableName="lines"/>
+        <delete tableName="prices"/>
+        <delete tableName="station_work_schedule"/>
+        <delete tableName="stations"/>
+        
+        <insert tableName="stations">
+            <column name="name_lv" value="Rīga Pasažieru"/>
+            <column name="name_eng" value="Rīga Pasažieru"/>
+            <column name="zone" value="A"/>
+            <column name="latitude" value="1.1"/>
+            <column name="longitude" value="1.1"/>
+            <column name="address" value="Rīga Pasažieru"/>
+            <column name="post" value="RIG-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Zemitāni"/>
+            <column name="name_eng" value="Zemitāni"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="1.2"/>
+            <column name="longitude" value="1.2"/>
+            <column name="address" value="Zemitāni"/>
+            <column name="post" value="ZEM-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Brasa"/>
+            <column name="name_eng" value="Brasa"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="1.3"/>
+            <column name="longitude" value="1.3"/>
+            <column name="address" value="Brasa"/>
+            <column name="post" value="BRA-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Sarkandaugava"/>
+            <column name="name_eng" value="Sarkandaugava"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="1.4"/>
+            <column name="longitude" value="1.4"/>
+            <column name="address" value="Sarkandaugava"/>
+            <column name="post" value="SAR-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Mangaļi"/>
+            <column name="name_eng" value="Mangaļi"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="1.5"/>
+            <column name="longitude" value="1.5"/>
+            <column name="address" value="Mangaļi"/>
+            <column name="post" value="MAN-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Ziemeļblāzma"/>
+            <column name="name_eng" value="Ziemeļblāzma"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="1.6"/>
+            <column name="longitude" value="1.6"/>
+            <column name="address" value="Ziemeļblāzma"/>
+            <column name="post" value="ZIE-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Vecdaugava"/>
+            <column name="name_eng" value="Vecdaugava"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="1.7"/>
+            <column name="longitude" value="1.7"/>
+            <column name="address" value="Vecdaugava"/>
+            <column name="post" value="VAC-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Vecāķi"/>
+            <column name="name_eng" value="Vecāķi"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="1.8"/>
+            <column name="longitude" value="1.8"/>
+            <column name="address" value="Vecāķi"/>
+            <column name="post" value="VEC-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Kalngale"/>
+            <column name="name_eng" value="Kalngale"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="1.9"/>
+            <column name="longitude" value="1.9"/>
+            <column name="address" value="Kalngale"/>
+            <column name="post" value="KAL-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Garciems"/>
+            <column name="name_eng" value="Garciems"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="1.10"/>
+            <column name="longitude" value="1.10"/>
+            <column name="address" value="Garciems"/>
+            <column name="post" value="GAR-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Garupe"/>
+            <column name="name_eng" value="Garupe"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="1.11"/>
+            <column name="longitude" value="1.11"/>
+            <column name="address" value="Garupe"/>
+            <column name="post" value="GARU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Carnikava"/>
+            <column name="name_eng" value="Carnikava"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="1.12"/>
+            <column name="longitude" value="1.12"/>
+            <column name="address" value="Carnikava"/>
+            <column name="post" value="CARN-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Gauja"/>
+            <column name="name_eng" value="Gauja"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="1.13"/>
+            <column name="longitude" value="1.13"/>
+            <column name="address" value="Gauja"/>
+            <column name="post" value="GAU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Lilaste"/>
+            <column name="name_eng" value="Lilaste"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="1.14"/>
+            <column name="longitude" value="1.14"/>
+            <column name="address" value="Lilaste"/>
+            <column name="post" value="LIL-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Inčupe"/>
+            <column name="name_eng" value="Inčupe"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="1.15"/>
+            <column name="longitude" value="1.15"/>
+            <column name="address" value="Inčupe"/>
+            <column name="post" value="INC-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Pabaži"/>
+            <column name="name_eng" value="Pabaži"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="1.16"/>
+            <column name="longitude" value="1.16"/>
+            <column name="address" value="Pabaži"/>
+            <column name="post" value="PAB-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Saulkrasti"/>
+            <column name="name_eng" value="Saulkrasti"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="1.17"/>
+            <column name="longitude" value="1.17"/>
+            <column name="address" value="Saulkrasti"/>
+            <column name="post" value="SAU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Ķīšupe"/>
+            <column name="name_eng" value="Ķīšupe"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="1.18"/>
+            <column name="longitude" value="1.18"/>
+            <column name="address" value="Ķīšupe"/>
+            <column name="post" value="KIS-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Zvejniekciems"/>
+            <column name="name_eng" value="Zvejniekciems"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="1.19"/>
+            <column name="longitude" value="1.19"/>
+            <column name="address" value="Zvejniekciems"/>
+            <column name="post" value="ZVE-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Skulte"/>
+            <column name="name_eng" value="Skulte"/>
+            <column name="zone" value="C"/>
+            <column name="latitude" value="1.20"/>
+            <column name="longitude" value="1.20"/>
+            <column name="address" value="Skulte"/>
+            <column name="post" value="SKU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="lines">
+            <column name="name" value="Rīga Pasažieru - Skulte"/>
+            <column name="color_hex_code" value="#ffc107"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rīga Pasažieru')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="0"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Zemitāni')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="1"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Brasa')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="2"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Sarkandaugava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="3"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Mangaļi')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="4"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ziemeļblāzma')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="5"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Vecdaugava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="6"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Vecāķi')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="7"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Kalngale')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="8"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Garciems')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="9"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Garupe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="10"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Carnikava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="11"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Gauja')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="12"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Lilaste')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="13"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Inčupe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="14"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Pabaži')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="15"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Saulkrasti')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="16"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ķīšupe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="17"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Zvejniekciems')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="18"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Skulte')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Skulte')"/>
+            <column name="seq" valueNumeric="19"/>
+        </insert>
+
+        <insert tableName="stations">
+            <column name="name_lv" value="Čiekurkalns"/>
+            <column name="name_eng" value="Čiekurkalns"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="2.1"/>
+            <column name="longitude" value="2.1"/>
+            <column name="address" value="Čiekurkalns"/>
+            <column name="post" value="CIE-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Jugla"/>
+            <column name="name_eng" value="Jugla"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="2.2"/>
+            <column name="longitude" value="2.2"/>
+            <column name="address" value="Jugla"/>
+            <column name="post" value="JUG-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Garkalne"/>
+            <column name="name_eng" value="Garkalne"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="2.3"/>
+            <column name="longitude" value="2.3"/>
+            <column name="address" value="Garkalne"/>
+            <column name="post" value="GARK-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Krievupe"/>
+            <column name="name_eng" value="Krievupe"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="2.4"/>
+            <column name="longitude" value="2.4"/>
+            <column name="address" value="Krievupe"/>
+            <column name="post" value="KRI-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Vangaži"/>
+            <column name="name_eng" value="Vangaži"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="2.5"/>
+            <column name="longitude" value="2.5"/>
+            <column name="address" value="Vangaži"/>
+            <column name="post" value="VANG-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Inčukalns"/>
+            <column name="name_eng" value="Inčukalns"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="2.6"/>
+            <column name="longitude" value="2.6"/>
+            <column name="address" value="Inčukalns"/>
+            <column name="post" value="INCU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Egļupe"/>
+            <column name="name_eng" value="Egļupe"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="2.7"/>
+            <column name="longitude" value="2.7"/>
+            <column name="address" value="Egļupe"/>
+            <column name="post" value="ENGL-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Sigulda"/>
+            <column name="name_eng" value="Sigulda"/>
+            <column name="zone" value="C"/>
+            <column name="latitude" value="2.8"/>
+            <column name="longitude" value="2.8"/>
+            <column name="address" value="Sigulda"/>
+            <column name="post" value="SUGU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Līgatne"/>
+            <column name="name_eng" value="Līgatne"/>
+            <column name="latitude" value="2.9"/>
+            <column name="longitude" value="2.9"/>
+            <column name="address" value="Līgatne"/>
+            <column name="post" value="LIGA-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Ieriķi"/>
+            <column name="name_eng" value="Ieriķi"/>
+            <column name="latitude" value="2.10"/>
+            <column name="longitude" value="2.10"/>
+            <column name="address" value="Ieriķi"/>
+            <column name="post" value="IER-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Melturi"/>
+            <column name="name_eng" value="Melturi"/>
+            <column name="latitude" value="2.11"/>
+            <column name="longitude" value="2.11"/>
+            <column name="address" value="Melturi"/>
+            <column name="post" value="MEL-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Āraiši"/>
+            <column name="name_eng" value="Āraiši"/>
+            <column name="latitude" value="2.12"/>
+            <column name="longitude" value="2.12"/>
+            <column name="address" value="Āraiši"/>
+            <column name="post" value="ARA-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Cēsis"/>
+            <column name="name_eng" value="Cēsis"/>
+            <column name="latitude" value="2.13"/>
+            <column name="longitude" value="2.13"/>
+            <column name="address" value="Cēsis"/>
+            <column name="post" value="CESI-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Jāņamuiža"/>
+            <column name="name_eng" value="Jāņamuiža"/>
+            <column name="latitude" value="2.14"/>
+            <column name="longitude" value="2.14"/>
+            <column name="address" value="Jāņamuiža"/>
+            <column name="post" value="JANA-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Lode"/>
+            <column name="name_eng" value="Lode"/>
+            <column name="latitude" value="2.15"/>
+            <column name="longitude" value="2.15"/>
+            <column name="address" value="Lode"/>
+            <column name="post" value="LOD-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Valmiera"/>
+            <column name="name_eng" value="Valmiera"/>
+            <column name="latitude" value="2.16"/>
+            <column name="longitude" value="2.16"/>
+            <column name="address" value="Valmiera"/>
+            <column name="post" value="VAL-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Strenči"/>
+            <column name="name_eng" value="Strenči"/>
+            <column name="latitude" value="2.17"/>
+            <column name="longitude" value="2.17"/>
+            <column name="address" value="Strenči"/>
+            <column name="post" value="STR-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Lugaži"/>
+            <column name="name_eng" value="Lugaži"/>
+            <column name="latitude" value="2.18"/>
+            <column name="longitude" value="2.18"/>
+            <column name="address" value="Lugaži"/>
+            <column name="post" value="LUG-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Valga"/>
+            <column name="name_eng" value="Valga"/>
+            <column name="latitude" value="2.19"/>
+            <column name="longitude" value="2.19"/>
+            <column name="address" value="Valga"/>
+            <column name="post" value="VALG-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="lines">
+            <column name="name" value="Rīga Pasažieru - Valga"/>
+            <column name="color_hex_code" value="#28a745"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rīga Pasažieru')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="0"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Zemitāni')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="1"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Čiekurkalns')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="2"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jugla')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="3"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Garkalne')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="4"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Krievupe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="5"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Vangaži')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="6"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Inčukalns')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="7"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Egļupe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="8"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Sigulda')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="9"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Līgatne')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="10"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ieriķi')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="11"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Melturi')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="12"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Āraiši')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="13"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Cēsis')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="14"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jāņamuiža')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="15"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Lode')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="16"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Valmiera')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="17"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Strenči')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="18"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Lugaži')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="19"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Valga')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Valga')"/>
+            <column name="seq" valueNumeric="20"/>
+        </insert>
+
+        <insert tableName="stations">
+            <column name="name_lv" value="Vagonu parks"/>
+            <column name="name_eng" value="Vagonu parks"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="3.1"/>
+            <column name="longitude" value="3.1"/>
+            <column name="address" value="Vagonu parks"/>
+            <column name="post" value="VGP-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Jāņavārti"/>
+            <column name="name_eng" value="Jāņavārti"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="3.2"/>
+            <column name="longitude" value="3.2"/>
+            <column name="address" value="Jāņavārti"/>
+            <column name="post" value="JAN-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Daugmale"/>
+            <column name="name_eng" value="Daugmale"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="3.3"/>
+            <column name="longitude" value="3.3"/>
+            <column name="address" value="Daugmale"/>
+            <column name="post" value="DAU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Šķirotava"/>
+            <column name="name_eng" value="Šķirotava"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="3.4"/>
+            <column name="longitude" value="3.4"/>
+            <column name="address" value="Šķirotava"/>
+            <column name="post" value="SKI-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Gaisma"/>
+            <column name="name_eng" value="Gaisma"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="3.5"/>
+            <column name="longitude" value="3.5"/>
+            <column name="address" value="Gaisma"/>
+            <column name="post" value="GAIS-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Rumbula"/>
+            <column name="name_eng" value="Rumbula"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="3.6"/>
+            <column name="longitude" value="3.6"/>
+            <column name="address" value="Rumbula"/>
+            <column name="post" value="RUMB-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Dārziņi"/>
+            <column name="name_eng" value="Dārziņi"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="3.7"/>
+            <column name="longitude" value="3.7"/>
+            <column name="address" value="Dārziņi"/>
+            <column name="post" value="DARZ-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Dole"/>
+            <column name="name_eng" value="Dole"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="3.7"/>
+            <column name="longitude" value="3.7"/>
+            <column name="address" value="Dole"/>
+            <column name="post" value="DOL-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Salaspils"/>
+            <column name="name_eng" value="Salaspils"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="3.8"/>
+            <column name="longitude" value="3.8"/>
+            <column name="address" value="Salaspils"/>
+            <column name="post" value="SALA-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Saulkalne"/>
+            <column name="name_eng" value="Saulkalne"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="3.9"/>
+            <column name="longitude" value="3.9"/>
+            <column name="address" value="Saulkalne"/>
+            <column name="post" value="SAUL-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Ikšķile"/>
+            <column name="name_eng" value="Ikšķile"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="3.10"/>
+            <column name="longitude" value="3.10"/>
+            <column name="address" value="Ikšķile"/>
+            <column name="post" value="IKS-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Jaunogre"/>
+            <column name="name_eng" value="Jaunogre"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="3.11"/>
+            <column name="longitude" value="3.11"/>
+            <column name="address" value="Jaunogre"/>
+            <column name="post" value="JAUN-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Ogre"/>
+            <column name="name_eng" value="Ogre"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="3.12"/>
+            <column name="longitude" value="3.12"/>
+            <column name="address" value="Ogre"/>
+            <column name="post" value="OGR-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Pārogre"/>
+            <column name="name_eng" value="Pārogre"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="3.13"/>
+            <column name="longitude" value="3.13"/>
+            <column name="address" value="Pārogre"/>
+            <column name="post" value="PARO-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Ciemupe"/>
+            <column name="name_eng" value="Ciemupe"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="3.14"/>
+            <column name="longitude" value="3.14"/>
+            <column name="address" value="Ciemupe"/>
+            <column name="post" value="CIEM-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Ķegums"/>
+            <column name="name_eng" value="Ķegums"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone1" value="cd"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="3.15"/>
+            <column name="longitude" value="3.15"/>
+            <column name="address" value="Ķegums"/>
+            <column name="post" value="KEG-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Lielvārde"/>
+            <column name="name_eng" value="Lielvārde"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone1" value="cd"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="3.16"/>
+            <column name="longitude" value="3.16"/>
+            <column name="address" value="Lielvārde"/>
+            <column name="post" value="LIEL-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Kaibala"/>
+            <column name="name_eng" value="Kaibala"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone1" value="cd"/>
+            <column name="latitude" value="3.17"/>
+            <column name="longitude" value="3.17"/>
+            <column name="address" value="Kaibala"/>
+            <column name="post" value="KAIB-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Jumprava"/>
+            <column name="name_eng" value="Jumprava"/>
+            <column name="zone" value="D"/>
+            <column name="intermediate_zone1" value="cd"/>
+            <column name="intermediate_zone1" value="de"/>
+            <column name="latitude" value="3.18"/>
+            <column name="longitude" value="3.18"/>
+            <column name="address" value="Jumprava"/>
+            <column name="post" value="JUMP-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Skrīveri"/>
+            <column name="name_eng" value="Skrīveri"/>
+            <column name="zone" value="D"/>
+            <column name="intermediate_zone1" value="cd"/>
+            <column name="intermediate_zone1" value="de"/>
+            <column name="latitude" value="3.19"/>
+            <column name="longitude" value="3.19"/>
+            <column name="address" value="Skrīveri"/>
+            <column name="post" value="SKR-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Muldakmens"/>
+            <column name="name_eng" value="Muldakmens"/>
+            <column name="zone" value="E"/>
+            <column name="intermediate_zone1" value="de"/>
+            <column name="latitude" value="3.20"/>
+            <column name="longitude" value="3.20"/>
+            <column name="address" value="Muldakmens"/>
+            <column name="post" value="MULD-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Aizkraukle"/>
+            <column name="name_eng" value="Aizkraukle"/>
+            <column name="zone" value="E"/>
+            <column name="intermediate_zone1" value="de"/>
+            <column name="latitude" value="3.21"/>
+            <column name="longitude" value="3.21"/>
+            <column name="address" value="Aizkraukle"/>
+            <column name="post" value="AIZ-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Koknese"/>
+            <column name="name_eng" value="Koknese"/>
+            <column name="latitude" value="3.22"/>
+            <column name="longitude" value="3.22"/>
+            <column name="address" value="Koknese"/>
+            <column name="post" value="KOKN-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Alotene"/>
+            <column name="name_eng" value="Alotene"/>
+            <column name="latitude" value="3.23"/>
+            <column name="longitude" value="3.23"/>
+            <column name="address" value="Alotene"/>
+            <column name="post" value="ALOT-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Pļaviņas"/>
+            <column name="name_eng" value="Pļaviņas"/>
+            <column name="latitude" value="3.24"/>
+            <column name="longitude" value="3.24"/>
+            <column name="address" value="Pļaviņas"/>
+            <column name="post" value="PLAV-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Jaunkalsnava"/>
+            <column name="name_eng" value="Jaunkalsnava"/>
+            <column name="latitude" value="3.25"/>
+            <column name="longitude" value="3.25"/>
+            <column name="address" value="Jaunkalsnava"/>
+            <column name="post" value="JUNK-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Kalsnava"/>
+            <column name="name_eng" value="Kalsnava"/>
+            <column name="latitude" value="3.26"/>
+            <column name="longitude" value="3.26"/>
+            <column name="address" value="Kalsnava"/>
+            <column name="post" value="KALS-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Mārciena"/>
+            <column name="name_eng" value="Mārciena"/>
+            <column name="latitude" value="3.27"/>
+            <column name="longitude" value="3.27"/>
+            <column name="address" value="Mārciena"/>
+            <column name="post" value="MARC-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Madona"/>
+            <column name="name_eng" value="Madona"/>
+            <column name="latitude" value="3.28"/>
+            <column name="longitude" value="3.28"/>
+            <column name="address" value="Madona"/>
+            <column name="post" value="MADO-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Cesvaine"/>
+            <column name="name_eng" value="Cesvaine"/>
+            <column name="latitude" value="3.29"/>
+            <column name="longitude" value="3.29"/>
+            <column name="address" value="Cesvaine"/>
+            <column name="post" value="CESV-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Gulbene"/>
+            <column name="name_eng" value="Gulbene"/>
+            <column name="latitude" value="3.30"/>
+            <column name="longitude" value="3.30"/>
+            <column name="address" value="Gulbene"/>
+            <column name="post" value="GULB-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Krustpils"/>
+            <column name="name_eng" value="Krustpils"/>
+            <column name="latitude" value="3.31"/>
+            <column name="longitude" value="3.31"/>
+            <column name="address" value="Krustpils"/>
+            <column name="post" value="KRUS-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Kūkas"/>
+            <column name="name_eng" value="Kūkas"/>
+            <column name="latitude" value="3.32"/>
+            <column name="longitude" value="3.32"/>
+            <column name="address" value="Kūkas"/>
+            <column name="post" value="KUK-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Mežāre"/>
+            <column name="name_eng" value="Mežāre"/>
+            <column name="latitude" value="3.33"/>
+            <column name="longitude" value="3.33"/>
+            <column name="address" value="Mežāre"/>
+            <column name="post" value="MEZ-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Atašiene"/>
+            <column name="name_eng" value="Atašiene"/>
+            <column name="latitude" value="3.34"/>
+            <column name="longitude" value="3.34"/>
+            <column name="address" value="Atašiene"/>
+            <column name="post" value="ATA-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Stirniene"/>
+            <column name="name_eng" value="Stirniene"/>
+            <column name="latitude" value="3.35"/>
+            <column name="longitude" value="3.35"/>
+            <column name="address" value="Stirniene"/>
+            <column name="post" value="STIR-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Varakļāni"/>
+            <column name="name_eng" value="Varakļāni"/>
+            <column name="latitude" value="3.36"/>
+            <column name="longitude" value="3.36"/>
+            <column name="address" value="Varakļāni"/>
+            <column name="post" value="VARA-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Viļāni"/>
+            <column name="name_eng" value="Viļāni"/>
+            <column name="latitude" value="3.37"/>
+            <column name="longitude" value="3.37"/>
+            <column name="address" value="Viļāni"/>
+            <column name="post" value="VILA-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Sakstagals"/>
+            <column name="name_eng" value="Sakstagals"/>
+            <column name="latitude" value="3.38"/>
+            <column name="longitude" value="3.38"/>
+            <column name="address" value="Sakstagals"/>
+            <column name="post" value="SAKS-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Rēzekne 2"/>
+            <column name="name_eng" value="Rēzekne 2"/>
+            <column name="latitude" value="3.39"/>
+            <column name="longitude" value="3.39"/>
+            <column name="address" value="Rēzekne 2"/>
+            <column name="post" value="REZE-2"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Taudejāņi"/>
+            <column name="name_eng" value="Taudejāņi"/>
+            <column name="latitude" value="3.40"/>
+            <column name="longitude" value="3.40"/>
+            <column name="address" value="Taudejāņi"/>
+            <column name="post" value="TAUD-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Cirma"/>
+            <column name="name_eng" value="Cirma"/>
+            <column name="latitude" value="3.41"/>
+            <column name="longitude" value="3.41"/>
+            <column name="address" value="Cirma"/>
+            <column name="post" value="CIRM-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Ludza"/>
+            <column name="name_eng" value="Ludza"/>
+            <column name="latitude" value="3.42"/>
+            <column name="longitude" value="3.42"/>
+            <column name="address" value="Ludza"/>
+            <column name="post" value="LUDZ-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Istalsna"/>
+            <column name="name_eng" value="Istalsna"/>
+            <column name="latitude" value="3.43"/>
+            <column name="longitude" value="3.43"/>
+            <column name="address" value="Istalsna"/>
+            <column name="post" value="ISTA-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Nerza"/>
+            <column name="name_eng" value="Nerza"/>
+            <column name="latitude" value="3.44"/>
+            <column name="longitude" value="3.44"/>
+            <column name="address" value="Nerza"/>
+            <column name="post" value="NERZ-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Briģi"/>
+            <column name="name_eng" value="Briģi"/>
+            <column name="latitude" value="3.45"/>
+            <column name="longitude" value="3.45"/>
+            <column name="address" value="Briģi"/>
+            <column name="post" value="BRIG-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Zilupe"/>
+            <column name="name_eng" value="Zilupe"/>
+            <column name="latitude" value="3.46"/>
+            <column name="longitude" value="3.46"/>
+            <column name="address" value="Zilupe"/>
+            <column name="post" value="ZILU-2"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Trepe"/>
+            <column name="name_eng" value="Trepe"/>
+            <column name="latitude" value="3.47"/>
+            <column name="longitude" value="3.47"/>
+            <column name="address" value="Trepe"/>
+            <column name="post" value="TREP-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Līvāni"/>
+            <column name="name_eng" value="Līvāni"/>
+            <column name="latitude" value="3.48"/>
+            <column name="longitude" value="3.48"/>
+            <column name="address" value="Līvāni"/>
+            <column name="post" value="LIVA-2"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Jersika"/>
+            <column name="name_eng" value="Jersika"/>
+            <column name="latitude" value="3.49"/>
+            <column name="longitude" value="3.49"/>
+            <column name="address" value="Jersika"/>
+            <column name="post" value="JERS-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Nīcgale"/>
+            <column name="name_eng" value="Nīcgale"/>
+            <column name="latitude" value="3.50"/>
+            <column name="longitude" value="3.50"/>
+            <column name="address" value="Nīcgale"/>
+            <column name="post" value="NICG-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Vabole"/>
+            <column name="name_eng" value="Vabole"/>
+            <column name="latitude" value="3.51"/>
+            <column name="longitude" value="3.51"/>
+            <column name="address" value="Vabole"/>
+            <column name="post" value="VABO-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Līksna"/>
+            <column name="name_eng" value="Līksna"/>
+            <column name="latitude" value="3.52"/>
+            <column name="longitude" value="3.52"/>
+            <column name="address" value="Līksna"/>
+            <column name="post" value="LUKS-2"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Daugavpils"/>
+            <column name="name_eng" value="Daugavpils"/>
+            <column name="latitude" value="3.53"/>
+            <column name="longitude" value="3.53"/>
+            <column name="address" value="Daugavpils"/>
+            <column name="post" value="DAUG-2"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Krāslava"/>
+            <column name="name_eng" value="Krāslava"/>
+            <column name="latitude" value="3.54"/>
+            <column name="longitude" value="3.54"/>
+            <column name="address" value="Krāslava"/>
+            <column name="post" value="KRAS-2"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Indra"/>
+            <column name="name_eng" value="Indra"/>
+            <column name="latitude" value="3.53"/>
+            <column name="longitude" value="3.53"/>
+            <column name="address" value="Indra"/>
+            <column name="post" value="INDR-2"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="lines">
+            <column name="name" value="Rīga Pasažieru - Gulbene"/>
+            <column name="color_hex_code" value="#6610f2"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rīga Pasažieru')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="0"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Vagonu parks')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="1"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jāņavārti')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="2"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Daugmale')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="3"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Šķirotava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="4"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Gaisma')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="5"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rumbula')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="6"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Dārziņi')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="7"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Dole')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="8"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Salaspils')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="9"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Saulkalne')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="10"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ikšķile')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="11"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jaunogre')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="12"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ogre')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="13"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Pārogre')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="14"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ciemupe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="15"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ķegums')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="16"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Lielvārde')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="17"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Kaibala')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="18"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jumprava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="19"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Skrīveri')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="20"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Muldakmens')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="21"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Aizkraukle')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="22"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Koknese')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="23"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Alotene')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="24"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Pļaviņas')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="25"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jaunkalsnava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="26"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Kalsnava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="27"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Mārciena')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="28"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Madona')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="29"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Cesvaine')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="30"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Gulbene')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Gulbene')"/>
+            <column name="seq" valueNumeric="31"/>
+        </insert>
+        <insert tableName="lines">
+            <column name="name" value="Rīga Pasažieru - Zilupe"/>
+            <column name="color_hex_code" value="#6610f2"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rīga Pasažieru')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="0"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Vagonu parks')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="1"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jāņavārti')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="2"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Daugmale')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="3"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Šķirotava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="4"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Gaisma')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="5"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rumbula')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="6"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Dārziņi')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="7"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Dole')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="8"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Salaspils')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="9"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Saulkalne')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="10"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ikšķile')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="11"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jaunogre')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="12"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ogre')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="13"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Pārogre')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="14"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ciemupe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="15"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ķegums')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="16"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Lielvārde')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="17"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Kaibala')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="18"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jumprava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="19"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Skrīveri')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="20"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Muldakmens')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="21"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Aizkraukle')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="22"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Koknese')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="23"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Alotene')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="24"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Pļaviņas')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="25"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Krustpils')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="26"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Kūkas')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="27"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Mežāre')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="28"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Atašiene')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="29"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Stirniene')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="30"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Varakļāni')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="31"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Viļāni')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="32"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Sakstagals')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="33"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rēzekne 2')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="34"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Taudejāņi')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="35"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Cirma')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="36"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ludza')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="37"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Istalsna')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="38"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Nerza')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="39"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Briģi')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="40"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Zilupe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Zilupe')"/>
+            <column name="seq" valueNumeric="41"/>
+        </insert>
+        <insert tableName="lines">
+            <column name="name" value="Rīga Pasažieru - Indra"/>
+            <column name="color_hex_code" value="#6610f2"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rīga Pasažieru')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="0"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Vagonu parks')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="1"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jāņavārti')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="2"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Daugmale')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="3"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Šķirotava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="4"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Gaisma')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="5"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rumbula')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="6"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Dārziņi')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="7"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Dole')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="8"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Salaspils')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="9"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Saulkalne')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="10"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ikšķile')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="11"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jaunogre')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="12"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ogre')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="13"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Pārogre')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="14"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ciemupe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="15"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ķegums')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="16"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Lielvārde')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="17"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Kaibala')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="18"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jumprava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="19"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Skrīveri')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="20"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Muldakmens')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="21"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Aizkraukle')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="22"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Koknese')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="23"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Alotene')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="24"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Pļaviņas')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="25"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Krustpils')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="26"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Trepe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="27"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Līvāni')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="28"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jersika')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="29"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Nīcgale')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="30"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Vabole')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="31"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Līksna')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="32"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Daugavpils')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="33"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Krāslava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="34"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Indra')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Indra')"/>
+            <column name="seq" valueNumeric="35"/>
+        </insert>
+
+        <insert tableName="stations">
+            <column name="name_lv" value="Torņakalns"/>
+            <column name="name_eng" value="Torņakalns"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="4.1"/>
+            <column name="longitude" value="4.1"/>
+            <column name="address" value="Torņakalns"/>
+            <column name="post" value="TORN-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Atgāzene"/>
+            <column name="name_eng" value="Atgāzene"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="4.2"/>
+            <column name="longitude" value="4.2"/>
+            <column name="address" value="Atgāzene"/>
+            <column name="post" value="ATG-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="BA Turība"/>
+            <column name="name_eng" value="BA Turība"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="4.3"/>
+            <column name="longitude" value="4.3"/>
+            <column name="address" value="BA Turība"/>
+            <column name="post" value="TURI-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Tīraine"/>
+            <column name="name_eng" value="Tīraine"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="4.4"/>
+            <column name="longitude" value="4.4"/>
+            <column name="address" value="Tīraine"/>
+            <column name="post" value="TURA-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Baloži"/>
+            <column name="name_eng" value="Baloži"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="4.5"/>
+            <column name="longitude" value="4.5"/>
+            <column name="address" value="Baloži"/>
+            <column name="post" value="BALO-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Jaunolaine"/>
+            <column name="name_eng" value="Jaunolaine"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="4.6"/>
+            <column name="longitude" value="4.6"/>
+            <column name="address" value="Jaunolaine"/>
+            <column name="post" value="JANO-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Olaine"/>
+            <column name="name_eng" value="Olaine"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="4.7"/>
+            <column name="longitude" value="4.7"/>
+            <column name="address" value="Olaine"/>
+            <column name="post" value="OLAI-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Dalbe"/>
+            <column name="name_eng" value="Dalbe"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="4.8"/>
+            <column name="longitude" value="4.8"/>
+            <column name="address" value="Dalbe"/>
+            <column name="post" value="DALB-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Cena"/>
+            <column name="name_eng" value="Cena"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="4.9"/>
+            <column name="longitude" value="4.9"/>
+            <column name="address" value="Cena"/>
+            <column name="post" value="CEN-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Ozolnieki"/>
+            <column name="name_eng" value="Ozolnieki"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="4.10"/>
+            <column name="longitude" value="4.10"/>
+            <column name="address" value="Ozolnieki"/>
+            <column name="post" value="OZO-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Cukurfabrika"/>
+            <column name="name_eng" value="Cukurfabrika"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="4.11"/>
+            <column name="longitude" value="4.11"/>
+            <column name="address" value="Cukurfabrika"/>
+            <column name="post" value="CUKU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Jelgava"/>
+            <column name="name_eng" value="Jelgava"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="4.12"/>
+            <column name="longitude" value="4.12"/>
+            <column name="address" value="Jelgava"/>
+            <column name="post" value="JELG-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Dobele"/>
+            <column name="name_eng" value="Dobele"/>
+            <column name="latitude" value="4.13"/>
+            <column name="longitude" value="4.13"/>
+            <column name="address" value="Dobele"/>
+            <column name="post" value="DOBE-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Biksti"/>
+            <column name="name_eng" value="Biksti"/>
+            <column name="latitude" value="4.14"/>
+            <column name="longitude" value="4.14"/>
+            <column name="address" value="Biksti"/>
+            <column name="post" value="BIKS-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Brocēni"/>
+            <column name="name_eng" value="Brocēni"/>
+            <column name="latitude" value="4.15"/>
+            <column name="longitude" value="4.15"/>
+            <column name="address" value="Brocēni"/>
+            <column name="post" value="BROC-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Saldus"/>
+            <column name="name_eng" value="Saldus"/>
+            <column name="latitude" value="4.16"/>
+            <column name="longitude" value="4.16"/>
+            <column name="address" value="Saldus"/>
+            <column name="post" value="SALD-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Skrunda"/>
+            <column name="name_eng" value="Skrunda"/>
+            <column name="latitude" value="4.17"/>
+            <column name="longitude" value="4.17"/>
+            <column name="address" value="Skrunda"/>
+            <column name="post" value="SKRUN-1"/>
+            <column name="type" value="Stop"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Liepāja Pasažieru"/>
+            <column name="name_eng" value="Liepāja Pasažieru"/>
+            <column name="latitude" value="4.18"/>
+            <column name="longitude" value="4.18"/>
+            <column name="address" value="Liepāja Pasažieru"/>
+            <column name="post" value="LIEP-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="lines">
+            <column name="name" value="Rīga Pasažieru - Liepāja Pasažieru"/>
+            <column name="color_hex_code" value="#dc3545"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rīga Pasažieru')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="0"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Torņakalns')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="1"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Atgāzene')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="2"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'BA Turība')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="3"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Tīraine')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="4"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Baloži')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="5"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jaunolaine')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="6"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Olaine')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="7"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Dalbe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="8"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Cena')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="9"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ozolnieki')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="10"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Cukurfabrika')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="11"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jelgava')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="12"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Dobele')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="13"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Biksti')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="14"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Brocēni')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="15"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Saldus')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="16"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Skrunda')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="17"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Liepāja Pasažieru')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Liepāja Pasažieru')"/>
+            <column name="seq" valueNumeric="18"/>
+        </insert>
+
+        <insert tableName="stations">
+            <column name="name_lv" value="Zasulauks"/>
+            <column name="name_eng" value="Zasulauks"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="5.1"/>
+            <column name="longitude" value="5.1"/>
+            <column name="address" value="Zasulauks"/>
+            <column name="post" value="ZASU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Depo"/>
+            <column name="name_eng" value="Depo"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="5.2"/>
+            <column name="longitude" value="5.2"/>
+            <column name="address" value="Depo"/>
+            <column name="post" value="DEP-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Zolitūde"/>
+            <column name="name_eng" value="Zolitūde"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="5.3"/>
+            <column name="longitude" value="5.3"/>
+            <column name="address" value="Zolitūde"/>
+            <column name="post" value="ZOLI-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Imanta"/>
+            <column name="name_eng" value="Imanta"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="5.4"/>
+            <column name="longitude" value="5.4"/>
+            <column name="address" value="Imanta"/>
+            <column name="post" value="IMA-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Babīte"/>
+            <column name="name_eng" value="Babīte"/>
+            <column name="zone" value="A"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="5.5"/>
+            <column name="longitude" value="5.5"/>
+            <column name="address" value="Babīte"/>
+            <column name="post" value="BAB-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Priedaine"/>
+            <column name="name_eng" value="Priedaine"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="latitude" value="5.6"/>
+            <column name="longitude" value="5.6"/>
+            <column name="address" value="Priedaine"/>
+            <column name="post" value="PRIE-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Lielupe"/>
+            <column name="name_eng" value="Lielupe"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.7"/>
+            <column name="longitude" value="5.7"/>
+            <column name="address" value="Lielupe"/>
+            <column name="post" value="LIEL-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Bulduri"/>
+            <column name="name_eng" value="Bulduri"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.8"/>
+            <column name="longitude" value="5.8"/>
+            <column name="address" value="Bulduri"/>
+            <column name="post" value="BULD-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Dzintari"/>
+            <column name="name_eng" value="Dzintari"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.9"/>
+            <column name="longitude" value="5.9"/>
+            <column name="address" value="Dzintari"/>
+            <column name="post" value="DZIN-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Majori"/>
+            <column name="name_eng" value="Majori"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.10"/>
+            <column name="longitude" value="5.10"/>
+            <column name="address" value="Majori"/>
+            <column name="post" value="MAJ-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Dubulti"/>
+            <column name="name_eng" value="Dubulti"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.11"/>
+            <column name="longitude" value="5.11"/>
+            <column name="address" value="Dubulti"/>
+            <column name="post" value="DUBU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Jaundubulti"/>
+            <column name="name_eng" value="Jaundubulti"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.12"/>
+            <column name="longitude" value="5.12"/>
+            <column name="address" value="Jaundubulti"/>
+            <column name="post" value="JUND-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Pumpuri"/>
+            <column name="name_eng" value="Pumpuri"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.13"/>
+            <column name="longitude" value="5.13"/>
+            <column name="address" value="Pumpuri"/>
+            <column name="post" value="PUMP-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Melluži"/>
+            <column name="name_eng" value="Melluži"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone1" value="ab"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.14"/>
+            <column name="longitude" value="5.14"/>
+            <column name="address" value="Melluži"/>
+            <column name="post" value="MELL-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Asari"/>
+            <column name="name_eng" value="Asari"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.15"/>
+            <column name="longitude" value="5.15"/>
+            <column name="address" value="Asari"/>
+            <column name="post" value="ASR-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Vaivari"/>
+            <column name="name_eng" value="Vaivari"/>
+            <column name="zone" value="B"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.16"/>
+            <column name="longitude" value="5.16"/>
+            <column name="address" value="Vaivari"/>
+            <column name="post" value="VAIV-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Sloka"/>
+            <column name="name_eng" value="Sloka"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.17"/>
+            <column name="longitude" value="5.17"/>
+            <column name="address" value="Sloka"/>
+            <column name="post" value="SLOK-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Kūdra"/>
+            <column name="name_eng" value="Kūdra"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.18"/>
+            <column name="longitude" value="5.18"/>
+            <column name="address" value="Kūdra"/>
+            <column name="post" value="KUDR-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Ķemeri"/>
+            <column name="name_eng" value="Ķemeri"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="bc"/>
+            <column name="latitude" value="5.20"/>
+            <column name="longitude" value="5.20"/>
+            <column name="address" value="Ķemeri"/>
+            <column name="post" value="KEME-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Smārde"/>
+            <column name="name_eng" value="Smārde"/>
+            <column name="zone" value="C"/>
+            <column name="intermediate_zone2" value="cd"/>
+            <column name="latitude" value="5.21"/>
+            <column name="longitude" value="5.21"/>
+            <column name="address" value="Smārde"/>
+            <column name="post" value="SMAR-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Milzkalne"/>
+            <column name="name_eng" value="Milzkalne"/>
+            <column name="zone" value="D"/>
+            <column name="intermediate_zone2" value="cd"/>
+            <column name="latitude" value="5.22"/>
+            <column name="longitude" value="5.22"/>
+            <column name="address" value="Milzkalne"/>
+            <column name="post" value="MILZ-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Tukums 1"/>
+            <column name="name_eng" value="Tukums 1"/>
+            <column name="zone" value="D"/>
+            <column name="intermediate_zone2" value="cd"/>
+            <column name="latitude" value="5.23"/>
+            <column name="longitude" value="5.23"/>
+            <column name="address" value="Tukums 1"/>
+            <column name="post" value="TUKU-1"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="stations">
+            <column name="name_lv" value="Tukums 2"/>
+            <column name="name_eng" value="Tukums 2"/>
+            <column name="zone" value="D"/>
+            <column name="intermediate_zone2" value="cd"/>
+            <column name="latitude" value="5.24"/>
+            <column name="longitude" value="5.24"/>
+            <column name="address" value="Tukums 2"/>
+            <column name="post" value="TUKU-2"/>
+            <column name="type" value="Station"/>
+        </insert>
+        <insert tableName="lines">
+            <column name="name" value="Rīga Pasažieru - Tukums 2"/>
+            <column name="color_hex_code" value="#0d6efd"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Rīga Pasažieru')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="0"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Torņakalns')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="1"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Zasulauks')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="2"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Depo')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="3"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Zolitūde')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="4"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Imanta')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="5"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Babīte')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="6"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Priedaine')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="7"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Lielupe')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="8"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Bulduri')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="9"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Dzintari')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="10"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Majori')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="11"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Dubulti')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="12"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Jaundubulti')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="13"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Pumpuri')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="14"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Melluži')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="15"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Asari')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="16"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Vaivari')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="17"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Sloka')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="18"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Kūdra')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="19"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Ķemeri')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="20"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Smārde')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="21"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Milzkalne')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="22"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Tukums 1')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="23"/>
+        </insert>
+        <insert tableName="line_stations">
+            <column name="station_id" valueComputed="(select id from stations where name_lv = 'Tukums 2')"/>
+            <column name="line_id" valueComputed="(select id from lines where name = 'Rīga Pasažieru - Tukums 2')"/>
+            <column name="seq" valueNumeric="24"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="add-route-plan-surcharge-columns" author="Edgars">
+        <addColumn tableName="route_plan_surcharges">
+            <column name="from_station_id" type="bigint" defaultValueNumeric="46">
+                <constraints foreignKeyName="fk_route_plan_surcharge_from_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="to_station_id" type="bigint" defaultValueNumeric="46">
+                <constraints foreignKeyName="fk_route_plan_surcharge_to_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="remove-route-plan-discount-date-from-and-to-columns" author="Edgars">
+        <dropColumn tableName="route_plan_discounts" columnName="from_date"/>
+        <dropColumn tableName="route_plan_discounts" columnName="to_date"/>
+    </changeSet>
+
+    <changeSet id="remove-route-plan-surcharge-date-from-and-to-columns" author="Edgars">
+        <dropColumn tableName="route_plan_surcharges" columnName="from_date"/>
+        <dropColumn tableName="route_plan_surcharges" columnName="to_date"/>
+    </changeSet>
+
+    <changeSet id="remove-route-discount-and-surcharge-columns" author="Edgars">
+        <dropColumn tableName="routes" columnName="discount"/>
+        <dropColumn tableName="routes" columnName="surcharge"/>
+    </changeSet>
+    
+    <changeSet id="create-route-discount-and-surcharge-tables" author="Edgars">
+        <createTable tableName="route_discounts">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_discounts_pkey"/>
+            </column>
+            <column name="route_id" type="bigint">
+                <constraints foreignKeyName="fk_route_discounts_route" referencedTableName="routes" referencedColumnNames="id"/>
+            </column>
+            <column name="discount_id" type="bigint">
+                <constraints foreignKeyName="fk_route_discounts_discount" referencedTableName="discounts" referencedColumnNames="id"/>
+            </column>
+            <column name="percents" type="number(10,2)"/>
+        </createTable>
+
+        <createTable tableName="route_surcharges">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="route_surcharges_pkey"/>
+            </column>
+            <column name="route_id" type="bigint">
+                <constraints foreignKeyName="fk_route_surcharges_route" referencedTableName="routes" referencedColumnNames="id"/>
+            </column>
+            <column name="surcharge_id" type="bigint">
+                <constraints foreignKeyName="fk_route_surcharges_surcharge" referencedTableName="surcharges" referencedColumnNames="id"/>
+            </column>
+            <column name="value" type="number(10,2)"/>
+            <column name="from_station_id" type="bigint">
+                <constraints foreignKeyName="fk_route_surcharges_from_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+            <column name="to_station_id" type="bigint">
+                <constraints foreignKeyName="fk_route_surcharges_to_station" referencedTableName="stations" referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="add-route-plan-disable-web-discount-column" author="Edgars">
+        <addColumn tableName="route_plans">
+            <column name="disable_web_discount" type="boolean" defaultValueBoolean="false"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-route-and-route-plan-schedule-id-column" author="Edgars">
+        <addColumn tableName="routes">
+            <column name="schedule_id" type="bigint"/>
+        </addColumn>
+        <addColumn tableName="route_plans">
+            <column name="schedule_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-route-and-route-plan-is-express-column" author="Edgars">
+        <addColumn tableName="routes">
+            <column name="is_express" type="boolean" defaultValueBoolean="false"/>
+        </addColumn>
+        <addColumn tableName="route_plans">
+            <column name="is_express" type="boolean" defaultValueBoolean="false"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-ticket-type-display-order-column" author="Edgars">
+        <addColumn tableName="ticket_types">
+            <column name="display_order" type="integer"/>
+        </addColumn>
+        <sql>
+            UPDATE ticket_types SET display_order = 1 WHERE name_lv = 'E-biļete turp (3+ / Goda - pieaugušajam 50%)';
+            UPDATE ticket_types SET display_order = 2 WHERE name_lv = 'E-biļete turp (3+ / Goda - bērnam 90%)';
+            UPDATE ticket_types SET display_order = 3 WHERE name_lv = 'Pasažiera e-biļete turp';
+            UPDATE ticket_types SET display_order = 4 WHERE name_lv = 'Pasažiera e-biļete turp un atpakaļ';
+            UPDATE ticket_types SET display_order = 5 WHERE name_lv = 'Bagāžas e-biļete turp';
+            UPDATE ticket_types SET display_order = 6 WHERE name_lv = 'Bagāžas e-biļete turp un atpakaļ';
+            UPDATE ticket_types SET display_order = 7 WHERE name_lv = '1 dienas biļete';
+            UPDATE ticket_types SET display_order = 8 WHERE name_lv = '3 dienu biļete';
+            UPDATE ticket_types SET display_order = 9 WHERE name_lv = '3 dienu biļete vienā virzienā';
+            UPDATE ticket_types SET display_order = 10 WHERE name_lv = '4 dienu biļete';
+            UPDATE ticket_types SET display_order = 11 WHERE name_lv = '4 dienu biļete vienā virzienā';
+            UPDATE ticket_types SET display_order = 12 WHERE name_lv = '5 dienu biļete';
+            UPDATE ticket_types SET display_order = 13 WHERE name_lv = '5 dienu biļete vienā virzienā';
+            UPDATE ticket_types SET display_order = 14 WHERE name_lv = 'Mēneša darba dienām';
+            UPDATE ticket_types SET display_order = 15 WHERE name_lv = 'Mēneša darba dienām vienā virzienā';
+            UPDATE ticket_types SET display_order = 16 WHERE name_lv = 'Visām mēneša dienām';
+        </sql>
+    </changeSet>
+
+    <changeSet id="remove-route-and-route-plan-is-express-column" author="Edgars">
+        <dropColumn tableName="routes" columnName="is_express"/>
+        <dropColumn tableName="route_plans" columnName="is_express"/>
+    </changeSet>
+    
+    <changeSet id="add-ticket-additional-route-column" author="Edgars">
+        <addColumn tableName="tickets">
+            <column name="additional_route_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_ticket_additional_route" referencedTableName="routes" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-ticket-intermediate-zone-column" author="Edgars">
+        <addColumn tableName="tickets">
+            <column name="intermediate_zone" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="remove-route-surcharge-and-route-plan-surcharge-from-station-and-to-station-constraint" author="Edgars">
+        <dropNotNullConstraint tableName="route_surcharges" columnName="from_station_id"/>
+        <dropNotNullConstraint tableName="route_surcharges" columnName="to_station_id"/>
+        <dropNotNullConstraint tableName="route_plan_surcharges" columnName="from_station_id"/>
+        <dropNotNullConstraint tableName="route_plan_surcharges" columnName="to_station_id"/>
+    </changeSet>
+
+    <changeSet id="remove-order-user-and-add-client-uuid-column" author="Edgars">
+        <dropColumn tableName="orders" columnName="user_id"/>
+        <addColumn tableName="orders">
+            <column name="client_uuid" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="remove-ticket-additional-route-constraint" author="Edgars">
+        <dropNotNullConstraint tableName="tickets" columnName="additional_route_id"/>
+    </changeSet>
+
+    <changeSet id="add-ticket-route2-column" author="Edgars">
+        <addColumn tableName="tickets">
+            <column name="route2_id" type="bigint">
+                <constraints nullable="true" foreignKeyName="fk_ticket_route2" referencedTableName="routes" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-route-and-route-plan-schedule-id-not-null-constraint" author="Edgars">
+        <sql>
+            UPDATE route_plans rp
+            SET schedule_id = rp2.seqnum
+                FROM (SELECT rp2.*, row_number() over () AS seqnum
+                    FROM route_plans rp2) rp2
+                WHERE rp2.id = rp.id;
+
+            ALTER TABLE route_plans ALTER COLUMN schedule_id SET NOT NULL;
+
+            UPDATE routes r
+            SET schedule_id = rp.schedule_id
+                FROM (SELECT rp.id, rp.schedule_id
+		            FROM route_plans rp) rp
+                WHERE r.route_plan_id = rp.id;
+
+            UPDATE routes r
+            SET schedule_id = r2.seqnum
+                FROM (SELECT r2.*, 100 - 1 + row_number() over () AS seqnum
+                    FROM routes r2) r2
+                WHERE r2.id = r.id
+                AND r.schedule_id isnull;
+
+            ALTER TABLE routes ALTER COLUMN schedule_id SET NOT NULL;
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-line-name2-column" author="Edgars">
+        <addColumn tableName="lines">
+            <column name="name2" type="varchar"/>
+        </addColumn>
+    </changeSet>
+    
+    <changeSet id="change-order-client-uuid-name-and-datatype" author="Edgars">
+        <sql>
+            UPDATE orders
+            SET client_uuid = 1
+            WHERE (client_uuid ~* '[a-z]') IS TRUE;
+
+            ALTER TABLE orders ALTER COLUMN client_uuid TYPE bigint USING (client_uuid::bigint);
+        </sql>
+
+        <renameColumn tableName="orders" oldColumnName="client_uuid" newColumnName="client_id"/>
+    </changeSet>
+
+    <changeSet id="rename-line-name-to-name_lv-and-add-name_eng-column" author="Edgars">
+        <renameColumn tableName="lines" oldColumnName="name" newColumnName="name_lv"/>
+        <renameColumn tableName="lines" oldColumnName="name2" newColumnName="name2_lv"/>
+        <addColumn tableName="lines">
+            <column name="name_eng" type="varchar"/>
+            <column name="name2_eng" type="varchar"/>
+        </addColumn>
+
+        <sql>
+            UPDATE lines SET name_eng = name_lv, name2_eng = name2_lv;
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-ticket-codeType-zoneTariffId-ticketTypeId-column" author="Edgars">
+        <addColumn tableName="tickets">
+            <column name="code_type" type="bigint"/>
+            <column name="eks_ticket_type_id" type="bigint"/>
+            <column name="zone_tariff_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-line-code-column" author="Edgars">
+        <addColumn tableName="lines">
+            <column name="code" type="varchar"/>
+        </addColumn>
+
+        <sql>
+            INSERT INTO lines(id, name_lv, color_hex_code, name2_lv, name_eng, name2_eng) VALUES
+            (nextval('lines_id_seq'), 'Rīga Pasažieru - Sigulda', '#38b6fc', 'Siguldas līnija', 'Rīga Pasažieru - Sigulda', 'Siguldas līnija'),
+            (nextval('lines_id_seq'), 'Rīga Pasažieru - Jelgava', '#38b6fc', 'Jelgavas līnija', 'Rīga Pasažieru - Jelgava', 'Jelgavas līnija'),
+            (nextval('lines_id_seq'), 'Rīga Pasažieru - Aizkraukle', '#38b6fc', 'Aizkraukles līnija', 'Rīga Pasažieru - Aizkraukle', 'Aizkraukles līnija');
+
+            UPDATE lines
+            SET code = 'Sku'
+            WHERE name_lv = 'Rīga Pasažieru - Skulte';
+
+            UPDATE lines
+            SET code = 'Tuk'
+            WHERE name_lv = 'Rīga Pasažieru - Tukums 2';
+
+            UPDATE lines
+            SET code = 'Sig'
+            WHERE name_lv = 'Rīga Pasažieru - Sigulda';
+
+            UPDATE lines
+            SET code = 'Aiz'
+            WHERE name_lv = 'Rīga Pasažieru - Aizkraukle';
+
+            UPDATE lines
+            SET code = 'Jel'
+            WHERE name_lv = 'Rīga Pasažieru - Jelgava';
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-ticket-type-code-column" author="Edgars">
+        <addColumn tableName="ticket_types">
+            <column name="code" type="varchar"/>
+        </addColumn>
+
+        <sql>
+            UPDATE ticket_types
+            SET code = 'p-1way'
+            WHERE name_lv = 'Pasažiera e-biļete turp';
+
+            UPDATE ticket_types
+            SET code = 'p-rt'
+            WHERE name_lv = 'Pasažiera e-biļete turp un atpakaļ';
+
+            UPDATE ticket_types
+            SET code = '3+a-1way'
+            WHERE name_lv = 'E-biļete turp (3+ / Goda - pieaugušajam 50%)';
+
+            UPDATE ticket_types
+            SET code = '3+k-1way'
+            WHERE name_lv = 'E-biļete turp (3+ / Goda - bērnam 90%)';
+
+            UPDATE ticket_types
+            SET code = 'b-1way'
+            WHERE name_lv = 'Bagāžas e-biļete turp';
+
+            UPDATE ticket_types
+            SET code = 'b-rt'
+            WHERE name_lv = 'Bagāžas e-biļete turp un atpakaļ';
+
+            UPDATE ticket_types
+            SET code = '1d'
+            WHERE name_lv = '1 dienas biļete';
+
+            UPDATE ticket_types
+            SET code = '3d-1way'
+            WHERE name_lv = '3 dienu biļete vienā virzienā';
+
+            UPDATE ticket_types
+            SET code = '3d'
+            WHERE name_lv = '3 dienu biļete';
+
+            UPDATE ticket_types
+            SET code = '4d-1way'
+            WHERE name_lv = '4 dienu biļete vienā virzienā';
+
+            UPDATE ticket_types
+            SET code = '4d'
+            WHERE name_lv = '4 dienu biļete';
+
+            UPDATE ticket_types
+            SET code = '5d-1way'
+            WHERE name_lv = '5 dienu biļete vienā virzienā';
+
+            UPDATE ticket_types
+            SET code = '5d'
+            WHERE name_lv = '5 dienu biļete';
+
+            UPDATE ticket_types
+            SET code = 'wd-1way'
+            WHERE name_lv = 'Mēneša darba dienām vienā virzienā';
+
+            UPDATE ticket_types
+            SET code = 'wd'
+            WHERE name_lv = 'Mēneša darba dienām';
+
+            UPDATE ticket_types
+            SET code = 'alld'
+            WHERE name_lv = 'Visām mēneša dienām';
+        </sql>
+    </changeSet>
+
+    <changeSet id="create-vehicle-and-carriage-table" author="Edgars">
+        <createTable tableName="vehicles">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="vehicles_pkey"/>
+            </column>
+            <column name="registration_no" type="varchar"/>
+            <column name="configuration_id" type="bigint"/>
+        </createTable>
+
+        <createTable tableName="carriages">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="carriages_pkey"/>
+            </column>
+            <column name="carriage_no" type="varchar"/>
+            <column name="is_wheelchair_lift" type="boolean"/>
+            <column name="wheel_chair_place_count" type="bigint"/>
+            <column name="bicycle_place_count" type="bigint"/>
+            <column name="luggage_place_count" type="bigint"/>
+            <column name="standing_place_count" type="bigint"/>
+            <column name="vehicle_id" type="bigint">
+                <constraints nullable="false" foreignKeyName="fk_carriages_vehicles" referencedTableName="vehicles" referencedColumnNames="id"/>
+            </column>
+        </createTable>
+
+        <addColumn tableName="routes">
+            <column name="vehicle_id" type="bigint">
+                <constraints foreignKeyName="fk_routes_vehicles" referencedTableName="vehicles" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-carriage-qrcode-column" author="Edgars">
+        <addColumn tableName="carriages">
+            <column name="qr_code" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="remove-ticket-type-display-order-column" author="Edgars">
+        <dropColumn tableName="ticket_types" columnName="display_order"/>
+    </changeSet>
+
+    <changeSet id="add-ticket-type-name-short-columns" author="Edgars">
+        <addColumn tableName="ticket_types">
+            <column name="name_short_lv" type="varchar"/>
+            <column name="name_short_eng" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-card-status-column" author="Edgars">
+        <addColumn tableName="cards">
+            <column name="status" type="int"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-card-added-column" author="Edgars">
+        <addColumn tableName="cards">
+            <column name="added" type="timestamp without time zone"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-ticket-from-riga-column" author="Edgars">
+        <addColumn tableName="tickets">
+            <column name="from_riga" type="boolean" defaultValue="false"/>
+        </addColumn>
+
+        <sql>
+            UPDATE tickets SET from_riga = TRUE WHERE start_station_id = 1;
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-card-and-special-ticket-id-column" author="Edgars">
+        <addColumn tableName="cards">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="cards_pkey"/>
+            </column>
+        </addColumn>
+
+        <addColumn tableName="special_tickets">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="special_tickets_pkey"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-ticket-code-drop-trip-code-column" author="Edgars">
+        <addColumn tableName="tickets">
+            <column name="code" type="varchar"/>
+        </addColumn>
+
+        <dropColumn tableName="trips" columnName="code"/>
+    </changeSet>
+
+    <changeSet id="add-ticket-type-order-index-column" author="Edgars">
+        <addColumn tableName="ticket_types">
+            <column name="order_index" type="int"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-route-plan-status-column" author="Edgars">
+        <addColumn tableName="route_plans">
+            <column name="route_plan_status" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-route-plan-date-except-column" author="Edgars">
+        <addColumn tableName="route_plans">
+            <column name="date_except" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-public-holiday-working-date-column-drop-route-generation-log-route-and-route-plan-foreign-key" author="Edgars">
+        <dropColumn tableName="public_holidays" columnName="is_shifted_working_day"/>
+
+        <addColumn tableName="public_holidays">
+            <column name="shifted_date" type="date"/>
+            <column name="type" type="varchar" defaultValue="None"/>
+        </addColumn>
+
+        <dropForeignKeyConstraint baseTableName="route_generation_log" constraintName="fk_route_generation_log_route"/>
+        <dropForeignKeyConstraint baseTableName="route_generation_log" constraintName="fk_route_generation_log_route_plan"/>
+    </changeSet>
+    
+    <changeSet id="add-route-plan-time-from-column" author="Edgars">
+        <addColumn tableName="route_plans">
+            <column name="time_from" type="time"/>
+        </addColumn>
+
+        <sql>
+            UPDATE route_plans rp
+            SET time_from = sub.time_from
+            FROM (SELECT rp.id AS id,
+                rps.time_from AS time_from
+                FROM route_plans rp
+                LEFT JOIN route_plan_stations rps ON rps.route_plan_id = rp.id AND rps.seq = 0) AS sub
+            WHERE rp.id = sub.id;
+        </sql>
+    </changeSet>
+
+    <changeSet id="drop-carriage-qr-code-column" author="Edgars">
+        <dropColumn tableName="carriages" columnName="qr_code"/>
+    </changeSet>
+
+    <changeSet id="drop-ticket-route2-column" author="Edgars">
+        <dropColumn tableName="tickets" columnName="route2_id"/>
+
+        <addColumn tableName="special_tickets">
+            <column name="ticket_id" type="bigint">
+                <constraints foreignKeyName="fk_special_tickets_ticket" referencedTableName="tickets" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    
+    <changeSet id="change-type-and-rename-route-station-date-time-from-and-date-time-to-columns" author="Edgars">
+        <modifyDataType tableName="route_stations" columnName="date_time_from" newDataType="time"/>
+        <modifyDataType tableName="route_stations" columnName="date_time_to" newDataType="time"/>
+        <renameColumn tableName="route_stations" oldColumnName="date_time_from" newColumnName="time_from"/>
+        <renameColumn tableName="route_stations" oldColumnName="date_time_to" newColumnName="time_to"/>
+    </changeSet>
+
+    <changeSet id="drop-route-replacement-train-id-column" author="Edgars">
+        <dropColumn tableName="routes" columnName="replacement_train_id"/>
+    </changeSet>
+
+    <changeSet id="add-ticket_validation_event-id-column" author="Edgars">
+        <addColumn tableName="ticket_validation_events">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="ticket_validation_events_pkey"/>
+            </column>
+        </addColumn>
+    </changeSet>
+    
+    <changeSet id="drop-route-and-route-plan-schedule-id-not-null-constraint" author="Edgars">
+        <dropNotNullConstraint tableName="routes" columnName="schedule_id"/>
+        <dropNotNullConstraint tableName="route_plans" columnName="schedule_id"/>
+    </changeSet>
+
+    <changeSet id="add-ticket-validation-event-ticket-id-column" author="Edgars">
+        <addColumn tableName="ticket_validation_events">
+            <column name="ticket_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-route-plan-comment-column" author="Edgars">
+        <addColumn tableName="route_plans">
+            <column name="comment" type="VARCHAR(1000)"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-route-plan-is-bus-column" author="Edgars">
+        <addColumn tableName="route_plans">
+            <column name="is_bus" type="boolean" defaultValueBoolean="false"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-special-ticket-ticket-code-column" author="Edgars">
+        <addColumn tableName="special_tickets">
+            <column name="ticket_code" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="remove-public-holiday-type-column" author="Edgars">
+        <dropColumn tableName="public_holidays" columnName="type"/>
+    </changeSet>
+
+    <changeSet id="add-route-and-route-plan-disallow-tickets-column" author="Edgars">
+        <addColumn tableName="route_plans">
+            <column name="disallow_tickets" type="boolean" defaultValueBoolean="false"/>
+        </addColumn>
+        <addColumn tableName="routes">
+            <column name="disallow_tickets" type="boolean" defaultValueBoolean="false"/>
+        </addColumn>
+        <sql>
+            UPDATE route_plans
+            SET disallow_tickets = false;
+
+            UPDATE routes
+            SET disallow_tickets = false;
+        </sql>
+    </changeSet>
+    
+    <changeSet id="remove-station-address-and-post-and-phone-columns" author="Edgars">
+        <dropColumn tableName="stations" columnName="address"/>
+        <dropColumn tableName="stations" columnName="post"/>
+        <dropColumn tableName="stations" columnName="phone"/>
+    </changeSet>
+
+    <changeSet id="drop-station-work-schedule-table" author="Edgars">
+        <dropTable tableName="station_work_schedule"/>
+    </changeSet>
+
+    <changeSet id="insert-test-role" author="Edgars">
+        <sql>
+            INSERT INTO roles(id, name) VALUES
+            (nextval('roles_id_seq'), 'Test');
+        </sql>
+    </changeSet>
+    
+    <changeSet id="add-user-role_id-column" author="Edgars">
+        <addColumn tableName="users">
+            <column name="role_id" type="bigint" defaultValueNumeric="1">
+                <constraints foreignKeyName="fk_users_roles" referencedTableName="roles" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-menus-index-column" author="Edgars">
+        <addColumn tableName="menus">
+            <column name="index" type="int4"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="insert-menus" author="Edgars">
+        <sql>
+            INSERT INTO menus(id, name_lv, name_eng, index) VALUES
+            (nextval('menus_id_seq'), 'Lietotāji', 'users', 10),
+            (nextval('menus_id_seq'), 'Lomas', 'roles', 20),
+            (nextval('menus_id_seq'), 'Stacijas', 'stations', 30),
+            (nextval('menus_id_seq'), 'Sastāvi', 'trains', 40),
+            (nextval('menus_id_seq'), 'Biļetes', 'ticket_types',50),
+            (nextval('menus_id_seq'), 'Līnijas', 'lines', 60),
+            (nextval('menus_id_seq'), 'Vilcieni', 'routes', 70),
+            (nextval('menus_id_seq'), 'Izņēmuma datumi', 'public_holidays', 80),
+            (nextval('menus_id_seq'), 'Cenu matrica', 'price_matrix', 90),
+            (nextval('menus_id_seq'), 'Atlaides', 'discounts', 100),
+            (nextval('menus_id_seq'), 'Piemaksas', 'surcharges', 110),
+            (nextval('menus_id_seq'), 'Reisu plāns', 'route_plans', 120);
+        </sql>
+    </changeSet>
+
+    <changeSet id="insert-system-user-and-role" author="Edgars">
+        <sql>
+            INSERT INTO roles(id, name) VALUES
+            (0, 'system');
+
+            INSERT INTO permissions(id, menu_id, role_id, view, edit) VALUES
+            (nextval('permissions_id_seq'), 1, 0, true, true),
+            (nextval('permissions_id_seq'), 2, 0, true, true),
+            (nextval('permissions_id_seq'), 3, 0, true, true),
+            (nextval('permissions_id_seq'), 4, 0, true, true),
+            (nextval('permissions_id_seq'), 5, 0, true, true),
+            (nextval('permissions_id_seq'), 6, 0, true, true),
+            (nextval('permissions_id_seq'), 7, 0, true, true),
+            (nextval('permissions_id_seq'), 8, 0, true, true),
+            (nextval('permissions_id_seq'), 9, 0, true, true),
+            (nextval('permissions_id_seq'), 10, 0, true, true),
+            (nextval('permissions_id_seq'), 11, 0, true, true),
+            (nextval('permissions_id_seq'), 12, 0, true, true),
+            (nextval('permissions_id_seq'), 1, 1, true, true),
+            (nextval('permissions_id_seq'), 2, 1, true, true),
+            (nextval('permissions_id_seq'), 3, 1, true, true),
+            (nextval('permissions_id_seq'), 4, 1, true, true),
+            (nextval('permissions_id_seq'), 5, 1, true, true),
+            (nextval('permissions_id_seq'), 6, 1, true, true),
+            (nextval('permissions_id_seq'), 7, 1, true, true),
+            (nextval('permissions_id_seq'), 8, 1, true, true),
+            (nextval('permissions_id_seq'), 9, 1, true, true),
+            (nextval('permissions_id_seq'), 10, 1, true, true),
+            (nextval('permissions_id_seq'), 11, 1, true, true),
+            (nextval('permissions_id_seq'), 12, 1, true, true);
+
+            INSERT INTO users(id, email, first_name, is_blocked, last_name, "password", reset_password_token, role_id) VALUES
+            (0, 'system@pv.lv', 'system', false, 'user', '$2a$10$1/1YAXgGcbAuB1CXz4tOZ.nixVKX7I6h3tmtuIV6hrALqsQprD23u', null, 0);
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-menus-type-column" author="Edgars">
+        <addColumn tableName="menus">
+            <column name="type" type="varchar"/>
+            <column name="parent_id" type="bigint">
+                <constraints foreignKeyName="fk_menus_menus" referencedTableName="menus" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+
+        <renameColumn tableName="menus" oldColumnName="name_lv" newColumnName="name"/>
+        <renameColumn tableName="menus" oldColumnName="name_eng" newColumnName="url"/>
+
+        <sql>
+            INSERT INTO menus(id, name, url, index, type, parent_id) VALUES
+            (nextval('menus_id_seq'), 'Cenas/Atlaides/ izņēmuma datumi', null, 80, 'MENU', null);
+
+            UPDATE menus
+            SET index = 130
+            WHERE url = 'route_plans';
+
+            UPDATE menus
+            SET index = 90
+            WHERE url = 'public_holidays';
+
+            UPDATE menus
+            SET index = 100
+            WHERE url = 'price_matrix';
+
+            UPDATE menus
+            SET index = 110
+            WHERE url = 'discounts';
+
+            UPDATE menus
+            SET index = 120
+            WHERE url = 'surcharges';
+
+            UPDATE menus
+            SET type = 'MENU'
+            WHERE id IN (1,2,3,4,5,6,7,12);
+
+            UPDATE menus
+            SET type = 'SUBMENU',
+                parent_id = 13
+            WHERE id IN (8,9,10,11);
+
+            INSERT INTO permissions(id, menu_id, role_id, view, edit) VALUES
+            (nextval('permissions_id_seq'), 13, 0, true, true),
+            (nextval('permissions_id_seq'), 13, 1, true, true);
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-route-is-access-city-center-column" author="Edgars">
+        <addColumn tableName="routes">
+            <column name="is_access_city_center" type="boolean" defaultValueBoolean="false"/>
+        </addColumn>
+
+        <sql>
+            UPDATE routes r
+            SET is_access_city_center = subquery.is_access
+            FROM (SELECT rp.id AS id,
+                rp.is_access_city_center AS is_access
+                FROM route_plans rp) AS subquery
+            WHERE r.route_plan_id = subquery.id;
+        </sql>
+    </changeSet>
+
+    <changeSet id="change-ticket-ticket-ref-id-datatype" author="Edgars">
+        <modifyDataType tableName="tickets" columnName="ticket_ref_id" newDataType="varchar"/>
+        <addForeignKeyConstraint baseTableName="tickets" baseColumnNames="zone_tariff_id" constraintName="fk_tickets_zone_tariffs"
+                                 referencedTableName="zone_tariffs"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+    
+    <changeSet id="rename-discount-discount-to-value" author="Edgars">
+        <renameColumn tableName="discounts" oldColumnName="discount" newColumnName="value"/>
+    </changeSet>
+
+    <changeSet id="add-special-ticket-physical-ticket-id-column" author="Edgars">
+        <addColumn tableName="special_tickets">
+            <column name="physical_ticket_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-ticket-validation-event-ticket-type-id-column" author="Edgars">
+        <addColumn tableName="ticket_validation_events">
+            <column name="ticket_type_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="rename-physical-ticket-ticket-id-and-add-quantity-columns" author="Edgars">
+        <addColumn tableName="physical_tickets">
+            <column name="quantity" type="bigint"/>
+        </addColumn>
+        <modifyDataType tableName="physical_tickets" columnName="ticket_id" newDataType="varchar"/>
+        <renameColumn tableName="physical_tickets" oldColumnName="ticket_id" newColumnName="ticket_code"/>
+    </changeSet>
+
+    <changeSet id="add-ticket-validation-event-route-number-column" author="Edgars">
+        <addColumn tableName="ticket_validation_events">
+            <column name="route_number" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-ticket-purchase-time-column" author="Edgars">
+        <addColumn tableName="tickets">
+            <column name="purchase_time" type="timestamp without time zone"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-special-ticket-and-physical-ticket-added-date-time-column" author="Edgars">
+        <addColumn tableName="special_tickets">
+            <column name="added_date_time" type="timestamp without time zone"/>
+        </addColumn>
+        <addColumn tableName="physical_tickets">
+            <column name="added_date_time" type="timestamp without time zone"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-special-ticket-control-id-column" author="Edgars">
+        <addColumn tableName="special_tickets">
+            <column name="control_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="add-special-ticket-depart-id-and-arrive-id-columns" author="Edgars">
+        <addColumn tableName="special_tickets">
+            <column name="depart_id" type="bigint"/>
+            <column name="arrive_id" type="bigint"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="insert-into-menus-platform-row" author="Edgars">
+        <sql>
+            INSERT INTO menus(id, name, url, index, type, parent_id) VALUES
+                (nextval('menus_id_seq'), 'Ceļu pārvalde', 'platforms', 75, 'MENU', null);
+
+            INSERT INTO permissions(id, menu_id, role_id, view, edit)
+            SELECT nextval('permissions_id_seq'),
+                   sub.id,
+                   r.id,
+                   true,
+                   true
+            FROM roles r
+                     CROSS JOIN LATERAL (
+                SELECT m.id as id
+                FROM menus m
+                WHERE m."name" = 'Ceļu pārvalde'
+                    ) AS sub;
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-request-log-params-column" author="Edgars">
+        <addColumn tableName="request_log">
+            <column name="params" type="varchar"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="create-and-insert-into-eks-ticket-types-values" author="Edgars">
+        <createTable tableName="eks_ticket_types">
+            <column name="id" type="bigint"/>
+            <column name="name" type="varchar"/>
+        </createTable>
+
+        <sql>
+            INSERT INTO eks_ticket_types(id, name) VALUES
+            (1, 'Vienreizējā biļete (turp)'),
+            (3, 'Biļete turp un atpakaļ'),
+            (4, 'Bagāžas biļete (turp)'),
+            (6, 'Bagāžas biļete turp un atpakaļ'),
+            (10, 'Abonements visām mēneša dienām'),
+            (11, 'Abonements mēneša darba dienām'),
+            (12, 'Abonements mēneša darba dienām vienā virzienā'),
+            (31, 'Vienas dienas biļete'),
+            (32, 'Trīs dienu biļete'),
+            (33, 'Četru dienu biļete'),
+            (34, 'Piecu dienu biļete'),
+            (35, 'Trīs dienu biļete vienā virzienā'),
+            (36, 'Četru dienu biļete vienā virzienā'),
+            (37, 'Piecu dienu biļete vienā virzienā');
+        </sql>
+    </changeSet>
+
+    <changeSet id="add-eks-ticket-type-id-unique-constraint" author="Edgars">
+        <addUniqueConstraint tableName="eks_ticket_types" columnNames="id"/>
+    </changeSet>
+
+    <changeSet id="add-ticket_type-eks-ticket-type-column" author="Edgars">
+        <addColumn tableName="ticket_types">
+            <column name="eks_ticket_type_id" type="bigint">
+                <constraints foreignKeyName="fk_ticket_types_eks_ticket_types" referencedTableName="eks_ticket_types" referencedColumnNames="id"/>
+            </column>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="drop-ticket-eks-ticket-type-id-column" author="Edgars">
+        <dropColumn tableName="tickets" columnName="eks_ticket_type_id"/>
+    </changeSet>
+
+    <changeSet id="update-ticket-type-eks-ticket-type-id-and-drop-code-column" author="Edgars">
+        <sql>
+            update ticket_types tt
+            set eks_ticket_type_id = subquery.eksId
+            from (select tt.id as id,
+                (case when trim(name_lv) = 'Pasažiera biļete turp'
+                    then 1
+                    when trim(name_lv) = '1 dienas biļete'
+                    then 31
+                    when trim(name_lv) = 'Bagāžas biļete turp un atpakaļ'
+                    then 6
+                    when trim(name_lv) = '3+/Goda ģimenes biļete turp (-50% pieaugušajam)'
+                    then 1
+                    when trim(name_lv) = '3+/Goda ģimenes biļete turp (-90% bērnam)'
+                    then 1
+                    when trim(name_lv) = 'Pasažiera biļete turp un atpakaļ'
+                    then 3
+                    when trim(name_lv) = '3 dienu biļete vienā virzienā'
+                    then 35
+                    when trim(name_lv) = '4 dienu biļete vienā virzienā'
+                    then 36
+                    when trim(name_lv) = 'Mēneša darba dienām'
+                    then 11
+                    when trim(name_lv) = 'Mēneša darba dienām vienā virzienā'
+                    then 12
+                    when trim(name_lv) = 'Visām mēneša dienām'
+                    then 10
+                    when trim(name_lv) = 'Bagāžas biļete turp'
+                    then 4
+                    when trim(name_lv) = '3 dienu biļete'
+                    then 32
+                    when trim(name_lv) = '4 dienu biļete'
+                    then 33
+                    when trim(name_lv) = '5 dienu biļete'
+                    then 34
+                    when trim(name_lv) = '5 dienu biļete vienā virzienā'
+                    then 37
+                    when trim(name_lv) = 'Jūrmalas valstspilsētas pašvaldības apmaksa'
+                    then 1
+                    when trim(name_lv) = '3+/Goda ģimenes biļete visām mēneša dienām (-40%)'
+                    then 10
+                    when trim(name_lv) = '3+/Goda ģimenes biļete mēneša darba dienām (-40%)'
+                    then 11
+                    when trim(name_lv) = '3+/Goda ģimenes biļete mēneša darba dienām vienā virzienā (-40%)'
+                    then 12
+                    when trim(name_lv) = '3+/Goda ģimenes 1 dienas biļete (-40%)'
+                    then 31
+                    when trim(name_lv) = '3+/Goda ģimenes 3 dienu biļete vienā virzienā (-40%)'
+                    then 35
+                    when trim(name_lv) = '3+/Goda ģimenes 4 dienu biļete vienā virzienā (-40%)'
+                    then 36
+                    else 1
+                end) as eksId
+                from ticket_types tt) as subquery
+            where tt.id = subquery.id;
+        </sql>
+
+        <dropColumn tableName="ticket_types" columnName="code"/>
+    </changeSet>
+
+</databaseChangeLog>

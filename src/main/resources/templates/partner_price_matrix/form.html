@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <div class="container-fluid">
+        <div class="row">
+            <h3>
+                [[#{partnerPriceMatrix.form.title.start}]]
+                <span th:text="${firstStation.nameLv + ' - ' + lastStation.nameLv}"></span>
+                [[#{partnerPriceMatrix.form.title.end}]]
+            </h3>
+        </div>
+
+        <form method="post" th:object="${partnerPriceMatrix}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <input type="hidden" name="id" th:field="*{id}" />
+
+            <div class="mb-3 col-3">
+                <label for="form-partnerType" class="form-label" data-th-text="#{partnerPriceMatrix.form.partnerType}"></label>
+                <div class="form-group">
+                    <input type="hidden" th:field="*{partnerType}">
+                    <span class="form-control-plaintext" id="form-partnerType" th:text="#{'partnerPriceMatrix.form.type.' + *{partnerType}}"></span>
+                </div>
+            </div>
+
+            <div class="overflow-auto">
+                <table class="table" id="prices_table">
+                    <thead>
+                    <tr>
+                        <td class="cell-border"></td>
+                        <td class="text-center cell-border" th:each="station : ${matrix.stations}"
+                            th:text="${station.nameLv}"></td>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="item,itemIter : ${matrix.prices}">
+                        <td class="cell-border" th:text="${matrix.stations.get(itemIter.index).nameLv}"></td>
+                        <td class="cell-no-border" th:each="subItem,subItemIter : ${item}" th:with="factorial=${T(bi.lv.pv.utils.Utils).matrixIndex(item.size() - 1)}">
+                            <input type="hidden" th:name="${'prices[' + (factorial + subItemIter.index) + '].id'}" th:value="${subItem.id == null ? '' : subItem.id}"/>
+                            <input type='hidden' th:name="${'prices[' + (factorial + subItemIter.index) + '].priceMatrix.id'}" th:value="${partnerPriceMatrix.id}"/>
+                            <input type='hidden' th:name="${'prices[' + (factorial + subItemIter.index) + '].fromStation'}" th:value="${subItem.fromStation.id}"/>
+                            <input type='hidden' th:name="${'prices[' + (factorial + subItemIter.index) + '].toStation'}" th:value="${subItem.toStation.id}"/>
+                            <input type='number' th:name="${'prices[' + (factorial + subItemIter.index) + '].price'}"
+                                   style="width: 80px" min="0" step="0.01" max="999999" class="form-control mx-auto fixedTwoDecimals"
+                                   th:value="${subItem.price == null ? '' : subItem.price}" th:readonly="${!permission.edit}"/>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <button type="submit" name="action" value="save" class="btn btn-primary mt-4" data-th-text="#{partnerPriceMatrix.form.save}" th:if="${permission.edit}"></button>
+        </form>
+    </div>
+
+    <script th:inline="javascript">
+        $(document).ready(function () {
+            $('input[type="number"].fixedTwoDecimals').each(function (index){
+                fixedTwoDecimals(this);
+                allowComma(this);
+            });
+        })
+    </script>
+</th:block>

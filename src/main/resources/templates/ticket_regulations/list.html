@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <form th:action="@{/ticket_regulations}" method="get" id="ticketRegulations-table-form">
+        <input type="hidden" name="sort" th:value="${sort != null ? sort + ',' + sortDirection : ''}">
+
+        <div class="container-fluid">
+            <div class="float-end" th:if="${permission.edit}">
+                <a class="btn btn-primary" th:href="@{/ticket_regulations/new}" role="button" data-th-text="#{ticketRegulations.button.new}"></a>
+            </div>
+            <div class="row">
+                <h3 data-th-text="#{ticketRegulations.table.title}"></h3>
+            </div>
+
+            <div class="col-1 mb-1">
+                <select class="form-select" name="size" id="size">
+                    <option value="10" th:selected="10 == ${size}">10</option>
+                    <option value="25" th:selected="25 == ${size}">25</option>
+                    <option value="50" th:selected="50 == ${size}">50</option>
+                    <option value="100" th:selected="100 == ${size}">100</option>
+                </select>
+            </div>
+
+            <table class="table" th:data-sort="${sort}"  th:data-sort-direction="${sortDirection}">
+                <thead class="table-light">
+                    <tr class="table-bordered">
+                        <th data-sort="name" data-sort-direction="ASC">
+                            <th:block th:with="elemSort='name',actualSort=${sort},direction=${sortDirection}"
+                                      th:insert="~{sort_icon}"></th:block>
+                            <span class="flex-grow-1 mr-2 left" data-th-text="#{ticketRegulations.table.name}"></span>
+                        </th>
+                        <th th:if="${permission.edit}"><span class="flex-grow-1 mr-2 left" data-th-text="#{table.actions}"></span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="row : ${ticketRegulations}">
+                        <td class="align-middle" th:text="${row.name}"></td>
+                        <td class="align-middle" th:if="${permission.edit}">
+                            <a class="btn btn-icon btn-outline-secondary" th:href="@{/ticket_regulations/{id}/edit(id=${row.id})}">
+                                <th:block th:with="icon='pencil',size=16" th:insert="~{icon}"></th:block>
+                            </a>
+
+                            <button type="submit" class="btn btn-icon btn-outline-danger delete-button" th:value="${row.id}"
+                                    th:data-value="${row.id}" th:data-name="${row.id}" data-bs-toggle="modal"
+                                    data-bs-target="#confirm-delete">
+                                <th:block th:with="icon='trash',size=16" th:insert="~{icon}"></th:block>
+                            </button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div th:with="section='ticketRegulations',page=${ticketRegulations}" th:insert="~{pagination}"></div>
+
+            <div th:insert="~{delete}"></div>
+
+            <script th:inline="javascript">
+                $(document).ready(function () {
+                    $('.delete-button').on('click', function (event) {
+                        event.preventDefault();
+                    });
+
+                    $('#confirm-delete').on('show.bs.modal', function (e) {
+                        var target = $(e.relatedTarget);
+                        $(this).find('input#deleteModal').attr('value', target.data('value'));
+                    });
+
+                    $('.btn-danger').on('click', function (event) {
+                        let ticketRegulationId = $('input#deleteModal').val();
+                        event.preventDefault();
+                        toastr.options = {
+                            positionClass: "toast-bottom-center"
+                        }
+                        $.ajax({
+                            url: '/ticket-regulations/' + ticketRegulationId + '/delete',
+                            data: {
+                                ticketRegulationId: ticketRegulationId,
+                                _csrf: [[${_csrf.token}]]
+                            },
+                            type: 'POST',
+                            success: function (response) {
+                                document.location.reload();
+                            },
+                            error: function (error) {
+                                toastr.error('Teksta reģistrs ar ID=' + ticketRegulationId + ' tiek izmantots!');
+                                $('#confirm-delete').modal('hide');
+                            }
+                        });
+                    });
+                });
+
+                $('#size').on('change', function () {
+                    $('form').submit();
+                });
+
+                sortableTable($('#ticketRegulations-table-form'));
+            </script>
+        </div>
+    </form>
+</th:block>

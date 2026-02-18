@@ -1,0 +1,57 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="add-ticket-type-active-from-and-active-to-columns" author="Edgars">
+        <addColumn tableName="ticket_types">
+            <column name="active_from" type="date"/>
+            <column name="active_to" type="date"/>
+        </addColumn>
+    </changeSet>
+
+    <changeSet id="update-ticket-type-active-from-and-active-to-columns" author="Edgars">
+        <sql>
+            update ticket_types tt
+            set active_from = '2023-12-01';
+
+            update ticket_types tt
+            set active_to = '2024-03-31'
+            where tt.id in (3,4,10,11,12,14,15,16,18,19,20,21,27,28,29,31,32,33,34,35,36,37);
+        </sql>
+    </changeSet>
+
+    <changeSet id="insert-time-ticket-types" author="Edgars">
+        <sql>
+            insert into ticket_types (id,back_discount,discount,discount_for_above_standard_price,discount_for_below_standard_price,
+                                      family_discount_type,is_back,name_eng,name_lv,number_of_days,number_of_trips,"type",
+                                      name_short_lv,name_short_eng,order_index,eks_ticket_type_id,active_from,active_to) values
+            (nextval('ticket_types_id_seq'),null,null,null,null,'None',false,'1-day time ticket','1 dienas laika biļete',1,3,'Day','1 dienas','1 day',600,31,'2024-04-01',null),
+            (nextval('ticket_types_id_seq'),0,null,null,null,'None',false,'3-day time ticket','3 dienu laika biļete',3,4.5,'Day','3 dienu','3 days',650,32,'2024-04-01',null),
+            (nextval('ticket_types_id_seq'),0,null,null,null,'None',false,'5-day time ticket','5 dienu laika biļete',5,7.5,'Day','5 dienu','5 days',700,34,'2024-04-01',null),
+            (nextval('ticket_types_id_seq'),null,null,null,null,'Family40',false,'3+/Honor family one day time ticket (-40%)','3+/Goda ģimenes 1 dienas laika biļete (-40%)',1,3,'Day','Ģimenes -40%','Family -40%',750,31,'2024-04-01',null),
+            (nextval('ticket_types_id_seq'),0,null,null,null,'Family40',false,'3+/Honor family 3-day time ticket (-40%)','3+/Goda ģimenes 3 dienu laika biļete (-40%)',3,4.5,'Day','Ģimenes -40% 3 dienu','Family -40% 3 days',800,32,'2024-04-01',null),
+            (nextval('ticket_types_id_seq'),0,null,null,null,'Family40',false,'3+/Honor family 5-day time ticket (-40%)','3+/Goda ģimenes 5 dienu laika biļete (-40%)',5,7.5,'Day','Ģimenes -40% 5 dienu','Family -40% 5 days',850,34,'2024-04-01',null),
+            (nextval('ticket_types_id_seq'),0,null,null,null,'None',false,'30-day time ticket','30 dienu laika biļete',null,32.4,'Subscription','30 dienas','30 day',900,10,'2024-04-01',null),
+            (nextval('ticket_types_id_seq'),0,null,null,null,'Family40',false,'3+/Honor family 30-day time ticket (-40%)','3+/Goda ģimenes 30 dienu laika biļete (-40%)',null,32.4,'Subscription','Ģimenes -40% 30 dienu','Family -40% 30 days',950,10,'2024-04-01',null);
+        </sql>
+    </changeSet>
+    
+    <changeSet id="update-ticket-types-with-type-as-time" author="Edgars">
+        <sql>
+            update ticket_types tt
+            set type = 'Time'
+            where tt.active_from = '2024-04-01';
+        </sql>
+    </changeSet>
+
+    <changeSet id="update-ticket-types-set-number-of-days-to-30" author="Edgars">
+        <sql>
+            update ticket_types tt
+            set number_of_days = 30
+            where tt.type = 'Time'
+            and tt.number_of_trips = 32.4;
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

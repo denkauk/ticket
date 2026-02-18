@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout" layout:decorate="~{layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>PV</title>
+</head>
+<th:block layout:fragment="content">
+    <div class="container-fluid">
+        <div class="row">
+            <h3 th:if="${type.name() == 'EDIT'}" data-th-text="#{ticketTypes.edit.form.title}"></h3>
+            <h3 th:if="${type.name() == 'NEW'}" data-th-text="#{ticketTypes.new.form.title}"></h3>
+        </div>
+
+        <form th:object="${ticketType}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+            <input type="hidden" name="referrer" th:value="${referrer}" />
+            <input type="hidden" name="id" th:field="*{id}" />
+
+            <p th:if="${type.name() == 'EDIT'}" class="fw-bold my-4" data-th-text="${'ID:' + id}"></p>
+
+            <div class="row">
+                <div class="mb-3 col-auto">
+                    <label for="form-orderIndex" class="form-label fw-bold" data-th-text="#{ticketTypes.form.orderIndex}"></label>
+                    <input type="number" min="1" step="1" class="form-control" id="form-orderIndex"
+                           th:field="*{orderIndex}" th:classappend="${#fields.hasErrors('orderIndex')} ? 'is-invalid'" required/>
+                </div>
+            </div>
+
+            <ul class="nav nav-tabs mb-3" role="tablist">
+                <li class="nav-item" role="presentation" th:each="ticketSubType : ${T(bi.lv.pv.model.ticketType.TicketSubType).values()}"
+                    th:classappend="${ticketSubType == T(bi.lv.pv.model.ticketType.TicketSubType).Day
+                    || ticketSubType == T(bi.lv.pv.model.ticketType.TicketSubType).Subscription} ? ' d-none' : ''">
+                    <a class="nav-link nav-tab-color" data-bs-toggle="tab" role="tab"
+                       th:id="${ticketSubType + '-tab'}"
+                       th:href="${'#type-' + ticketSubType}"
+                       th:text="#{'ticketTypes.form.type.subType.' + ${ticketSubType}}"
+                       th:attrappend="aria-controls=${'type-' + ticketSubType}, aria-selected=${ticketSubType == ticketType.type} ? true : false"
+                       th:classappend="${ticketSubType == ticketType.type} ? 'active' : ''"></a>
+                    <input type="hidden" th:value="${ticketSubType}"/>
+                </li>
+            </ul>
+
+            <ul class="nav nav-pills mb-3 d-none" id="ticketSpecialType-panel">
+                <li class="nav-item me-3" th:each="ticketSpecialType : ${T(bi.lv.pv.model.ticketType.TicketSpecialType).values()}">
+                    <a class="nav-link" data-bs-toggle="pill" th:if="${ticketType.specialType != null}"
+                       th:href="${'#special-' + ticketSpecialType}"
+                       th:text="#{'ticketTypes.form.type.specialType.' + ${ticketSpecialType}}"
+                       th:classappend="${ticketType.specialType == ticketSpecialType} ? 'active' : ''"></a>
+                    <a class="nav-link" data-bs-toggle="pill" th:if="${ticketType.specialType == null}"
+                       th:href="${'#special-' + ticketSpecialType}"
+                       th:text="#{'ticketTypes.form.type.specialType.' + ${ticketSpecialType}}"
+                       th:classappend="${ticketSpecialType == T(bi.lv.pv.model.ticketType.TicketSpecialType).Riga} ? 'active' : ''"></a>
+                    <input type="hidden" th:value="${ticketSpecialType}"/>
+                </li>
+            </ul>
+
+
+            <div class="tab-content">
+                <input type="hidden" th:field="*{type}">
+                <input type="hidden" th:field="*{specialType}">
+
+                <div class="form-check form-switch mb-3 d-none" id="isBaggage-panel">
+                    <input class="form-check-input" type="checkbox" role="switch" id="form-isBaggage" th:field="*{isBaggage}">
+                    <label class="form-check-label" for="form-isBaggage" th:text="#{'ticketTypes.form.isBaggage'}"></label>
+                </div>
+
+                <div class="row mb-3 d-none" id="activeDate-panel">
+                    <div class="col-2">
+                        <label for="form-activeFrom" class="form-label" data-th-text="#{ticketTypes.form.activeFrom}"></label>
+                        <div class="input-group log-event" id="form-activeFrom" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                            <input id="form-activeFromInput" type="text" class="form-control" data-td-target="#form-activeFrom"
+                                   th:field="*{activeFrom}" th:classappend="${#fields.hasErrors('activeFrom')} ? 'is-invalid'"/>
+                            <span class="input-group-text" data-td-target="#filter-activeFrom" data-td-toggle="datetimepicker">
+                                <i class="fas fa-calendar"></i>
+                            </span>
+                        </div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('activeFrom')}" th:errors="*{activeFrom}"></div>
+                    </div>
+
+                    <div class="col-2">
+                        <label for="form-activeTo" class="form-label" data-th-text="#{ticketTypes.form.activeTo}"></label>
+                        <div class="input-group log-event" id="form-activeTo" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                            <input id="form-activeToInput" type="text" class="form-control" data-td-target="#form-activeTo"
+                                   th:field="*{activeTo}" th:classappend="${#fields.hasErrors('activeTo')} ? 'is-invalid'"/>
+                            <span class="input-group-text" data-td-target="#filter-activeTo" data-td-toggle="datetimepicker">
+                                <i class="fas fa-calendar"></i>
+                            </span>
+                        </div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('activeTo')}" th:errors="*{activeTo}"></div>
+                    </div>
+
+                    <div class="col-6">
+                        <label for="form-exceptionDates" class="form-label" data-th-text="#{ticketTypes.form.exceptionDates}"></label>
+                        <div class="input-group log-event" id="form-exceptionDates" data-td-target-input="nearest" data-td-target-toggle="nearest">
+                            <input id="form-exceptionDatesInput" type="text" class="form-control" data-td-target="#form-exceptionDates"
+                                   th:field="*{exceptionDates}" th:classappend="${#fields.hasErrors('exceptionDates')} ? 'is-invalid'"/>
+                            <span class="input-group-text" data-td-target="#filter-exceptionDates" data-td-toggle="datetimepicker">
+                        <i class="fas fa-calendar"></i>
+                    </span>
+                        </div>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('exceptionDates')}" th:errors="*{exceptionDates}"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-3 d-none" id="ticketLongName-panel">
+                    <div class="col-3">
+                        <label for="form-name_lv" class="form-label fw-bold" data-th-text="#{ticketTypes.form.name_lv}"></label>
+                        <input type="text" class="form-control" id="form-name_lv" maxlength="100"
+                               th:field="*{nameLv}" th:classappend="${#fields.hasErrors('nameLv')} ? 'is-invalid'" required/>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nameLv')}" th:errors="*{nameLv}"></div>
+                    </div>
+
+                    <div class="col-3">
+                        <label for="form-name_eng" class="form-label fw-bold" data-th-text="#{ticketTypes.form.name_eng}"></label>
+                        <input type="text" class="form-control" id="form-name_eng" th:field="*{nameEng}" maxlength="100"
+                               th:classappend="${#fields.hasErrors('nameEng')} ? 'is-invalid'" required/>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nameEng')}" th:errors="*{nameEng}"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-3 d-none" id="ticketShortName-panel">
+                    <div class="col-3">
+                        <label for="form-nameShort_lv" class="form-label fw-bold" data-th-text="#{ticketTypes.form.nameShort_lv}"></label>
+                        <input type="text" class="form-control" id="form-nameShort_lv" maxlength="100"
+                               th:field="*{nameShortLv}" th:classappend="${#fields.hasErrors('nameShortLv')} ? 'is-invalid'"/>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nameShortLv')}" th:errors="*{nameShortLv}"></div>
+                    </div>
+
+                    <div class="col-3">
+                        <label for="form-nameShort_eng" class="form-label fw-bold" data-th-text="#{ticketTypes.form.nameShort_eng}"></label>
+                        <input type="text" class="form-control" id="form-nameShort_eng" th:field="*{nameShortEng}" maxlength="100"
+                               th:classappend="${#fields.hasErrors('nameShortEng')} ? 'is-invalid'"/>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('nameShortEng')}" th:errors="*{nameShortEng}"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-3 d-none" id="eksTicketType-panel">
+                    <div class="col-3">
+                        <label for="form-eksTicketType" class="form-label fw-bold" data-th-text="#{ticketTypes.form.eksTicketType}"></label>
+                        <select class="form-select" th:field="*{eksTicketType}" id="form-eksTicketType" required>
+                            <option value=""></option>
+                            <option th:each="eksTicketType: ${eksTicketTypes}" th:value="${eksTicketType.id}"
+                                    th:text="${eksTicketType.id + ' - ' + eksTicketType.name}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <p class="fw-bold d-none" id="webDiscountLabel-panel" data-th-text="#{ticketTypes.form.discount}"></p>
+                <div class="row col-2 mb-3 d-none" id="webDiscount-panel">
+                    <div class="input-group">
+                        <input type="number" class="form-control fixedTwoDecimals" min="0" step="0.01" id="form-discount" th:field="*{discount}"
+                               th:classappend="${#fields.hasErrors('discount')} ? 'is-invalid'" required/>
+                        <span class="input-group-text">%</span>
+                    </div>
+                </div>
+
+                <div class="row mb-3 d-none" id="priceDiscount-panel">
+                    <div class="row align-items-center mb-2">
+                        <div class="col-2">
+                            <label for="form-discountForBelowStandardPrice" class="form-label fw-bold" data-th-text="#{ticketTypes.form.discountForBelowStandardPrice}"></label>
+                        </div>
+                        <div class="input-group" style="flex-basis: 160px">
+                            <input type="number" class="form-control fixedTwoDecimals" id="form-discountForBelowStandardPrice" step="0.01" min="0"
+                                   th:field="*{discountForBelowStandardPrice}" th:classappend="${#fields.hasErrors('discountForBelowStandardPrice')} ? 'is-invalid'" required/>
+                            <span class="input-group-text">%</span>
+                        </div>
+                    </div>
+                    <div class="row align-items-center">
+                        <div class="col-2">
+                            <label for="form-discountForAboveStandardPrice" class="form-label fw-bold" data-th-text="#{ticketTypes.form.discountForAboveStandardPrice}"></label>
+                        </div>
+                        <div class="input-group" style="flex-basis: 160px">
+                            <input type="number" class="form-control fixedTwoDecimals" id="form-discountForAboveStandardPrice" step="0.01" min="0"
+                                   th:field="*{discountForAboveStandardPrice}" th:classappend="${#fields.hasErrors('discountForAboveStandardPrice')} ? 'is-invalid'" required/>
+                            <span class="input-group-text">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-3 d-none" id="dayAndRideQuantity-panel">
+                    <div class="col-auto">
+                        <label for="form-numberOfDays" class="form-label fw-bold" data-th-text="#{ticketTypes.form.numberOfDays}"></label>
+                        <input type="number" min="0" class="form-control" id="form-numberOfDays"
+                               th:field="*{numberOfDays}" th:classappend="${#fields.hasErrors('numberOfDays')} ? 'is-invalid'" required/>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('numberOfDays')}" th:errors="*{numberOfDays}"></div>
+                    </div>
+
+                    <div class="col-auto">
+                        <label for="form-numberOfTrips" class="form-label fw-bold" data-th-text="#{ticketTypes.form.numberOfTrips}"></label>
+                        <input type="number" min="0" step="0.01" class="form-control fixedTwoDecimals" id="form-numberOfTrips" th:field="*{numberOfTrips}"
+                               th:classappend="${#fields.hasErrors('numberOfTrips')} ? 'is-invalid'" required/>
+                        <div class="invalid-feedback" th:if="${#fields.hasErrors('numberOfTrips')}" th:errors="*{numberOfTrips}"></div>
+                    </div>
+                </div>
+
+                <div class="row mb-3 d-none" id="price-panel">
+                    <div class="row align-items-center">
+                        <div class="col-1">
+                            <label for="form-price" class="form-label fw-bold" data-th-text="#{ticketTypes.form.price}"></label>
+                        </div>
+                        <div class="input-group" style="flex-basis: 160px">
+                            <input type="number" class="form-control fixedTwoDecimals" id="form-price" step="0.01" min="0"
+                                   th:field="*{price}" th:classappend="${#fields.hasErrors('price')} ? 'is-invalid'" required/>
+                            <span class="input-group-text">&#8364;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3 d-none" id="familyDiscount-panel">
+                    <p class="fw-bold mb-3" data-th-text="#{ticketTypes.form.familyDiscount}"></p>
+                    <div>
+                        <div class="form-check mb-2" th:each="familyType : ${T(bi.lv.pv.model.ticketType.FamilyType).values()}">
+                            <input type="radio" class="form-check-input" name="familyDiscountType" th:if="${ticketType.familyDiscountType != null}"
+                                   th:id="${'form_ticket_familyType_' + familyType}" th:field="*{familyDiscountType}" th:value="${familyType}">
+                            <input type="radio" class="form-check-input" name="familyDiscountType" th:if="${ticketType.familyDiscountType == null}"
+                                   th:id="${'form_ticket_familyType_' + familyType}" th:value="${familyType}"
+                                   th:checked="${familyType == T(bi.lv.pv.model.ticketType.FamilyType).None}">
+                            <label class="form-check-label" th:for="${'form_ticket_familyType_' + familyType}" data-th-text="#{'ticketTypes.form.familyType.' + ${familyType}}"></label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-3 d-none" id="controllerAttention-panel">
+                    <div>
+                        <div class="form-check">
+                            <input type="checkbox" class="form-check-input" id="form-controllerAttention" th:field="*{controllerAttention}"/>
+                            <label class="form-check-label" for="form-controllerAttention" data-th-text="#{ticketTypes.form.controllerAttention}"></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="d-flex justify-content-end">
+                <a th:href="@{/ticket_types/pv}" data-th-text="#{default.button.cancel}" class="mx-sm-4 my-sm-2"></a>
+                <button type="submit" name="action" value="save" class="btn btn-primary dslBtn" data-th-text="#{default.button.confirm}"></button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+            var activeTabValue = $('.nav.nav-tabs .nav-item a.nav-link.active').next().val();
+            showTabPanels(activeTabValue);
+
+            $(document).on('show.bs.tab', function (e) {
+                var target = $(e.target);
+                var targetValue = $(e.target).next().val();
+                if (target.closest('.nav-tabs').length) {
+                    showTabPanels(targetValue);
+                } else if (target.closest('.nav-pills').length) {
+                    showPillPanels(targetValue);
+                }
+            });
+
+            $(document).on('change', '#form-isBaggage', function () {
+                if ($(this).is(':checked')) {
+                    showWebDiscount(true);
+                } else {
+                    showWebDiscount(false);
+                }
+            });
+
+            function showTabPanels(value) {
+                $('input[name=type]').val(value);
+                $('input[name=specialType]').val(null);
+
+                if (value === 'Standard') {
+                    showSpecialTypes(false);
+                    showIsBaggage(true);
+                    showActiveDate(true);
+                    showTicketLongName(true);
+                    showTicketShortName(true);
+                    showEksTicketType(true);
+                    showWebDiscountLabel(true);
+                    var isBaggage = $('#form-isBaggage').is(':checked');
+                    showWebDiscount(isBaggage);
+                    showPriceDiscount(true);
+                    showDayAndRideQuantity(false);
+                    showPrice(false);
+                    showFamilyDiscount(true);
+                    showControllerAttention(true);
+                } else if (value === 'Time') {
+                    showSpecialTypes(false);
+                    showIsBaggage(false);
+                    showActiveDate(true);
+                    showTicketLongName(true);
+                    showTicketShortName(true);
+                    showEksTicketType(true);
+                    showWebDiscountLabel(false);
+                    showWebDiscount(false);
+                    showPriceDiscount(false);
+                    showDayAndRideQuantity(true);
+                    showPrice(false);
+                    showFamilyDiscount(true);
+                    showControllerAttention(true);
+                } else if (value === 'Special') {
+                    showSpecialTypes(true);
+                    var activePillValue = $('.nav.nav-pills .nav-item a.nav-link.active').next().val();
+                    showPillPanels(activePillValue);
+                } else {
+                    showSpecialTypes(false);
+                    showIsBaggage(false);
+                    showActiveDate(false);
+                    showTicketLongName(false);
+                    showTicketShortName(false);
+                    showEksTicketType(false);
+                    showWebDiscountLabel(false);
+                    showWebDiscount(false);
+                    showPriceDiscount(false);
+                    showDayAndRideQuantity(false);
+                    showPrice(false);
+                    showFamilyDiscount(false);
+                    showControllerAttention(false);
+                }
+            }
+
+            function showPillPanels(value) {
+                $('input[name=specialType]').val(value);
+
+                if (value === 'Riga') {
+                    showIsBaggage(false);
+                    showActiveDate(true);
+                    showTicketLongName(true);
+                    showTicketShortName(true);
+                    showEksTicketType(false);
+                    showWebDiscountLabel(false);
+                    showWebDiscount(false);
+                    showPriceDiscount(false);
+                    showDayAndRideQuantity(false);
+                    showPrice(true);
+                    showFamilyDiscount(false);
+                    showControllerAttention(true);
+                } else if (value === 'Jurmala') {
+                    showIsBaggage(false);
+                    showActiveDate(true);
+                    showTicketLongName(true);
+                    showTicketShortName(true);
+                    showEksTicketType(true);
+                    showWebDiscountLabel(true);
+                    showWebDiscount(false);
+                    showPriceDiscount(true);
+                    showDayAndRideQuantity(false);
+                    showPrice(false);
+                    showFamilyDiscount(true);
+                    showControllerAttention(true);
+                } else if (value === 'Lietuva') {
+                    showIsBaggage(true);
+                    showActiveDate(true);
+                    showTicketLongName(true);
+                    showTicketShortName(true);
+                    showEksTicketType(true);
+                    showWebDiscountLabel(true);
+                    var isBaggage = $('#form-isBaggage').is(':checked');
+                    showWebDiscount(isBaggage);
+                    showPriceDiscount(true);
+                    showDayAndRideQuantity(false);
+                    showPrice(false);
+                    showFamilyDiscount(true);
+                    showControllerAttention(true);
+                } else {
+                    $('input[name=specialType]').val(null);
+
+                    showIsBaggage(false);
+                    showActiveDate(false);
+                    showTicketLongName(false);
+                    showTicketShortName(false);
+                    showEksTicketType(false);
+                    showWebDiscountLabel(false);
+                    showWebDiscount(false);
+                    showPriceDiscount(false);
+                    showDayAndRideQuantity(false);
+                    showPrice(false);
+                    showFamilyDiscount(false);
+                    showControllerAttention(false);
+                }
+            }
+
+            function showSpecialTypes(show) {
+                if (show) {
+                    $('#ticketSpecialType-panel').removeClass('d-none');
+                } else {
+                    $('#ticketSpecialType-panel').addClass('d-none');
+                }
+            }
+
+            function showIsBaggage(show) {
+                if (show) {
+                    $('#isBaggage-panel').removeClass('d-none');
+                } else {
+                    $('#isBaggage-panel').addClass('d-none').find('#form-isBaggage').prop('checked', false);
+                }
+            }
+
+            function showActiveDate(show) {
+                if (show) {
+                    $('#activeDate-panel').removeClass('d-none');
+                } else {
+                    $('#activeDate-panel').addClass('d-none').find('input[type=text]').val(null);
+                }
+            }
+
+            function showTicketLongName(show) {
+                if (show) {
+                    $('#ticketLongName-panel').removeClass('d-none');
+                } else {
+                    $('#ticketLongName-panel').addClass('d-none').find('input[type=text]').val(null);
+                }
+            }
+
+            function showTicketShortName(show) {
+                if (show) {
+                    $('#ticketShortName-panel').removeClass('d-none');
+                } else {
+                    $('#ticketShortName-panel').addClass('d-none').find('input[type=text]').val(null);
+                }
+            }
+
+            function showEksTicketType(show) {
+                if (show) {
+                    $('#eksTicketType-panel').removeClass('d-none').prop('required', true);
+                } else {
+                    $('#eksTicketType-panel').addClass('d-none').find('select').prop('required', false).val(null);
+                }
+            }
+
+            function showWebDiscountLabel(show) {
+                if (show) {
+                    $('#webDiscountLabel-panel').removeClass('d-none');
+                } else {
+                    $('#webDiscountLabel-panel').addClass('d-none');
+                }
+            }
+
+            function showWebDiscount(show) {
+                if (show) {
+                    $('#webDiscount-panel').removeClass('d-none').prop('required', true);
+                } else {
+                    $('#webDiscount-panel').addClass('d-none').find('input[type=number]').prop('required', false).val(null);
+                }
+            }
+
+            function showPriceDiscount(show) {
+                if (show) {
+                    $('#priceDiscount-panel').removeClass('d-none').prop('required', true);
+                } else {
+                    $('#priceDiscount-panel').addClass('d-none').find('input[type=number]').prop('required', false).val(null);
+                }
+            }
+
+            function showDayAndRideQuantity(show) {
+                if (show) {
+                    $('#dayAndRideQuantity-panel').removeClass('d-none').prop('required', true);
+                } else {
+                    $('#dayAndRideQuantity-panel').addClass('d-none').find('input[type=number]').prop('required', false).val(null);
+                }
+            }
+
+            function showPrice(show) {
+                if (show) {
+                    $('#price-panel').removeClass('d-none').prop('required', true);
+                } else {
+                    $('#price-panel').addClass('d-none').find('input[type=number]').prop('required', false).val(null);
+                }
+            }
+
+            function showFamilyDiscount(show) {
+                if (show) {
+                    $('#familyDiscount-panel').removeClass('d-none');
+                } else {
+                    $('#familyDiscount-panel').addClass('d-none').find('#form_ticket_familyType_None').prop('checked', true);
+                }
+            }
+
+            function showControllerAttention(show) {
+                if (show) {
+                    $('#controllerAttention-panel').removeClass('d-none');
+                } else {
+                    $('#controllerAttention-panel').addClass('d-none').find('#form-controllerAttention').prop('checked', false);
+                }
+            }
+
+            new tempusDominus.TempusDominus(document.getElementById('form-activeFrom'), {
+                localization: {
+                    locale: 'lv-LV',
+                    startOfTheWeek: 1,
+                    format: 'dd.MM.yyyy'
+                },
+                display: {
+                    components: {
+                        clock: false
+                    }
+                }
+            });
+            new tempusDominus.TempusDominus(document.getElementById('form-activeTo'), {
+                localization: {
+                    locale: 'lv-LV',
+                    startOfTheWeek: 1,
+                    format: 'dd.MM.yyyy'
+                },
+                display: {
+                    components: {
+                        clock: false
+                    }
+                }
+            });
+            var exceptionDates = new tempusDominus.TempusDominus(document.getElementById('form-exceptionDates'), {
+                localization: {
+                    locale: 'lv-LV',
+                    startOfTheWeek: 1,
+                    format: 'dd.MM.yyyy'
+                },
+                display: {
+                    components: {
+                        clock: false
+                    }
+                },
+                useCurrent: false,
+                multipleDates: true,
+                multipleDatesSeparator: '; '
+            });
+            exceptionDates.updateOptions({
+                restrictions: {
+                    minDate: new Date()
+                }
+            });
+
+            allowComma2($('#form-numberOfTrips'));
+            allowComma2($('#form-discountForBelowStandardPrice'));
+            allowComma2($('#form-discountForAboveStandardPrice'));
+            allowComma2($('#form-discount'));
+            allowComma2($('#form-price'));
+        });
+    </script>
+</th:block>

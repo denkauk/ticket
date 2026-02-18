@@ -1,0 +1,100 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:ext="http://www.liquibase.org/xml/ns/dbchangelog-ext" xmlns:pro="http://www.liquibase.org/xml/ns/pro"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog-ext http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-ext.xsd
+                   http://www.liquibase.org/xml/ns/pro http://www.liquibase.org/xml/ns/pro/liquibase-pro-4.1.xsd http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.1.xsd">
+
+    <changeSet id="drop-partner-tables-2" author="Edgars">
+        <dropTable tableName="partner_route_stations"/>
+        <dropTable tableName="partner_routes"/>
+        <dropTable tableName="partner_route_plan_stations"/>
+        <dropTable tableName="partner_route_plans"/>
+        <dropTable tableName="partner_stations"/>
+
+        <sql>
+            DELETE FROM permissions
+            WHERE menu_id = (SELECT id FROM menus WHERE name = 'Partneru stacijas');
+
+            DELETE FROM menus
+            WHERE name = 'Partneru stacijas';
+        </sql>
+    </changeSet>
+
+    <changeSet id="create-partner_route_plans-table-3" author="Edgars">
+        <createTable tableName="partner_route_plans">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="partner_route_plans_pkey"/>
+            </column>
+            <column name="number" type="VARCHAR(255)"/>
+            <column name="date_from" type="DATE"/>
+            <column name="date_to" type="DATE"/>
+            <column name="time_from" type="time"/>
+            <column name="days_of_week" type="VARCHAR(255)"/>
+            <column name="distribution_station_from_id" type="BIGINT">
+                <constraints foreignKeyName="fk_partner_route_plans_distribution_station_from" referencedTableName="distribution_stations" referencedColumnNames="id"/>
+            </column>
+            <column name="distribution_station_to_id" type="BIGINT">
+                <constraints foreignKeyName="fk_partner_route_plans_distribution_station_to" referencedTableName="distribution_stations" referencedColumnNames="id"/>
+            </column>
+            <column name="route_plan_status" type="varchar"/>
+            <column name="date_except" type="varchar"/>
+            <column name="comment" type="varchar(1000)"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-partner_route_plan_stations-table-3" author="Edgars">
+        <createTable tableName="partner_route_plan_stations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="partner_route_plan_stations_pkey"/>
+            </column>
+            <column name="partner_route_plan_id" type="BIGINT">
+                <constraints foreignKeyName="fk_partner_route_plan_stations_partner_route_plan" referencedTableName="partner_route_plans" referencedColumnNames="id"/>
+            </column>
+            <column name="distribution_station_id" type="BIGINT">
+                <constraints foreignKeyName="fk_partner_route_plan_stations_distribution_station" referencedTableName="distribution_stations" referencedColumnNames="id"/>
+            </column>
+            <column name="time_from" type="time"/>
+            <column name="time_to" type="time"/>
+            <column name="seq" type="int4"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-partner_routes-table-3" author="Edgars">
+        <createTable tableName="partner_routes">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="partner_routes_pkey"/>
+            </column>
+            <column name="number" type="VARCHAR(255)"/>
+            <column name="route_date" type="DATE"/>
+            <column name="route_time" type="time"/>
+            <column name="distribution_station_from_id" type="BIGINT">
+                <constraints foreignKeyName="fk_partner_routes_distribution_station_from" referencedTableName="distribution_stations" referencedColumnNames="id"/>
+            </column>
+            <column name="distribution_station_to_id" type="BIGINT">
+                <constraints foreignKeyName="fk_partner_routes_distribution_station_to" referencedTableName="distribution_stations" referencedColumnNames="id"/>
+            </column>
+            <column name="route_status" type="varchar(255)"/>
+            <column name="comment" type="varchar(1000)"/>
+            <column name="partner_route_plan_id" type="BIGINT">
+                <constraints foreignKeyName="fk_partner_routes_partner_route_plan" referencedTableName="partner_route_plans" referencedColumnNames="id"/>
+            </column>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="create-partner_route_stations-table-3" author="Edgars">
+        <createTable tableName="partner_route_stations">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="partner_route_stations_pkey"/>
+            </column>
+            <column name="partner_route_id" type="BIGINT">
+                <constraints foreignKeyName="fk_partner_route_stations_partner_route" referencedTableName="partner_routes" referencedColumnNames="id"/>
+            </column>
+            <column name="distribution_station_id" type="BIGINT">
+                <constraints foreignKeyName="fk_partner_route_stations_distribution_station" referencedTableName="distribution_stations" referencedColumnNames="id"/>
+            </column>
+            <column name="time_from" type="time"/>
+            <column name="time_to" type="time"/>
+            <column name="seq" type="int4"/>
+        </createTable>
+    </changeSet>
+
+</databaseChangeLog>
